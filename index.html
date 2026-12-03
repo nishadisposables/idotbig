@@ -34,7 +34,7 @@
 
   <main>
     <section class="category-hero" style="margin:var(--space-4) 0 var(--space-5)">
-      <h2 style="margin:0 0 var(--space-2); font-size:1.15rem; padding-left:0;">Explore by category</h2>
+      <h2 style="margin:0 0 var(--space-2); font-size:1.15rem;">Explore by category</h2>
       <p style="margin:0 0 var(--space-3); color:var(--ink-soft); font-size:0.875rem;">Tap any category to open its toolkit.</p>
       <section class="bento" id="category-tiles" style="margin-top:var(--space-3)"></section>
     </section>
@@ -114,7 +114,7 @@
         });
       })
     })();
+    $idotbig.fetchJSON('data/niches.json').then(data => $idotbig.renderCategories(data.niches, 'category-tiles'));
   </script>
-  $idotbig.fetchJSON('data/niches.json').then(data => $idotbig.renderCategories(data.niches, 'category-tiles'));
 </body>
 </html>
