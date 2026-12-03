@@ -58,7 +58,9 @@ window.$idotbig.showToast = function(msg) {
 
 window.$idotbig.resetFilters = function() {
   const pills = document.querySelectorAll('.pill')
-  pills.forEach(function(p) { p.classList.remove('active') })
+  for (var i = 0; i < pills.length; i += 1) {
+    pills[i].classList.remove('active')
+  }
   const all = document.querySelector('.pill[data-tab="All"]')
   if (all) all.classList.add('active')
   else if (pills.length) pills[0].classList.add('active')
@@ -140,11 +142,22 @@ window.$idotbig.applyTabFilter = function(tilesContainerId, pillContainerId) {
   const pills = document.querySelectorAll(`${pillContainerId} .pill`)
   const tiles = document.querySelectorAll(`#${tilesContainerId} .tile`)
   const update = function() {
-    const active = Array.from(pills).find(p => p.classList.contains('active'))
+    let active = null
+    for (var i = 0; i < pills.length; i += 1) {
+      if (pills[i].classList.contains('active')) { active = pills[i]; break }
+    }
     const target = active ? active.dataset.tab : 'All'
-    tiles.forEach(function(t) { t.style.display = (target === 'All' || t.dataset.tab === target) ? '' : 'none'; })
+    for (var i = 0; i < tiles.length; i += 1) {
+      tiles[i].style.display = (target === 'All' || tiles[i].dataset.tab === target) ? '' : 'none'
+    }
   }
-  pills.forEach(function(p) { p.addEventListener('click', function() { pills.forEach(x => x.classList.remove('active')); p.classList.add('active'); update(); }) })
+  for (var pi = 0; pi < pills.length; pi += 1) {
+    pills[pi].addEventListener('click', function() {
+      for (var pj = 0; pj < pills.length; pj += 1) { pills[pj].classList.remove('active') }
+      pills[pi].classList.add('active')
+      update()
+    })
+  }
   update()
 }
 
@@ -154,22 +167,32 @@ window.$idotbig.applyFilters = function(tilesContainerId, pillContainerId, stage
   const tilesEl = document.getElementById(tilesContainerId)
   if (!tilesEl) return
   const update = function() {
-    const activeTab = Array.from(pills).find(p => p.classList.contains('active'))
+    let activeTab = null
+    for (var i = 0; i < pills.length; i += 1) {
+      if (pills[i].classList.contains('active')) { activeTab = pills[i]; break }
+    }
     const targetTab = activeTab ? activeTab.dataset.tab : 'All'
     let targetStage = 'all'
     if (stageSel) { targetStage = stageSel.value || 'all' }
     let visibleCount = 0
-    tilesEl.forEach(function(t) {
+    for (var ti = 0; ti < tilesEl.children.length; ti += 1) {
+      var t = tilesEl.children[ti]
       const tabOk = (targetTab === 'All' || t.dataset.tab === targetTab)
       const stageOk = (targetStage === 'all' || (t.dataset.stage && t.dataset.stage === targetStage))
       t.style.display = (tabOk && stageOk) ? '' : 'none'
       if (tabOk && stageOk) visibleCount++
-    })
+    }
     // show / hide coming-soon placeholder
     const ph = document.getElementById(tilesContainerId)
     if (ph) ph.style.display = visibleCount ? 'none' : 'block'
   }
-  pills.forEach(function(p) { p.addEventListener('click', function() { pills.forEach(x => x.classList.remove('active')); p.classList.add('active'); update(); }) })
+  for (var pi = 0; pi < pills.length; pi += 1) {
+    pills[pi].addEventListener('click', function() {
+      for (var pj = 0; pj < pills.length; pj += 1) { pills[pj].classList.remove('active') }
+      pills[pi].classList.add('active')
+      update()
+    })
+  }
   if (stageSel) stageSel.addEventListener('change', update)
   update()
 }
@@ -177,7 +200,14 @@ window.$idotbig.applyFilters = function(tilesContainerId, pillContainerId, stage
 window.$idotbig.openModal = function(id) { const m = document.getElementById(id); if (m) m.setAttribute('open','') }
 window.$idotbig.closeModal = function(id) { const m = document.getElementById(id); if (m) m.removeAttribute('open') }
 
-Array.from(document.querySelectorAll('.modal-bg')).forEach(b => b.addEventListener('click', e => { if (e.target === b) b.parentElement.removeAttribute('open') }))
+const modalBgNodes = document.querySelectorAll('.modal-bg');
+for (var i = 0; i < modalBgNodes.length; i += 1) {
+  modalBgNodes[i].addEventListener('click', function(e) {
+    if (e.target === modalBgNodes[i]) {
+      modalBgNodes[i].parentElement.removeAttribute('open')
+    }
+  })
+}
 
 /* ── END CHUNK 1 ── */
 // Tap-to-Speak ABC
