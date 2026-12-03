@@ -33,40 +33,10 @@
   </header>
 
   <main>
-    <section class="quick-nav" style="margin:var(--space-4) 0;">
-      <p style="font-size:0.875rem; color:var(--ink-soft); margin-bottom:var(--space-2)">Explore by category</p>
-      <div style="display:flex; gap:var(--space-2); flex-wrap:wrap">
-        <span class="pill active" data-category="all">All</span>
-        <span class="pill" data-category="students">Students</span>
-        <span class="pill" data-category="ladies">Ladies</span>
-        <span class="pill" data-category="bhakti">Bhakti</span>
-        <span class="pill" data-category="trading">Trading</span>
-      </div>
-    </section>
-
-    <section class="bento" id="featured-tiles" style="margin:0 0 var(--space-5)"></section>
-
-    <section class="bento" id="exam-alerts" style="margin:0 0 var(--space-5)">
-      <div class="card">
-        <h3 style="margin:0 0 var(--space-2)">Recent Govt Exam Alerts</h3>
-        <ul style="margin:0; padding-left:var(--space-3)">
-          <li style="margin:var(--space-1) 0; font-size:0.875rem">SSC CGL 2024 notification out — apply by 31 Jul</li>
-          <li style="margin:var(--space-1) 0; font-size:0.875rem">UPSC CDS I 2025 apply window open</li>
-          <li style="margin:var(--space-1) 0; font-size:0.875rem">Railway Group D 2024 exam date announced</li>
-          <li style="margin:var(--space-1) 0; font-size:0.875rem">Banking PO mains schedule released</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="bento" style="margin:0 0 var(--space-5)" id="ladder">
-      <div class="card" style="background:var(--surface-alt)">
-        <h3 style="margin:0 0 var(--space-2); color:var(--accent)">Free -> ₹200 -> ₹500 Ladder</h3>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px,1fr)); gap:var(--space-2)">
-          <div class="tile tile-sm badge-free" style="text-align:center">FREE</div>
-          <div class="tile tile-sm badge-200" style="text-align:center">₹200</div>
-          <div class="tile tile-sm badge-500" style="text-align:center">₹500</div>
-        </div>
-      </div>
+    <section class="category-hero" style="margin:var(--space-4) 0 var(--space-5)">
+      <h2 style="margin:0 0 var(--space-2); font-size:1.15rem; padding-left:0;">Explore by category</h2>
+      <p style="margin:0 0 var(--space-3); color:var(--ink-soft); font-size:0.875rem;">Tap any category to open its toolkit.</p>
+      <section class="bento" id="category-tiles" style="margin-top:var(--space-3)"></section>
     </section>
   </main>
 
@@ -122,12 +92,6 @@
 
   <script src="assets/app.js"></script>
   <script>
-    document.querySelectorAll('.quick-nav .pill').forEach(p => {
-      p.addEventListener('click', () => {
-        document.querySelectorAll('.quick-nav .pill').forEach(x => x.classList.remove('active'))
-        p.classList.add('active')
-      })
-    })
     // Modal link handling for compliance footer
     document.querySelectorAll('.modal-link').forEach(link => {
       link.addEventListener('click', e => {
@@ -151,5 +115,6 @@
       })
     })();
   </script>
+  $idotbig.fetchJSON('data/niches.json').then(data => $idotbig.renderCategories(data.niches, 'category-tiles'));
 </body>
 </html>

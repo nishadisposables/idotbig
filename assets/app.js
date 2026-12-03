@@ -66,6 +66,32 @@ window.$idotbig.resetFilters = function() {
   if (sel) { sel.value = 'all'; sel.dispatchEvent(new Event('change')) }
 }
 
+window.$idotbig.renderCategories = function(data, containerId) {
+  const container = document.getElementById(containerId)
+  if (!container) return
+  container.innerHTML = ''
+  const badgeMap = {free:'badge-free', '200':'badge-200', '500':'badge-500', exam:'badge-exam', tool:'badge-tool', stat:'badge-tool'}
+  data.forEach(t => {
+    const sizeClass = t.size || 'wide'
+    const badgeCls = badgeMap[t.badgeType] || 'badge-free'
+    const tile = document.createElement('div')
+    tile.className = 'tile tile-' + sizeClass + ' ' + badgeCls + ' category-tile'
+    tile.style.cursor = 'pointer'
+    const monogram = (t.title || '?').charAt(0)
+    tile.innerHTML = `
+      <div class="card category-card">
+        <div class="category-monogram">${monogram}</div>
+        <div class="category-badge">${t.badge}</div>
+        <h3>${t.title}</h3>
+        <p class="category-tagline">${t.tagline}</p>
+      </div>`
+    tile.addEventListener('click', function() {
+      window.location.href = t.url
+    })
+    container.appendChild(tile)
+  })
+}
+
 window.$idotbig.renderStats = function(data, containerId) {
   const container = document.getElementById(containerId)
   if (!container) return
