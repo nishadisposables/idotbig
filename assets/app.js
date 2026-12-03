@@ -1,5 +1,5 @@
 // idotbig — Shared interactive wiring
-window.$idotbig = window.$idotbig || {}
+window.$idotbig = window.$idotbig || {};
 
 window.$idotbig.fetchJSON = function(url) {
   return fetch(url).then(r => r.ok ? r.json() : [])
@@ -81,12 +81,11 @@ window.$idotbig.renderCategories = function(data, containerId) {
     tile.style.cursor = 'pointer'
     const monogram = (t.title || '?').charAt(0)
     tile.innerHTML = `
-      <div class="card category-card">
-        <div class="category-monogram">${monogram}</div>
-        <div class="category-badge">${t.badge}</div>
-        <h3>${t.title}</h3>
-        <p class="category-tagline">${t.tagline}</p>
-      </div>`
+      <div class="category-monogram">${monogram}</div>
+      <div class="category-badge">${t.badge}</div>
+      <h3>${t.title}</h3>
+      <p class="category-tagline">${t.tagline}</p>
+    `
     tile.addEventListener('click', function() {
       window.location.href = t.url
     })
@@ -234,7 +233,7 @@ for (var i = 0; i < modalBgNodes.length; i += 1) {
     grid.appendChild(btn)
   })
   container.appendChild(grid)
-})()
+})();
 // Colour Matcher top/bottom
 (function() {
   const container = document.getElementById('colour-matcher')
@@ -264,7 +263,7 @@ for (var i = 0; i < modalBgNodes.length; i += 1) {
     li.append(cb,label); list.appendChild(li)
   })
   container.appendChild(list)
-})()
+})();
 // Timed Practice Countdown
 (function() {
   const container = document.getElementById('timed-practice')
@@ -282,7 +281,7 @@ for (var i = 0; i < modalBgNodes.length; i += 1) {
   controls.append(startBtn,pauseBtn,resetBtn)
   container.append(display,controls)
   update()
-})()
+})();
 
 /* Mini Periodic Table Modal */
 (function() {
