@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <title>Students & Kids | idotbig</title>
-  <link rel="stylesheet" href="/assets/tokens.css">
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
   <header>
     <div class="main-header">
-      <a class="logo" href="/">idotbig</a>
+      <a class="logo" href="../index.html">idotbig</a>
       <nav class="main-nav">
-        <a href="/">Home</a>
-        <a href="/ladies">Ladies</a>
-        <a href="/bhakti">Bhakti</a>
-        <a href="/trading">Trading</a>
+        <a href="../index.html">Home</a>
+        <a href="../ladies/index.html">Ladies</a>
+        <a href="../bhakti/index.html">Bhakti</a>
+        <a href="../trading/index.html">Trading</a>
       </nav>
     </div>
   </header>
@@ -60,7 +60,7 @@
 
   <div id="terms" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Terms of Use</h3><p style="margin:0; line-height:1.6">Content is for educational and informational purposes only.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Agree</button></div><span class="modal-bg"></span></div>
 
-  <script src="/assets/app.js"></script>
+  <script src="../assets/app.js"></script>
   <script>
     document.querySelectorAll('.quick-nav .pill').forEach(p => {
       p.addEventListener('click', () => {
@@ -68,7 +68,7 @@
         p.classList.add('active')
       })
     })
-    $idotbig.fetchJSON('/data/students.json').then(data => $idotbig.renderTiles(data, 'studentsTiles'))
+    $idotbig.fetchJSON('../data/students.json').then(data => $idotbig.renderTiles(data, 'studentsTiles'))
     $idotbig.applyTabFilter('studentsTiles', '#tabPills')
   </script>
 </body>

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <title>Bhakti &amp; Puja | idotbig</title>
-  <link rel="stylesheet" href="/assets/tokens.css">
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
   <header>
-    <div class="main-header"><a class="logo" href="/">idotbig</a><nav class="main-nav"><a href="/">Home</a><a href="/students">Students</a><a href="/ladies">Ladies</a><a href="/trading">Trading</a></nav></div>
+    <div class="main-header"><a class="logo" href="../index.html">idotbig</a><nav class="main-nav"><a href="../index.html">Home</a><a href="../students/index.html">Students</a><a href="../ladies/index.html">Ladies</a><a href="../trading/index.html">Trading</a></nav></div>
   </header>
 
   <main style="max-width:var(--container); margin:0 auto; padding:0 var(--space-3) var(--space-5)">
@@ -36,9 +36,9 @@
 
   <div id="terms" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Terms of Use</h3><p style="margin:0; line-height:1.6">Content for educational and informational purposes only.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Agree</button></div><span class="modal-bg"></span></div>
 
-  <script src="/assets/app.js"></script>
+  <script src="../assets/app.js"></script>
   <script>
-    $idotbig.fetchJSON('/data/bhakti.json').then(data => $idotbig.renderTiles(data, 'bhaktiTiles'))
+    $idotbig.fetchJSON('../data/bhakti.json').then(data => $idotbig.renderTiles(data, 'bhaktiTiles'))
     $idotbig.applyTabFilter('bhaktiTiles', '#tabPills')
   </script>
 </body>
