@@ -1,19 +1,19 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>idotbig — Digital Initiative by Richa Enterprises</title>
+  <title>idotbig â€” Digital Initiative by Richa Enterprises</title>
   <link rel="icon" type="image/png" href="assets/logo-idotbig.png">
   <link rel="apple-touch-icon" href="assets/logo-idotbig.png">
-  <meta property="og:title" content="idotbig — Digital Initiative by Richa Enterprises">
-  <meta property="og:description" content="Digital initiative by Richa Enterprises – free learning resources, students, ladies, bhakti, trading, stats & general knowledge">
+  <meta property="og:title" content="idotbig â€” Digital Initiative by Richa Enterprises">
+  <meta property="og:description" content="Digital initiative by Richa Enterprises â€“ free learning resources, students, ladies, bhakti, trading, stats & general knowledge">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://idotbig.example/assets/logo-idotbig.png">
   <meta property="og:url" content="https://idotbig.example/index.html">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="idotbig — Digital Initiative by Richa Enterprises">
-  <meta name="twitter:description" content="Digital initiative by Richa Enterprises – free learning resources, students, ladies, bhakti, trading, stats & general knowledge">
+  <meta name="twitter:title" content="idotbig â€” Digital Initiative by Richa Enterprises">
+  <meta name="twitter:description" content="Digital initiative by Richa Enterprises â€“ free learning resources, students, ladies, bhakti, trading, stats & general knowledge">
   <meta name="twitter:image" content="https://idotbig.example/assets/logo-idotbig.png">
   <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="assets/style.css">
@@ -21,7 +21,7 @@
 <body>
   <header>
     <div class="main-header">
-      <a class="logo" href="index.html"><img src="assets/logo-idotbig.png" alt="idotbig logo" width="32" height="32"></a>
+      <a class="logo" href="../index.html"><img src="assets/logo-idotbig.png" alt="idotbig logo" width="32" height="32"></a>
       <nav class="main-nav">
         <a href="students/index.html">Students</a>
         <a href="ladies/index.html">Ladies</a>
@@ -95,7 +95,7 @@
   <script>
     // Modal link handling for compliance footer
     const links = document.querySelectorAll('.modal-link');
-    for (var i = 0; i < links.length; i += 1) {
+    for (let i = 0; i < links.length; i += 1) {
       links[i].addEventListener('click', function(e) {
         e.preventDefault()
         const id = links[i].getAttribute('href').substring(1)
@@ -105,14 +105,11 @@
     // Remember last visited niche
     (function() {
       const niche = localStorage.getItem('idotbig_active_niche');
-      if (niche) {
-        const pills = document.querySelectorAll('.pill');
-        for (var i = 0; i < pills.length; i += 1) {
+      const pills = document.querySelectorAll('.pill');
+      for (let i = 0; i < pills.length; i += 1) {
+        if (niche) {
           pills[i].classList.toggle('active', pills[i].dataset.tab === niche);
         }
-      }
-      const pills = document.querySelectorAll('.pill');
-      for (var i = 0; i < pills.length; i += 1) {
         pills[i].addEventListener('click', function() {
           localStorage.setItem('idotbig_active_niche', pills[i].dataset.tab);
         });

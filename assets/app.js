@@ -150,9 +150,9 @@ window.$idotbig.applyTabFilter = function(tilesContainerId, pillContainerId) {
       tiles[i].style.display = (target === 'All' || tiles[i].dataset.tab === target) ? '' : 'none'
     }
   }
-  for (var pi = 0; pi < pills.length; pi += 1) {
+  for (let pi = 0; pi < pills.length; pi += 1) {
     pills[pi].addEventListener('click', function() {
-      for (var pj = 0; pj < pills.length; pj += 1) { pills[pj].classList.remove('active') }
+      for (let pj = 0; pj < pills.length; pj += 1) { pills[pj].classList.remove('active') }
       pills[pi].classList.add('active')
       update()
     })
@@ -185,9 +185,9 @@ window.$idotbig.applyFilters = function(tilesContainerId, pillContainerId, stage
     const ph = document.getElementById(tilesContainerId)
     if (ph) ph.style.display = visibleCount ? 'none' : 'block'
   }
-  for (var pi = 0; pi < pills.length; pi += 1) {
+  for (let pi = 0; pi < pills.length; pi += 1) {
     pills[pi].addEventListener('click', function() {
-      for (var pj = 0; pj < pills.length; pj += 1) { pills[pj].classList.remove('active') }
+      for (let pj = 0; pj < pills.length; pj += 1) { pills[pj].classList.remove('active') }
       pills[pi].classList.add('active')
       update()
     })
@@ -200,7 +200,7 @@ window.$idotbig.openModal = function(id) { const m = document.getElementById(id)
 window.$idotbig.closeModal = function(id) { const m = document.getElementById(id); if (m) m.removeAttribute('open') }
 
 const modalBgNodes = document.querySelectorAll('.modal-bg');
-for (var i = 0; i < modalBgNodes.length; i += 1) {
+for (let i = 0; i < modalBgNodes.length; i += 1) {
   modalBgNodes[i].addEventListener('click', function(e) {
     if (e.target === modalBgNodes[i]) {
       modalBgNodes[i].parentElement.removeAttribute('open')

@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -7,13 +7,13 @@
   <link rel="icon" type="image/png" href="../assets/logo-idotbig.png">
   <link rel="apple-touch-icon" href="../assets/logo-idotbig.png">
   <meta property="og:title" content="General | idotbig">
-  <meta property="og:description" content="General knowledge & updates – learner guides, miscellaneous resources & stage‑filtered content">
+  <meta property="og:description" content="General knowledge & updates â€“ learner guides, miscellaneous resources & stageâ€‘filtered content">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://idotbig.example/assets/logo-idotbig.png">
   <meta property="og:url" content="https://idotbig.example/general/index.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="General | idotbig">
-  <meta name="twitter:description" content="General knowledge & updates – learner guides, miscellaneous resources & stage‑filtered content">
+  <meta name="twitter:description" content="General knowledge & updates â€“ learner guides, miscellaneous resources & stageâ€‘filtered content">
   <meta name="twitter:image" content="https://idotbig.example/assets/logo-idotbig.png">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/style.css">
@@ -67,7 +67,7 @@
       // Modal link handling for compliance footer
       // Modal link handling for compliance footer
       const links = document.querySelectorAll('.modal-link');
-      for (var i = 0; i < links.length; i += 1) {
+      for (let i = 0; i < links.length; i += 1) {
         links[i].addEventListener('click', function(e) {
           e.preventDefault();
           const id = links[i].getAttribute('href').substring(1);
@@ -81,14 +81,11 @@
       // Remember last visited niche
     (function() {
       const niche = localStorage.getItem('idotbig_active_niche');
-      if (niche) {
-        const pills = document.querySelectorAll('.pill');
-        for (var i = 0; i < pills.length; i += 1) {
+      const pills = document.querySelectorAll('.pill');
+      for (let i = 0; i < pills.length; i += 1) {
+        if (niche) {
           pills[i].classList.toggle('active', pills[i].dataset.tab === niche);
         }
-      }
-      const pills = document.querySelectorAll('.pill');
-      for (var i = 0; i < pills.length; i += 1) {
         pills[i].addEventListener('click', function() {
           localStorage.setItem('idotbig_active_niche', pills[i].dataset.tab);
         });
