@@ -1,0 +1,58 @@
+{
+  "niches": [
+    {
+      "slug": "students",
+      "title": "Students & Kids",
+      "tagline": "Educational games & interactive ABC",
+      "badge": "FREE",
+      "badgeType": "free",
+      "size": "wide",
+      "url": "students/"
+    },
+    {
+      "slug": "ladies",
+      "title": "Ladies Lifestyle",
+      "tagline": "Fashion & lifestyle tools",
+      "badge": "TOOL",
+      "badgeType": "tool",
+      "size": "wide",
+      "url": "ladies/"
+    },
+    {
+      "slug": "bhakti",
+      "title": "Bhakti & Puja",
+      "tagline": "Puja checklists & guides",
+      "badge": "EXAM",
+      "badgeType": "exam",
+      "size": "hero",
+      "url": "bhakti/"
+    },
+    {
+      "slug": "stats",
+      "title": "World & Current Stats",
+      "tagline": "Quick dashboards",
+      "badge": "STAT",
+      "badgeType": "tool",
+      "size": "hero",
+      "url": "stats/"
+    },
+    {
+      "slug": "trading",
+      "title": "Trading Checklists",
+      "tagline": "Risk tools & templates",
+      "badge": "FREE",
+      "badgeType": "free",
+      "size": "wide",
+      "url": "trading/"
+    },
+    {
+      "slug": "general",
+      "title": "General",
+      "tagline": "Catch‑all space for miscellaneous items",
+      "badge": "STAT",
+      "badgeType": "tool",
+      "size": "sm",
+      "url": "general/"
+    }
+  ]
+}

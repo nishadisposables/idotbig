@@ -1,0 +1,38 @@
+[
+  {
+    "id": "general-01",
+    "tab": "All",
+    "size": "sm",
+    "badge": "STAT",
+    "badgeType": "tool",
+    "headlineValue": "General Overview",
+    "title": "General Catch-all",
+    "subtitle": "Miscellaneous updates & tips",
+    "actionText": "Get Kit",
+    "url": "#general-01"
+  },
+  {
+    "id": "general-update",
+    "tab": "Updates",
+    "size": "wide",
+    "badge": "UPDATE",
+    "badgeType": "exam",
+    "headlineValue": "Latest Updates",
+    "title": "General Updates",
+    "subtitle": "New posts & changes",
+    "actionText": "Open",
+    "url": "#general-update"
+  },
+  {
+    "id": "general-guide",
+    "tab": "Guides",
+    "size": "hero",
+    "badge": "FREE",
+    "badgeType": "free",
+    "headlineValue": "Guide Highlights",
+    "title": "General Guides",
+    "subtitle": "Tips & how‑tos",
+    "actionText": "Get Kit",
+    "url": "#general-guide"
+  }
+]

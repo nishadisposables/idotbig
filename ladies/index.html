@@ -15,6 +15,7 @@
         <a href="../students/index.html">Students</a>
         <a href="../bhakti/index.html">Bhakti</a>
         <a href="../trading/index.html">Trading</a>
+        <a href="../stats/index.html">Stats</a>
       </nav>
     </div>
   </header>
@@ -53,8 +54,30 @@
 
   <script src="../assets/app.js"></script>
   <script>
+    // Modal link handling for compliance footer
+    document.querySelectorAll('.modal-link').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault()
+        const id = link.getAttribute('href').substring(1)
+        $idotbig.openModal(id)
+      })
+    })
     $idotbig.fetchJSON('../data/ladies.json').then(data => $idotbig.renderTiles(data, 'ladiesTiles'))
     $idotbig.applyTabFilter('ladiesTiles', '#tabPills')
+    // Remember last visited niche
+    (function() {
+      const niche = localStorage.getItem('idotbig_active_niche');
+      if (niche) {
+        document.querySelectorAll('.pill').forEach(p => {
+          p.classList.toggle('active', p.dataset.tab === niche);
+        });
+      }
+      document.querySelectorAll('.pill').forEach(p => {
+        p.addEventListener('click', () => {
+          localStorage.setItem('idotbig_active_niche', p.dataset.tab);
+        });
+      });
+    })();
   </script>
 </body>
 </html>

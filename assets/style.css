@@ -4,18 +4,18 @@
 body {font-family: system-ui, sans-serif; background: var(--canvas); color: var(--ink); margin:0}
 
 /* --- Bento Grid --- */
-.bento {display:grid; gap:var(--space-3); padding:var(--space-3)}
+.bento {display:grid; grid-template-columns:repeat(2, 1fr); gap:var(--space-3); padding:var(--space-3)}
 @media (min-width: 640px) {.bento {grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));}}
 @media (min-width: 1024px) {.bento {grid-template-columns:repeat(12, 1fr); gap:var(--space-4)}}
 .tile {background: var(--surface); border-radius: var(--radius); padding: var(--space-3); break-inside: avoid;}
 .tile-sm {grid-column: span 1; min-height: 140px;}
 .tile-wide {grid-column: span 2;}
-.tile-hero {grid-column: span 3; aspect-ratio: 16/10; display:flex; align-items:center; justify-content:center; color:var(--ink)}
+.tile-hero {grid-column: span 2; aspect-ratio: 16/10; display:flex; align-items:center; justify-content:center; color:var(--ink)}
 .tile-hero img{max-width:100%; max-height:100%; object-fit:cover}
 
 /* --- Pill Tabs --- */
 .pills {display:flex; gap:2px; margin:0 0 var(--space-3); background: var(--surface-alt); padding:var(--space-2) var(--space-3); border-radius: var(--radius-lg)}
-.pill {flex:1; padding:var(--space-2) var(--space-3); font-size:0.85rem; color:var(--ink-soft); border-radius: var(--radius); cursor:pointer; user-select:none; transition:background .2s}
+.pill {flex:1; padding:var(--space-2) var(--space-3); font-size:0.85rem; color:var(--ink-soft); border-radius: var(--radius); cursor:pointer; user-select:none; transition:background .2s; min-height: var(--tap); display:inline-flex; align-items:center; justify-content:center}
 .pill:hover,.pill.active {background: var(--canvas); color:var(--ink)}
 .pill:focus-visible {outline:2px solid var(--accent); outline-offset:2px}
 
@@ -33,13 +33,13 @@ body {font-family: system-ui, sans-serif; background: var(--canvas); color: var(
 .modal input, .modal select {width:100%; padding:var(--space-2); margin:var(--space-2) 0; border:1px solid var(--line); border-radius:var(--radius); box-sizing:border-box}
 
 /* --- Buttons --- */
-.btn {display:inline-flex; align-items:center; gap:var(--space-1); padding:var(--space-2) var(--space-3); font-size:0.875rem; font-weight:600; border-radius:var(--radius); cursor:pointer; border:none; transition:background .2s}
-.btn-primary {background: var(--accent); color: var(--canvas)}
-.btn-primary:hover {background: #a6450f}
-.btn-secondary {background: var(--surface); color: var(--ink); border:1px solid var(--line)}
+.btn {display:inline-flex; align-items:center; gap:var(--space-1); padding:var(--space-2) var(--space-3); font-size:0.875rem; font-weight:600; border-radius:var(--radius); cursor:pointer; border:none; transition:background .2s; min-height: var(--tap)}
+.btn-primary {background: var(--accent); color: var(--canvas); border:none}
+.btn-primary:hover {background: var(--accent-soft)}
+.btn-secondary {background: var(--surface); color: var(--ink); border:1px solid var(--line); border-radius:var(--radius)}
 .btn-secondary:hover {background: var(--surface-alt)}
-.btn-gold {background: var(--gold); color: var(--ink)}
-.btn-ghost {background: transparent; color: var(--accent); padding:0}
+.btn-gold {background: var(--gold); color: var(--ink); border:none; border-radius:var(--radius)}
+.btn-ghost {background: transparent; color: var(--accent); padding:0; border:none}
 
 /* --- Header --- */
 header {position:sticky; top:0; background: var(--canvas); z-index:200; border-bottom:1px solid var(--line)}

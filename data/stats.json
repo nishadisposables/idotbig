@@ -1,0 +1,54 @@
+[
+  {
+    "id": "govt-spending",
+    "tab": "Economy",
+    "size": "wide",
+    "badge": "STAT",
+    "badgeType": "tool",
+    "headlineValue": "$4.2T",
+    "title": "Global Government Spending",
+    "subtitle": "2024 total across G20 nations",
+    "sourceNote": "IMF World Economic Outlook, 2024",
+    "shareCaption": "Did you know $4.2T was spent globally in 2024? #Economics",
+    "url": "#govt-spending"
+  },
+  {
+    "id": "renewable-capacity",
+    "tab": "Energy",
+    "size": "wide",
+    "badge": "STAT",
+    "badgeType": "exam",
+    "headlineValue": "3,500 GW",
+    "title": "Renewable Energy Capacity",
+    "subtitle": "Total installed wind & solar worldwide",
+    "sourceNote": "IRENA 2024 Report",
+    "shareCaption": "3,500 GW of renewable capacity – the power of green! #Energy",
+    "url": "#renewable-capacity"
+  },
+  {
+    "id": "ai-investment",
+    "tab": "Tech",
+    "size": "hero",
+    "badge": "STAT",
+    "badgeType": "tool",
+    "headlineValue": "$150B",
+    "title": "AI Private Investment",
+    "subtitle": "Global corporate AI funding in 2023",
+    "sourceNote": "Stanford AI Index 2024",
+    "shareCaption": "$150B poured into AI last year – transformative! #Tech",
+    "url": "#ai-investment"
+  },
+  {
+    "id": "space-launches",
+    "tab": "All",
+    "size": "sm",
+    "badge": "UPDATE",
+    "badgeType": "exam",
+    "headlineValue": "263 launches",
+    "title": "Orbital Launches 2024",
+    "subtitle": "Worldwide rocket launches year‑to‑date",
+    "sourceNote": "UNOOSA statistics, 2024",
+    "shareCaption": "263 orbital launches already in 2024 – sky’s the limit! #Space",
+    "url": "#space-launches"
+  }
+]

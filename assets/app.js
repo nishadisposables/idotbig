@@ -20,6 +20,50 @@ window.$idotbig.renderTiles = function(data, containerId) {
   })
 }
 
+window.$idotbig.renderStats = function(data, containerId) {
+  const container = document.getElementById(containerId)
+  if (!container) return
+  container.innerHTML = ''
+  data.forEach(t => {
+    const tile = document.createElement('div')
+    tile.className = `tile tile-${t.size || 'sm'}`
+    tile.id = `stat-${t.id}`
+    tile.dataset.tab = t.tab
+    tile.innerHTML = `
+      <div class="card">
+        <h3 style="margin:0 0 var(--space-2); font-size:1.5rem; color:var(--accent)">${t.headlineValue}</h3>
+        <p style="margin:0 0 var(--space-2);">${t.title}</p>
+        <p style="margin:0 0 var(--space-2); font-size:0.875rem; color:var(--ink-soft)">${t.subtitle}</p>
+        <p style="margin:0; font-size:0.8rem; color:var(--ink-soft)">${t.sourceNote}</p>
+        <div class="action">
+          <button type="button" class="btn btn-secondary share-btn" style="width:auto">Share</button>
+          <button type="button" class="btn btn-ghost copy-btn" style="width:auto">Copy Post</button>
+        </div>
+      </div>`
+    const shareBtn = tile.querySelector('.share-btn')
+    const copyBtn = tile.querySelector('.copy-btn')
+    shareBtn.addEventListener('click', () => {
+      const shareData = { title: t.title, text: t.shareCaption, url: t.url }
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {})
+      } else {
+        const text = `${t.shareCaption} ${window.location.origin}${window.location.pathname}${t.url}`
+        navigator.clipboard.writeText(text).then(() => { alert('Share link copied to clipboard') })
+      }
+    })
+    copyBtn.addEventListener('click', () => {
+      const url = `${window.location.origin}${window.location.pathname}${t.url}`
+      const text = `${t.shareCaption}\n${url}`
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = copyBtn.textContent
+        copyBtn.textContent = 'Copied!'
+        setTimeout(() => { copyBtn.textContent = orig }, 1500)
+      })
+    })
+    container.appendChild(tile)
+  })
+}
+
 window.$idotbig.applyTabFilter = function(tilesContainerId, pillContainerId) {
   const pills = document.querySelectorAll(`${pillContainerId} .pill`)
   const tiles = document.querySelectorAll(`#${tilesContainerId} .tile`)
@@ -39,7 +83,7 @@ window.$idotbig.applyTabFilter = function(tilesContainerId, pillContainerId) {
 window.$idotbig.openModal = function(id) { const m = document.getElementById(id); if (m) m.setAttribute('open','') }
 window.$idotbig.closeModal = function(id) { const m = document.getElementById(id); if (m) m.removeAttribute('open') }
 
-document.querySelectorAll('.modal-bg').forEach(b => b.addEventListener('click', e => { if (e.target === b) b.parentElement.open = false }))
+document.querySelectorAll('.modal-bg').forEach(b => b.addEventListener('click', e => { if (e.target === b) b.parentElement.removeAttribute('open') }))
 
 /* ── END CHUNK 1 ── */
 // Tap-to-Speak ABC
@@ -59,8 +103,8 @@ document.querySelectorAll('.modal-bg').forEach(b => b.addEventListener('click', 
     btn.type='button'; btn.textContent=l; btn.style.minWidth='44px'; btn.style.minHeight='44px'; btn.style.fontSize='1.2rem'
     btn.dataset.letter=l
     btn.addEventListener('click', e => {
-      const now=Date.now()-lastClick.time;
-      if(lastClick.letter===l && now<300){ speak(words[l]) } else { speak(l) }
+      const now=Date.now();
+      if(lastClick.letter===l && now-lastClick.time<300){ speak(words[l]) } else { speak(l) }
       lastClick = {time:now, letter:l}
     })
     grid.appendChild(btn)

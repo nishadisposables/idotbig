@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>General | idotbig</title>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <div class="main-header">
+      <a class="logo" href="../index.html">idotbig</a>
+      <nav class="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="../students/index.html">Students</a>
+        <a href="../ladies/index.html">Ladies</a>
+        <a href="../bhakti/index.html">Bhakti</a>
+        <a href="../trading/index.html">Trading</a>
+        <a href="../stats/index.html">Stats</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width:var(--container); margin:0 auto; padding:0 var(--space-3) var(--space-5)">
+    <h1 style="font-size:1.25rem; margin:var(--space-4) 0 var(--space-2)">General</h1>
+    <div class="pill-row" id="all-niches">
+      <span class="pill active" data-tab="All">All</span>
+      <span class="pill" data-tab="Updates">Updates</span>
+      <span class="pill" data-tab="Guides">Guides</span>
+      <span class="pill" data-tab="Misc">Misc</span>
+    </div>
+    <section class="bento" id="generalTiles" style="margin-top:var(--space-3)"></section>
+
+    <footer style="margin-top:var(--space-7)">
+      <div class="footer-wrap">
+        <p>idotbig is a digital initiative by Richa Enterprises</p>
+        <div>
+          <a href="#privacy" class="modal-link" style="color:var(--accent); text-decoration:none; font-size:0.875rem">Privacy</a>
+          <span style="margin:0 var(--space-1)">|</span>
+          <a href="#terms" class="modal-link" style="color:var(--accent); text-decoration:none; font-size:0.875rem">Terms</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="privacy" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Privacy Policy</h3><p style="margin:0; line-height:1.6">Your privacy matters to us.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Understand</button></div><span class="modal-bg"></span></div>
+
+    <div id="terms" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Terms of Use</h3><p style="margin:0; line-height:1.6">Content for educational purposes only.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Agree</button></div><span class="modal-bg"></span></div>
+
+    <div id="refund" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Refund & Digital Delivery Policy</h3><p style="margin:0; line-height:1.6">Digital kits delivered instantly...</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">Close</button></div><span class="modal-bg"></span></div>
+
+    <div id="contact" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Contact & Support</h3><p style="margin:0">Email: support@richaenterprises.in</p><p>Response within 2 business days.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">Close</button></div><span class="modal-bg"></span></div>
+
+    <script src="assets/app.js"></script>
+    <script>
+      // Modal link handling for compliance footer
+      document.querySelectorAll('.modal-link').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          const id = link.getAttribute('href').substring(1);
+          $idotbig.openModal(id);
+        })
+      })
+      $idotbig.fetchJSON('../data/general.json').then(data => $idotbig.renderTiles(data, 'generalTiles'))
+      $idotbig.applyTabFilter('generalTiles', '#all-niches')
+    </script>
+    // Remember last visited niche
+    (function() {
+      const niche = localStorage.getItem('idotbig_active_niche');
+      if (niche) {
+        document.querySelectorAll('.pill').forEach(p => {
+          p.classList.toggle('active', p.dataset.tab === niche);
+        });
+      }
+      document.querySelectorAll('.pill').forEach(p => {
+        p.addEventListener('click', () => {
+          localStorage.setItem('idotbig_active_niche', p.dataset.tab);
+        });
+      })
+    })();
+  </body>
+</html>

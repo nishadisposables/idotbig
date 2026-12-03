@@ -21,4 +21,12 @@
     <loc>https://idotbig.example/trading/index.html</loc>
     <title>Trading Checklists & Risk Tools</title>
   </url>
+  <url>
+    <loc>https://idotbig.example/stats/index.html</loc>
+    <title>World & Current Stats</title>
+  </url>
+  <url>
+    <loc>https://idotbig.example/general/index.html</loc>
+    <title>General | idotbig</title>
+  </url>
 </urlset>
