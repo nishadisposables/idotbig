@@ -177,7 +177,7 @@ window.$idotbig.applyFilters = function(tilesContainerId, pillContainerId, stage
 window.$idotbig.openModal = function(id) { const m = document.getElementById(id); if (m) m.setAttribute('open','') }
 window.$idotbig.closeModal = function(id) { const m = document.getElementById(id); if (m) m.removeAttribute('open') }
 
-document.querySelectorAll('.modal-bg').forEach(b => b.addEventListener('click', e => { if (e.target === b) b.parentElement.removeAttribute('open') }))
+Array.from(document.querySelectorAll('.modal-bg')).forEach(b => b.addEventListener('click', e => { if (e.target === b) b.parentElement.removeAttribute('open') }))
 
 /* ── END CHUNK 1 ── */
 // Tap-to-Speak ABC
