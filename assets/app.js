@@ -247,7 +247,7 @@ for (var i = 0; i < modalBgNodes.length; i += 1) {
   function render(){ const res=mix(topSel.value,botSel.value); out.innerHTML=`<strong>Mixed:</strong> <span style="display:inline-block;width:24px;height:24px;background:${res};vertical-align:middle;border:1px solid #999;margin-left:8px"></span> ${res}` }
   topSel.onchange=render; botSel.onchange=render
   container.append(topSel,botSel,out); render()
-})()
+})();
 
 // Puja Samagri Checklist
 (function() {
