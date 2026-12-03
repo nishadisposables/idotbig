@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>idotbig — Digital Initiative by Richa Enterprises</title>
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header>
+    <div class="main-header">
+      <a class="logo" href="/">idotbig</a>
+      <nav class="main-nav">
+        <a href="/students">Students</a>
+        <a href="/ladies">Ladies</a>
+        <a href="/bhakti">Bhakti</a>
+        <a href="/trading">Trading</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="quick-nav" style="margin:var(--space-4) 0;">
+      <p style="font-size:0.875rem; color:var(--ink-soft); margin-bottom:var(--space-2)">Explore by category</p>
+      <div style="display:flex; gap:var(--space-2); flex-wrap:wrap">
+        <span class="pill active" data-category="all">All</span>
+        <span class="pill" data-category="students">Students</span>
+        <span class="pill" data-category="ladies">Ladies</span>
+        <span class="pill" data-category="bhakti">Bhakti</span>
+        <span class="pill" data-category="trading">Trading</span>
+      </div>
+    </section>
+
+    <section class="bento" id="featured-tiles" style="margin:0 0 var(--space-5)"></section>
+
+    <section class="bento" id="exam-alerts" style="margin:0 0 var(--space-5)">
+      <div class="card">
+        <h3 style="margin:0 0 var(--space-2)">Recent Govt Exam Alerts</h3>
+        <ul style="margin:0; padding-left:var(--space-3)">
+          <li style="margin:var(--space-1) 0; font-size:0.875rem">SSC CGL 2024 notification out — apply by 31 Jul</li>
+          <li style="margin:var(--space-1) 0; font-size:0.875rem">UPSC CDS I 2025 apply window open</li>
+          <li style="margin:var(--space-1) 0; font-size:0.875rem">Railway Group D 2024 exam date announced</li>
+          <li style="margin:var(--space-1) 0; font-size:0.875rem">Banking PO mains schedule released</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bento" style="margin:0 0 var(--space-5)" id="ladder">
+      <div class="card" style="background:var(--surface-alt)">
+        <h3 style="margin:0 0 var(--space-2); color:var(--accent)">Free -> ₹200 -> ₹500 Ladder</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px,1fr)); gap:var(--space-2)">
+          <div class="tile tile-sm badge-free" style="text-align:center">FREE</div>
+          <div class="tile tile-sm badge-200" style="text-align:center">₹200</div>
+          <div class="tile tile-sm badge-500" style="text-align:center">₹500</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-wrap">
+      <p>idotbig is a digital initiative by Richa Enterprises</p>
+      <div>
+        <a href="#privacy" class="modal-link" style="color:var(--accent); text-decoration:none; font-size:0.875rem">Privacy</a>
+        <span style="margin:0 var(--space-1)">|</span>
+        <a href="#terms" class="modal-link" style="color:var(--accent); text-decoration:none; font-size:0.875rem">Terms</a>
+        <span style="margin:0 var(--space-1)">|</span>
+        <a href="#refund" class="modal-link" style="color:var(--accent); text-decoration:none; font-size:0.875rem">Refund</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="privacy" class="modal" role="dialog">
+    <div class="modal-box">
+      <h3 style="margin:0 0 var(--space-3)">Privacy Policy</h3>
+      <p style="margin:0; line-height:1.6">Last updated: 2024. Your privacy is important to us. This site does not collect personal data beyond what is voluntarily submitted through contact forms.</p>
+      <button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Understand</button>
+    </div>
+    <span class="modal-bg"></span>
+  </div>
+
+  <div id="terms" class="modal" role="dialog">
+    <div class="modal-box">
+      <h3 style="margin:0 0 var(--space-3)">Terms of Use</h3>
+      <p style="margin:0; line-height:1.6">Last updated: 2024. Use of this site constitutes acceptance of these terms. Content is for educational and informational purposes only.</p>
+      <button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Agree</button>
+    </div>
+    <span class="modal-bg"></span>
+  </div>
+
+  <div id="refund" class="modal" role="dialog">
+    <div class="modal-box">
+      <h3 style="margin:0 0 var(--space-3)">Refund & Digital Delivery Policy</h3>
+      <p style="margin:0; line-height:1.6">Last updated: 2024. Digital kits are delivered instantly upon purchase. All sales are final; no refunds after delivery. Physical kits shipped within 5 business days.</p>
+      <button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">Close</button>
+    </div>
+    <span class="modal-bg"></span>
+  </div>
+
+  <div id="contact" class="modal" role="dialog">
+    <div class="modal-box">
+      <h3 style="margin:0 0 var(--space-3)">Contact & Support</h3>
+      <p style="margin:0 0 var(--space-2)">Email: support@richaenterprises.in</p>
+      <p style="margin:0">Response within 2 business days.</p>
+      <button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">Close</button>
+    </div>
+    <span class="modal-bg"></span>
+  </div>
+
+  <script src="/assets/app.js"></script>
+  <script>
+    document.querySelectorAll('.quick-nav .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('.quick-nav .pill').forEach(x => x.classList.remove('active'))
+        p.classList.add('active')
+      })
+    })
+  </script>
+</body>
+</html>

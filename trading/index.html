@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trading Checklists & Risk Tools | idotbig</title>
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header>
+    <div class="main-header"><a class="logo" href="/">idotbig</a><nav class="main-nav"><a href="/">Home</a><a href="/students">Students</a><a href="/ladies">Ladies</a><a href="/bhakti">Bhakti</a></nav></div>
+  </header>
+
+  <main style="max-width:var(--container); margin:0 auto; padding:0 var(--space-3) var(--space-5)">
+    <h1 style="font-size:1.25rem; margin:var(--space-4) 0 var(--space-2)">Trading Checklists &amp; Risk Tools</h1>
+    <p style="font-size:0.875rem; color:var(--ink-soft); margin-bottom:var(--space-3)">Educational checklists and risk-management concepts only. No financial advice.</p>
+    <div class="pill-row" id="tabPills">
+      <span class="pill active" data-tab="All">All</span>
+      <span class="pill" data-tab="Checklists">Checklists</span>
+      <span class="pill" data-tab="Risk Tools">Risk Tools</span>
+    </div>
+    <section class="bento" id="tradingTiles" style="margin-top:var(--space-3)"></section>
+  </main>
+
+  <footer style="margin-top:var(--space-7)">
+    <div class="footer-wrap"><p>idotbig is a digital initiative by Richa Enterprises</p><div><a href="#privacy" class="modal-link" style="color:var(--accent); text-decoration:none; font-size:0.875rem">Privacy</a><span style="margin:0 var(--space-1)">|</span><a href="#terms" class="modal-link" style="color:var(--accent); text-decoration:none; font-size:0.875rem">Terms</a></div></footer>
+
+  <div id="privacy" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Privacy Policy</h3><p style="margin:0; line-height:1.6">Your privacy matters to us.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Understand</button></div><span class="modal-bg"></span></div>
+
+  <div id="terms" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Terms of Use</h3><p style="margin:0; line-height:1.6">Content for educational and informational purposes only.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Agree</button></div><span class="modal-bg"></span></div>
+
+  <script src="/assets/app.js"></script>
+  <script>
+    $idotbig.fetchJSON('/data/trading.json').then(data => $idotbig.renderTiles(data, 'tradingTiles'))
+    $idotbig.applyTabFilter('tradingTiles', '#tabPills')
+  </script>
+</body>
+</html>

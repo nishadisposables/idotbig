@@ -1,0 +1,145 @@
+// idotbig — Shared interactive wiring
+window.$idotbig = window.$idotbig || {}
+
+window.$idotbig.fetchJSON = function(url) {
+  return fetch(url).then(r => r.ok ? r.json() : [])
+}
+
+window.$idotbig.renderTiles = function(data, containerId) {
+  const container = document.getElementById(containerId)
+  if (!container) return
+  container.innerHTML = ''
+  data.forEach(t => {
+    const sizeClass = t.size || 'sm'
+    const badgeCls = ['badge-free','badge-200','badge-500','badge-exam','badge-tool'][t.badgeType] || 'badge-free'
+    const tile = document.createElement('div')
+    tile.className = `tile tile-${sizeClass} ${badgeCls}`
+    tile.dataset.tab = t.tab
+    tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost">${t.actionText}</span></div></div>`
+    container.appendChild(tile)
+  })
+}
+
+window.$idotbig.applyTabFilter = function(tilesContainerId, pillContainerId) {
+  const pills = document.querySelectorAll(`${pillContainerId} .pill`)
+  const tiles = document.querySelectorAll(`#${tilesContainerId} .tile`)
+  const update = () => {
+    const active = Array.from(pills).find(p => p.classList.contains('active'))
+    const target = active ? active.dataset.tab : 'All'
+    tiles.forEach(t => t.style.display = (target === 'All' || t.dataset.tab === target) ? '' : 'none')
+  }
+  pills.forEach(p => p.addEventListener('click', () => {
+    pills.forEach(x => x.classList.remove('active'))
+    p.classList.add('active')
+    update()
+  }))
+  update()
+}
+
+window.$idotbig.openModal = function(id) { const m = document.getElementById(id); if (m) m.setAttribute('open','') }
+window.$idotbig.closeModal = function(id) { const m = document.getElementById(id); if (m) m.removeAttribute('open') }
+
+document.querySelectorAll('.modal-bg').forEach(b => b.addEventListener('click', e => { if (e.target === b) b.parentElement.open = false }))
+
+/* ── END CHUNK 1 ── */
+// Tap-to-Speak ABC
+(function() {
+  const container = document.getElementById('tap-abc')
+  if (!container) return
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
+  const words = {A:'Apple',B:'Ball',C:'Cat',D:'Dog',E:'Egg',F:'Fish',G:'Goat',H:'House',I:'Ice',J:'Juice',K:'Kite',L:'Lamp',M:'Moon',N:'Nest',O:'Orange',P:'Pen',Q:'Queen',R:'Rose',S:'Sun',T:'Tree',U:'Umbrella',V:'Van',W:'Water',X:'Box',Y:'Yarn',Z:'Zebra'}
+  const speak = (txt) => { if ('speechSynthesis' in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance(txt)) }
+  let lastClick = {time:0, letter:null}
+  const grid = document.createElement('div')
+  grid.style.display = 'grid'
+  grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(44px, 1fr))'
+  grid.style.gap = '4px'
+  letters.forEach(l => {
+    const btn = document.createElement('button')
+    btn.type='button'; btn.textContent=l; btn.style.minWidth='44px'; btn.style.minHeight='44px'; btn.style.fontSize='1.2rem'
+    btn.dataset.letter=l
+    btn.addEventListener('click', e => {
+      const now=Date.now()-lastClick.time;
+      if(lastClick.letter===l && now<300){ speak(words[l]) } else { speak(l) }
+      lastClick = {time:now, letter:l}
+    })
+    grid.appendChild(btn)
+  })
+  container.appendChild(grid)
+})()
+// Colour Matcher top/bottom
+(function() {
+  const container = document.getElementById('colour-matcher')
+  if (!container) return
+  const palette=['#FFD1DC','#FFFFFF','#ADD8E6','#87CEFA','#F0E68C','#98FB98','#DDA0DD','#FF69B4']
+  const mix=(c1,c2)=>{const p1=parseInt(c1.slice(1),16),p2=parseInt(c2.slice(1),16); const r=Math.round(((p1>>16)+(p2>>16))/2),g=Math.round(((p1>>8&255)+(p2>>8&255))/2),b=Math.round(((p1&255)+(p2&255))/2); return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}
+  const topSel=document.createElement('select'); topSel.id='top-color'; palette.forEach(c=>{ topSel.add(new Option('',c,true,c==='#FFFFFF'));})
+  const botSel=document.createElement('select'); botSel.id='bottom-color'; palette.forEach(c=>{ botSel.add(new Option('',c,true,c==='#FFD1DC')) })
+  topSel.style.width=botSel.style.width='100%'; topSel.style.marginBottom=botSel.style.marginBottom='8px'
+  const out=document.createElement('div'); out.id='colour-result'; out.style.padding='8px'; out.style.border='1px solid var(--line)'; out.style.borderRadius='8px'; out.style.marginTop='8px'
+  function render(){ const res=mix(topSel.value,botSel.value); out.innerHTML=`<strong>Mixed:</strong> <span style="display:inline-block;width:24px;height:24px;background:${res};vertical-align:middle;border:1px solid #999;margin-left:8px"></span> ${res}` }
+  topSel.onchange=render; botSel.onchange=render
+  container.append(topSel,botSel,out); render()
+})()
+
+// Puja Samagri Checklist
+(function() {
+  const container = document.getElementById('puja-checklist')
+  if (!container) return
+  const items=['Thakur Prasad','Aarti Sangrah','Puja Vidhi','Puja Samagri','Daily Ritual']
+  const list=document.createElement('ul'); list.style.listStyle='none'
+  items.forEach(item=>{
+    const li=document.createElement('li'); li.style.padding='8px 0'
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.id=`puja-${item}`; cb.style.marginRight='8px'; cb.style.transform='scale(1.2)'
+    const label=document.createElement('label'); label.htmlFor=cb.id; label.textContent=item; label.style.cursor='pointer'
+    cb.onchange=()=>label.style.textDecoration=cb.checked?'line-through':'none'
+    li.append(cb,label); list.appendChild(li)
+  })
+  container.appendChild(list)
+})()
+// Timed Practice Countdown
+(function() {
+  const container = document.getElementById('timed-practice')
+  if (!container) return
+  let interval, remaining = 300
+  const display=document.createElement('div'); display.id='timer-display'; display.style.fontSize='2rem'; display.style.textAlign='center'; display.style.margin='16px 0'
+  const controls=document.createElement('div'); controls.style.display='flex'; controls.style.gap='8px'; controls.style.justifyContent='center'
+  const startBtn=document.createElement('button'); startBtn.className='btn btn-primary'; startBtn.textContent='Start'
+  const pauseBtn=document.createElement('button'); pauseBtn.className='btn btn-secondary'; pauseBtn.textContent='Pause'
+  const resetBtn=document.createElement('button'); resetBtn.className='btn btn-ghost'; resetBtn.textContent='Reset'
+  const update=()=>{ const m=Math.floor(remaining/60).toString().padStart(2,'0'), s=(remaining%60).toString().padStart(2,'0'); display.textContent=`${m}:${s}` }
+  startBtn.onclick=()=>{ if(interval)return; interval=setInterval(()=>{if(--remaining<0){remaining=0;clearInterval(interval);interval=null}update()},1000) }
+  pauseBtn.onclick=()=>{ clearInterval(interval); interval=null }
+  resetBtn.onclick=()=>{ clearInterval(interval); interval=null; remaining=300; update() }
+  controls.append(startBtn,pauseBtn,resetBtn)
+  container.append(display,controls)
+  update()
+})()
+
+/* Mini Periodic Table Modal */
+(function() {
+  const elements = [
+    {sym:'H',name:'Hydrogen',z:1}, {sym:'He',name:'Helium',z:2},
+    {sym:'Li',name:'Lithium',z:3}, {sym:'Be',name:'Beryllium',z:4},
+    {sym:'B',name:'Boron',z:5}, {sym:'C',name:'Carbon',z:6},
+    {sym:'N',name:'Nitrogen',z:7}, {sym:'O',name:'Oxygen',z:8},
+    {sym:'F',name:'Fluorine',z:9}, {sym:'Ne',name:'Neon',z:10}
+  ]
+  const container = document.getElementById('periodic-table')
+  if (!container) return
+  const table = document.createElement('table')
+  table.style.borderCollapse='collapse'; table.style.width='100%'
+  let row = document.createElement('tr')
+  elements.forEach((el,i) => {
+    if (i % 5 === 0 && i !== 0) { table.appendChild(row); row = document.createElement('tr') }
+    const cell = document.createElement('td'); cell.style.border='1px solid var(--line)'; cell.style.padding='8px'; cell.style.textAlign='center'; cell.style.cursor='pointer'; cell.style.minHeight='44px'
+    cell.textContent=el.sym; cell.title=`${el.name} (${el.z})`; cell.addEventListener('click', () => {
+      const d=document.createElement('div'); d.className='modal-box'
+      d.innerHTML=`<h3>${el.sym} — ${el.name}</h3><p>Atomic Number: ${el.z}</p><button class="btn btn-secondary" style="width:100%;margin-top:8px" onclick="this.closest('.modal').open=false">Close</button>`
+      const modal=document.createElement('div'); modal.className='modal'; modal.appendChild(d); modal.appendChild(document.createElement('span')).className='modal-bg'; document.body.appendChild(modal); modal.setAttribute('open',''); modal.querySelector('.modal-bg').addEventListener('click',e=>{if(e.target===e.currentTarget) modal.removeAttribute('open') })
+    })
+    row.appendChild(cell)
+  })
+  table.appendChild(row)
+  container.appendChild(table)
+})()

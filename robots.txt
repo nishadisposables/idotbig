@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /data/*.json
+Disallow: /assets/*.css
+Disallow: /assets/*.js
+Sitemap: https://idotbig.example/sitemap.xml

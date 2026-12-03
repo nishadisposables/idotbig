@@ -1,0 +1,37 @@
+# idotbig — Strict Project Architecture & Cline Guardrails
+
+## 1. Hard Stack Constraints (NEVER VIOLATE)
+- **Zero Frameworks / Zero Build Step:** Use ONLY pure semantic HTML5, modern Vanilla CSS3, and modular Vanilla JavaScript (ES6+).
+- **Forbidden Tools & Libraries:** NEVER install or generate `package.json`, `node_modules`, React, Next.js, Vue, Tailwind CSS, Bootstrap, jQuery, Vite, or Webpack. The site deploys directly as static files to Cloudflare Pages.
+- **Zero Paid Backend APIs:** All interactive widgets (Tap-ABC speech, Periodic Table, Colour Matcher, Puja Samagri Checklist, Timed Quizzes) MUST run 100% client-side using browser-native APIs (`window.speechSynthesis`, `localStorage`, DOM) and local JSON files.
+
+## 2. File & Folder Boundaries
+Maintain this exact directory structure. Do NOT create duplicate CSS files or inline `<style>` blocks inside HTML pages:
+- `index.html` (Main hub & Free -> ₹200 -> ₹500 overview)
+- `students/index.html` (Students & Kids topic page)
+- `ladies/index.html` (Ladies Lifestyle topic page)
+- `bhakti/index.html` (Bhakti & Puja topic page)
+- `trading/index.html` (Trading checklists & risk tools — keep educational/utility-only, never financial advice promises)
+- `assets/tokens.css` (Design tokens ONLY — do not modify unless explicitly requested)
+- `assets/style.css` (Shared bento grid, pill tabs, cards, modals, and mobile layout)
+- `assets/app.js` (Shared tab switcher, JSON tile renderer, modal handler, and interactive widgets)
+- `data/*.json` (`students.json`, `ladies.json`, `bhakti.json`, `trading.json`, `exams.json`)
+- `sitemap.xml` & `robots.txt`
+
+## 3. Daily Tile Addition Rule (Token-Saving Mode)
+When asked to "add a new tile", "add a daily product", or "add an exam alert":
+- **ONLY edit the target `data/*.json` file** (and `sitemap.xml` if a brand-new standalone HTML page was added).
+- **DO NOT touch** `assets/tokens.css`, `assets/style.css`, `assets/app.js`, or existing HTML templates unless a bug is explicitly reported.
+- Append new items cleanly using this exact JSON schema:
+  ```json
+  {
+    "id": "unique-kebab-id",
+    "tab": "Exact Tab Name",
+    "size": "sm | wide | hero",
+    "badge": "FREE | ₹200 | ₹500 | EXAM | TOOL",
+    "badgeType": "free | 200 | 500 | exam | tool",
+    "title": "Max 55 characters crisp title",
+    "subtitle": "Max 85 characters outcome or date",
+    "actionText": "Open | Get Kit | View Alert",
+    "url": "#section-or-external-checkout-link"
+  }

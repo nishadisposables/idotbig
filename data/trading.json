@@ -1,0 +1,46 @@
+[
+  {
+    "id": "risk-checklist",
+    "tab": "Risk Tools",
+    "size": "wide",
+    "badge": "FREE",
+    "badgeType": "free",
+    "title": "Risk Management Checklist",
+    "subtitle": "Position sizing, stop-loss & drawdown rules",
+    "actionText": "Open",
+    "url": "#risk-checklist"
+  },
+  {
+    "id": "trade-journal",
+    "tab": "Risk Tools",
+    "size": "sm",
+    "badge": "₹200",
+    "badgeType": "200",
+    "title": "Trade Journal Template",
+    "subtitle": "Structured logging for review & improvement",
+    "actionText": "Get Kit",
+    "url": "#trade-journal"
+  },
+  {
+    "id": "pre-market-routine",
+    "tab": "Checklists",
+    "size": "sm",
+    "badge": "₹500",
+    "badgeType": "500",
+    "title": "Pre-Market Routine Kit",
+    "subtitle": "Watchlist, bias & risk framework",
+    "actionText": "Get Kit",
+    "url": "#pre-market"
+  },
+  {
+    "id": "position-calculator",
+    "tab": "Risk Tools",
+    "size": "hero",
+    "badge": "TOOL",
+    "badgeType": "tool",
+    "title": "Position Size Calculator",
+    "subtitle": "Calculate lot size from risk % & SL",
+    "actionText": "Open",
+    "url": "#pos-calc"
+  }
+]

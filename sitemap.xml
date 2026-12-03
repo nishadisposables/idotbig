@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://idotbig.example/index.html</loc>
+    <title>idotbig — Digital Initiative by Richa Enterprises</title>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://idotbig.example/students/index.html</loc>
+    <title>Students & Kids</title>
+  </url>
+  <url>
+    <loc>https://idotbig.example/ladies/index.html</loc>
+    <title>Ladies Lifestyle</title>
+  </url>
+  <url>
+    <loc>https://idotbig.example/bhakti/index.html</loc>
+    <title>Bhakti & Puja</title>
+  </url>
+  <url>
+    <loc>https://idotbig.example/trading/index.html</loc>
+    <title>Trading Checklists & Risk Tools</title>
+  </url>
+</urlset>

@@ -1,0 +1,48 @@
+/* idotbig — Design Tokens ONLY (do not modify unless explicitly requested) */
+:root {
+  /* Canvas & surfaces */
+  --canvas: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-alt: #F3F1EC;
+  --ink: #2B2622;
+  --ink-soft: #6E665E;
+  --line: #E7E2D9;
+
+  /* Brand accents (warm) */
+  --accent: #C2571A;
+  --accent-soft: #FBEADF;
+  --accent-2: #2F6B4F;
+  --accent-2-soft: #E4F0E9;
+  --gold: #B8860B;
+  --gold-soft: #FBF3DC;
+
+  /* Badges */
+  --badge-free: #2F6B4F;
+  --badge-200: #B8860B;
+  --badge-500: #C2571A;
+  --badge-exam: #3B5BDB;
+  --badge-tool: #6B4FBB;
+
+  /* Radii & shadows */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 1px 2px rgba(43, 38, 34, 0.06);
+  --shadow: 0 6px 20px rgba(43, 38, 34, 0.08);
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Tap target */
+  --tap: 44px;
+
+  /* Layout */
+  --container: 1120px;
+  --header-h: 60px;
+}

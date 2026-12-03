@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bhakti &amp; Puja | idotbig</title>
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header>
+    <div class="main-header"><a class="logo" href="/">idotbig</a><nav class="main-nav"><a href="/">Home</a><a href="/students">Students</a><a href="/ladies">Ladies</a><a href="/trading">Trading</a></nav></div>
+  </header>
+
+  <main style="max-width:var(--container); margin:0 auto; padding:0 var(--space-3) var(--space-5)">
+    <h1 style="font-size:1.25rem; margin:var(--space-4) 0 var(--space-2)">Bhakti &amp; Puja</h1>
+    <div class="pill-row" id="tabPills">
+      <span class="pill active" data-tab="All">All</span>
+      <span class="pill" data-tab="Thakur Prasad Calendar">Thakur Prasad Calendar</span>
+      <span class="pill" data-tab="Aarti Sangrah">Aarti Sangrah</span>
+      <span class="pill" data-tab="Puja Vidhi">Puja Vidhi</span>
+      <span class="pill" data-tab="Puja Samagri Checklist">Puja Samagri Checklist</span>
+    </div>
+    <section class="bento" id="bhaktiTiles" style="margin-top:var(--space-3)"></section>
+
+    <section style="margin:var(--space-6) 0">
+      <h2 style="font-size:1rem; margin-bottom:var(--space-3)">Interactive Puja Samagri Checklist</h2>
+      <p style="font-size:0.875rem; color:var(--ink-soft); margin-bottom:var(--space-2); max-width:440px">Check off items to mark your puja preparation.</p>
+      <section id="puja-checklist" style="max-width:340px"></section>
+    </section>
+  </main>
+
+  <footer style="margin-top:var(--space-7)">
+    <div class="footer-wrap"><p>idotbig is a digital initiative by Richa Enterprises</p><div><a href="#privacy" class="modal-link" style="color:var(--accent); text-decoration:none; font-size:0.875rem">Privacy</a><span style="margin:0 var(--space-1)">|</span><a href="#terms" class="modal-link" style="color:var(--accent); text-decoration:none; font-size:0.875rem">Terms</a></div></footer>
+
+  <div id="privacy" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Privacy Policy</h3><p style="margin:0; line-height:1.6">Your privacy matters to us.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Understand</button></div><span class="modal-bg"></span></div>
+
+  <div id="terms" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Terms of Use</h3><p style="margin:0; line-height:1.6">Content for educational and informational purposes only.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Agree</button></div><span class="modal-bg"></span></div>
+
+  <script src="/assets/app.js"></script>
+  <script>
+    $idotbig.fetchJSON('/data/bhakti.json').then(data => $idotbig.renderTiles(data, 'bhaktiTiles'))
+    $idotbig.applyTabFilter('bhaktiTiles', '#tabPills')
+  </script>
+</body>
+</html>

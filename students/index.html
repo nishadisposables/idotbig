@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Students & Kids | idotbig</title>
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header>
+    <div class="main-header">
+      <a class="logo" href="/">idotbig</a>
+      <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="/ladies">Ladies</a>
+        <a href="/bhakti">Bhakti</a>
+        <a href="/trading">Trading</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width:var(--container); margin:0 auto; padding:0 var(--space-3) var(--space-5)">
+    <h1 style="font-size:1.25rem; margin:var(--space-4) 0 var(--space-2)">Students &amp; Kids</h1>
+    <div class="pill-row" id="tabPills">
+      <span class="pill active" data-tab="All">All</span>
+      <span class="pill" data-tab="Govt Exams">Govt Exams</span>
+      <span class="pill" data-tab="Chapter Summary">Chapter Summary</span>
+      <span class="pill" data-tab="Topic Summary">Topic Summary</span>
+      <span class="pill" data-tab="Timed Practice">Timed Practice</span>
+      <span class="pill" data-tab="Memory Tricks">Memory Tricks</span>
+      <span class="pill" data-tab="Kids Interactive">Kids Interactive</span>
+    </div>
+    <section class="bento" id="studentsTiles" style="margin-top:var(--space-3)"></section>
+
+    <section style="margin:var(--space-6) 0">
+      <h2 style="font-size:1rem; margin-bottom:var(--space-3)">Tap-to-Speak ABC</h2>
+      <p style="font-size:0.875rem; color:var(--ink-soft); margin-bottom:var(--space-2); max-width:360px">Tap once to hear the letter, double-tap to hear a word starting with it.</p>
+      <section id="tap-abc" style="margin-bottom:var(--space-4)"></section>
+    </section>
+
+    <section style="margin:var(--space-6) 0">
+      <h2 style="font-size:1rem; margin-bottom:var(--space-3)">Mini Interactive Periodic Table</h2>
+      <p style="font-size:0.875rem; color:var(--ink-soft); margin-bottom:var(--space-2); max-width:440px">Tap an element tile to open its details sheet.</p>
+      <section id="periodic-table" style="margin-bottom:var(--space-4)"></section>
+    </section>
+  </main>
+
+  <footer style="margin-top:var(--space-7)">
+    <div class="footer-wrap">
+      <p>idotbig is a digital initiative by Richa Enterprises</p>
+      <div>
+        <a href="#privacy" class="modal-link" style="color:var(--accent); text-decoration:none; font-size:0.875rem">Privacy</a>
+        <span style="margin:0 var(--space-1)">|</span>
+        <a href="#terms" class="modal-link" style="color:var(--accent); text-decoration:none; font-size:0.875rem">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="privacy" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Privacy Policy</h3><p style="margin:0; line-height:1.6">Your privacy is important to us.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Understand</button></div><span class="modal-bg"></span></div>
+
+  <div id="terms" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Terms of Use</h3><p style="margin:0; line-height:1.6">Content is for educational and informational purposes only.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Agree</button></div><span class="modal-bg"></span></div>
+
+  <script src="/assets/app.js"></script>
+  <script>
+    document.querySelectorAll('.quick-nav .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('.quick-nav .pill').forEach(x => x.classList.remove('active'))
+        p.classList.add('active')
+      })
+    })
+    $idotbig.fetchJSON('/data/students.json').then(data => $idotbig.renderTiles(data, 'studentsTiles'))
+    $idotbig.applyTabFilter('studentsTiles', '#tabPills')
+  </script>
+</body>
+</html>

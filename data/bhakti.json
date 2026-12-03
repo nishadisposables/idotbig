@@ -1,0 +1,46 @@
+[
+  {
+    "id": "thakur-prasad",
+    "tab": "Thakur Prasad Calendar",
+    "size": "wide",
+    "badge": "FREE",
+    "badgeType": "free",
+    "title": "Thakur Prasad Calendar",
+    "subtitle": "Hindu festival dates & auspicious timings",
+    "actionText": "Open",
+    "url": "#thakur-prasad"
+  },
+  {
+    "id": "aarti-sangrah",
+    "tab": "Aarti Sangrah",
+    "size": "sm",
+    "badge": "₹200",
+    "badgeType": "200",
+    "title": "Aarti Sangrah",
+    "subtitle": "Hindi aarti lyrics with meanings",
+    "actionText": "Get Kit",
+    "url": "#aarti-sangrah"
+  },
+  {
+    "id": "puja-vidhi",
+    "tab": "Puja Vidhi",
+    "size": "sm",
+    "badge": "₹500",
+    "badgeType": "500",
+    "title": "Puja Vidhi Guide",
+    "subtitle": "Step-by-step ritual procedures",
+    "actionText": "Get Kit",
+    "url": "#puja-vidhi"
+  },
+  {
+    "id": "puja-checklist",
+    "tab": "Puja Samagri Checklist",
+    "size": "hero",
+    "badge": "EXAM",
+    "badgeType": "exam",
+    "title": "Puja Samagri Checklist",
+    "subtitle": "Interactive checklist for puja items",
+    "actionText": "Open",
+    "url": "#puja-checklist"
+  }
+]
