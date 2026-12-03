@@ -2,6 +2,7 @@
   {
     "id": "free-govt-exam-alerts",
     "tab": "Govt Exams",
+    "stage": "exams",
     "size": "wide",
     "badge": "FREE",
     "badgeType": "free",
@@ -13,6 +14,7 @@
   {
     "id": "timed-practice-kit",
     "tab": "Timed Practice",
+    "stage": "college",
     "size": "sm",
     "badge": "₹200",
     "badgeType": "200",
@@ -24,6 +26,7 @@
   {
     "id": "memory-tricks-pack",
     "tab": "Memory Tricks",
+    "stage": "school",
     "size": "sm",
     "badge": "₹500",
     "badgeType": "500",
@@ -35,6 +38,7 @@
   {
     "id": "tap-abc-interactive",
     "tab": "Kids Interactive",
+    "stage": "preschool",
     "size": "hero",
     "badge": "TOOL",
     "badgeType": "tool",

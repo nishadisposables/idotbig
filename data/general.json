@@ -9,7 +9,8 @@
     "title": "General Catch-all",
     "subtitle": "Miscellaneous updates & tips",
     "actionText": "Get Kit",
-    "url": "#general-01"
+    "url": "#general-01",
+    "stage": "all"
   },
   {
     "id": "general-update",
@@ -21,7 +22,8 @@
     "title": "General Updates",
     "subtitle": "New posts & changes",
     "actionText": "Open",
-    "url": "#general-update"
+    "url": "#general-update",
+    "stage": "updates"
   },
   {
     "id": "general-guide",
@@ -33,6 +35,7 @@
     "title": "General Guides",
     "subtitle": "Tips & how‑tos",
     "actionText": "Get Kit",
-    "url": "#general-guide"
+    "url": "#general-guide",
+    "stage": "guides"
   }
 ]

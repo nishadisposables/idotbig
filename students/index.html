@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Students & Kids | idotbig</title>
+  <title>Students &amp; Kids | idotbig</title>
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -16,12 +16,15 @@
         <a href="../bhakti/index.html">Bhakti</a>
         <a href="../trading/index.html">Trading</a>
         <a href="../stats/index.html">Stats</a>
+        <a href="../general/index.html">General</a>
       </nav>
     </div>
   </header>
 
   <main style="max-width:var(--container); margin:0 auto; padding:0 var(--space-3) var(--space-5)">
     <h1 style="font-size:1.25rem; margin:var(--space-4) 0 var(--space-2)">Students &amp; Kids</h1>
+
+    <!-- Subtopic pills -->
     <div class="pill-row" id="tabPills">
       <span class="pill active" data-tab="All">All</span>
       <span class="pill" data-tab="Govt Exams">Govt Exams</span>
@@ -31,6 +34,19 @@
       <span class="pill" data-tab="Memory Tricks">Memory Tricks</span>
       <span class="pill" data-tab="Kids Interactive">Kids Interactive</span>
     </div>
+
+    <!-- Learner Stage selector -->
+    <div style="margin:var(--space-3) 0">
+      <label for="stageSelect" style="font-size:0.875rem; color:var(--ink-soft); margin-right:var(--space-2)">Learner Stage:</label>
+      <select id="stageSelect" style="padding:var(--space-2) var(--space-3); border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); color:var(--ink); font-size:0.875rem; min-height:var(--tap)">
+        <option value="all">All Stages</option>
+        <option value="preschool">Pre‑School</option>
+        <option value="school">School 1–12</option>
+        <option value="college">College</option>
+        <option value="exams">Competitive Exams</option>
+      </select>
+    </div>
+
     <section class="bento" id="studentsTiles" style="margin-top:var(--space-3)"></section>
 
     <section style="margin:var(--space-6) 0">
@@ -63,12 +79,6 @@
 
   <script src="../assets/app.js"></script>
   <script>
-    document.querySelectorAll('.quick-nav .pill').forEach(p => {
-      p.addEventListener('click', () => {
-        document.querySelectorAll('.quick-nav .pill').forEach(x => x.classList.remove('active'))
-        p.classList.add('active')
-      })
-    })
     // Modal link handling for compliance footer
     document.querySelectorAll('.modal-link').forEach(link => {
       link.addEventListener('click', e => {
@@ -78,7 +88,7 @@
       })
     })
     $idotbig.fetchJSON('../data/students.json').then(data => $idotbig.renderTiles(data, 'studentsTiles'))
-    $idotbig.applyTabFilter('studentsTiles', '#tabPills')
+    $idotbig.applyFilters('studentsTiles', '#tabPills', '#stageSelect')
     // Remember last visited niche
     (function() {
       const niche = localStorage.getItem('idotbig_active_niche');
