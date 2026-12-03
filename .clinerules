@@ -18,6 +18,31 @@ Maintain this exact directory structure. Do NOT create duplicate CSS files or in
 - `data/*.json` (`students.json`, `ladies.json`, `bhakti.json`, `trading.json`, `exams.json`)
 - `sitemap.xml` & `robots.txt`
 
+
+## 3. Mobile-First Policy
+- Design for `360px` mobile width first, then expand cleanly at `>= 768px`.
+- Bento grid: `repeat(2, 1fr)` (2 cols) below `640px`; `.tile-sm` = 1 col, `.tile-wide` / `.tile-hero` span 2 cols; auto-fill `>= 640px`; 12-col `>= 1024px`.
+- All interactive elements >= `44px` tap target (`--tap: 44px`).
+- Zero horizontal scroll; never exceed viewport width on mobile.
+
+## 4. Speed & File Size Discipline
+- Keep CSS/JS lightweight and modular; no external dependencies or build steps.
+- Image/icon assets must be compact and web‑optimised (PNG under ~50 KB recommended).
+- Total page weight should stay well under 100 KB gzipped where possible.
+
+## 5. Logo & Brand Placement
+- Use `assets/logo-idotbig.png` (`idotbig` logo) in every page header/brand identity, sized `>= 44px` so the red mark and `i.bi` lettering stay crisp and legible.
+- Use `assets/logo-richa.png` (`Richa Enterprises` logo) in the compliance footer beside `"idotbig is a digital initiative by Richa Enterprises"`, keeping `ENTERPRISES` legible on `360px` screens.
+
+## 6. Favicons & Social / WhatsApp Previews
+- Include `<link rel="icon">` and `<link rel="apple-touch-icon">` pointing to `assets/logo-idotbig.png` on every page.
+- Add Open Graph (`og:title`, `og:description`, `og:type`, `og:image`, `og:url`) + Twitter card tags so links shared on WhatsApp, X, and Facebook render clean previews.
+- `og:image` / `twitter:image` use `https://idotbig.example/assets/logo-idotbig.png`.
+
+## 7. Relative Paths & Isolation
+- Use relative paths: `assets/...` on root-level pages, `../assets/...` inside subfolders (`students/`, `ladies/`, `bhakti/`, `trading/`, `stats/`, `general/`). Never use leading slashes.
+- Keep each niche self-contained — zero cross-linking between niche tiles or widgets.
+
 ## 3. Daily Tile Addition Rule (Token-Saving Mode)
 When asked to "add a new tile", "add a daily product", or "add an exam alert":
 - **ONLY edit the target `data/*.json` file** (and `sitemap.xml` if a brand-new standalone HTML page was added).

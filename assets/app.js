@@ -9,15 +9,61 @@ window.$idotbig.renderTiles = function(data, containerId) {
   const container = document.getElementById(containerId)
   if (!container) return
   container.innerHTML = ''
+  const badgeMap = {free:'badge-free', '200':'badge-200', '500':'badge-500', exam:'badge-exam', tool:'badge-tool'}
   data.forEach(t => {
     const sizeClass = t.size || 'sm'
-    const badgeCls = ['badge-free','badge-200','badge-500','badge-exam','badge-tool'][t.badgeType] || 'badge-free'
+    const badgeCls = badgeMap[t.badgeType] || 'badge-free'
+    const isComingSoon = t.comingSoon === true || !t.url || t.url === '#'
     const tile = document.createElement('div')
-    tile.className = `tile tile-${sizeClass} ${badgeCls}`
+    tile.className = 'tile tile-' + sizeClass + ' ' + badgeCls + (isComingSoon ? ' coming-soon' : '')
     tile.dataset.tab = t.tab
-    tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost">${t.actionText}</span></div></div>`
+    if (t.stage) tile.dataset.stage = t.stage
+    if (isComingSoon) {
+      tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost coming-soon-btn">Coming Soon</span></div></div>`
+      tile.addEventListener('click', function(e) { e.preventDefault(); $idotbig.showToast('Coming soon: ' + t.title) })
+    } else {
+      tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost" data-url="${t.url}">${t.actionText}</span></div></div>`
+      const btn = tile.querySelector('.btn')
+      btn.addEventListener('click', function() { window.location.href = btn.getAttribute('data-url') })
+    }
     container.appendChild(tile)
   })
+  if (data.length === 0) $idotbig.showComingSoonPlaceholder(containerId)
+}
+
+window.$idotbig.showComingSoonPlaceholder = function(containerId) {
+  const container = document.getElementById(containerId)
+  if (!container) return
+  if (container.querySelector('.coming-soon-placeholder')) return
+  const ph = document.createElement('div')
+  ph.className = 'tile tile-wide coming-soon-placeholder'
+  ph.innerHTML = `<div class="card coming-soon-card"><h3>Coming Soon</h3><p>No items match the current filters. New content arrives soon.</p><div class="action"><button type="button" class="btn btn-primary show-all-btn">Show All</button></div></div>`
+  ph.querySelector('.show-all-btn').addEventListener('click', function() { window.$idotbig.resetFilters() })
+  container.appendChild(ph)
+}
+
+window.$idotbig.showToast = function(msg) {
+  let t = document.getElementById('idotbig-toast')
+  if (!t) {
+    t = document.createElement('div')
+    t.id = 'idotbig-toast'
+    t.style.cssText = 'position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--canvas); padding:8px 16px; border-radius:var(--radius); z-index:2000; font-size:0.875rem; display:none; pointer-events:none;'
+    document.body.appendChild(t)
+  }
+  t.textContent = msg
+  t.style.display = 'block'
+  clearTimeout(t._timer)
+  t._timer = setTimeout(function() { t.style.display = 'none' }, 2000)
+}
+
+window.$idotbig.resetFilters = function() {
+  const pills = document.querySelectorAll('.pill')
+  pills.forEach(function(p) { p.classList.remove('active') })
+  const all = document.querySelector('.pill[data-tab="All"]')
+  if (all) all.classList.add('active')
+  else if (pills.length) pills[0].classList.add('active')
+  const sel = document.getElementById('stageSelect')
+  if (sel) { sel.value = 'all'; sel.dispatchEvent(new Event('change')) }
 }
 
 window.$idotbig.renderStats = function(data, containerId) {
@@ -67,16 +113,38 @@ window.$idotbig.renderStats = function(data, containerId) {
 window.$idotbig.applyTabFilter = function(tilesContainerId, pillContainerId) {
   const pills = document.querySelectorAll(`${pillContainerId} .pill`)
   const tiles = document.querySelectorAll(`#${tilesContainerId} .tile`)
-  const update = () => {
+  const update = function() {
     const active = Array.from(pills).find(p => p.classList.contains('active'))
     const target = active ? active.dataset.tab : 'All'
-    tiles.forEach(t => t.style.display = (target === 'All' || t.dataset.tab === target) ? '' : 'none')
+    tiles.forEach(function(t) { t.style.display = (target === 'All' || t.dataset.tab === target) ? '' : 'none'; })
   }
-  pills.forEach(p => p.addEventListener('click', () => {
-    pills.forEach(x => x.classList.remove('active'))
-    p.classList.add('active')
-    update()
-  }))
+  pills.forEach(function(p) { p.addEventListener('click', function() { pills.forEach(x => x.classList.remove('active')); p.classList.add('active'); update(); }) })
+  update()
+}
+
+window.$idotbig.applyFilters = function(tilesContainerId, pillContainerId, stageSelectorId) {
+  const pills = document.querySelectorAll(pillContainerId + ' .pill')
+  const stageSel = document.getElementById(stageSelectorId.replace('#',''))
+  const tilesEl = document.getElementById(tilesContainerId)
+  if (!tilesEl) return
+  const update = function() {
+    const activeTab = Array.from(pills).find(p => p.classList.contains('active'))
+    const targetTab = activeTab ? activeTab.dataset.tab : 'All'
+    let targetStage = 'all'
+    if (stageSel) { targetStage = stageSel.value || 'all' }
+    let visibleCount = 0
+    tilesEl.forEach(function(t) {
+      const tabOk = (targetTab === 'All' || t.dataset.tab === targetTab)
+      const stageOk = (targetStage === 'all' || (t.dataset.stage && t.dataset.stage === targetStage))
+      t.style.display = (tabOk && stageOk) ? '' : 'none'
+      if (tabOk && stageOk) visibleCount++
+    })
+    // show / hide coming-soon placeholder
+    const ph = document.getElementById(tilesContainerId)
+    if (ph) ph.style.display = visibleCount ? 'none' : 'block'
+  }
+  pills.forEach(function(p) { p.addEventListener('click', function() { pills.forEach(x => x.classList.remove('active')); p.classList.add('active'); update(); }) })
+  if (stageSel) stageSel.addEventListener('change', update)
   update()
 }
 
