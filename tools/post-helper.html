@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>idotbig Local Helper (localhost:8080)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; background: #f8fafc; color: #0f172a; }
+    .box { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+    .meta { font-size: 0.82rem; color: #334155; background: #f1f5f9; padding: 0.6rem 0.8rem; border-radius: 8px; margin-top: 0.5rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-top: 0.75rem; }
+    input, select, textarea { width: 100%; padding: 0.55rem; margin-top: 0.25rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; }
+    button { margin-top: 0.9rem; padding: 0.65rem 1.05rem; border: 0; border-radius: 8px; background: #0f172a; color: #fff; font-weight: 600; cursor: pointer; margin-right: 0.5rem; }
+    button.primary { background: #15803d; }
+    button.secondary { background: #334155; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 10px; overflow-x: auto; font-size: 0.82rem; }
+    img.preview { max-width: 240px; margin-top: 0.75rem; border-radius: 8px; display: none; }
+    .hidden { display: none; }
+    .status { display: block; font-size: 0.85rem; font-weight: 600; margin-top: 0.75rem; white-space: pre-wrap; }
+    .ok { color: #15803d; }
+    .err { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <h1>idotbig Local Helper — WebP, JSON &amp; Git Push</h1>
+  <div class="meta" id="serverStatus">
+    Run <code>python tools/publish_server.py</code> from your project root and open <code>http://localhost:8080/tools/post-helper.html</code>.
+  </div>
+
+  <div class="box">
+    <label for="section">Target Section</label>
+    <select id="section" onchange="toggleMode()">
+      <option value="news-views" data-json="../data/news-views.json" data-img-dir="../assets/news/">News &amp; Views (Article + Expandable + Video)</option>
+      <option value="students" data-json="../data/students.json" data-img-dir="../assets/products/">Product Tab — Students</option>
+      <option value="ladies" data-json="../data/ladies.json" data-img-dir="../assets/products/">Product Tab — Ladies</option>
+      <option value="bhakti" data-json="../data/bhakti.json" data-img-dir="../assets/products/">Product Tab — Bhakti</option>
+      <option value="trading" data-json="../data/trading.json" data-img-dir="../assets/products/">Product Tab — Trading</option>
+      <option value="general" data-json="../data/general.json" data-img-dir="../assets/products/">Product Tab — General</option>
+      <option value="stats" data-json="../data/stats.json" data-img-dir="../assets/stats/">Stats Dashboard (KPI / Progress Metric)</option>
+    </select>
+    <div class="meta" id="jsonFileInfo">Checking local JSON file...</div>
+
+    <div id="common-fields">
+      <label for="title">Title / Headline / Metric Label</label>
+      <input id="title" type="text" placeholder="Enter title or label" />
+
+      <label for="date">Date</label>
+      <input id="date" type="date" />
+
+      <label for="overview">Overview / Short Summary</label>
+      <textarea id="overview" rows="2" placeholder="Short summary shown before expanding"></textarea>
+    </div>
+
+    <div id="news-fields">
+      <label for="body">Full Article Paragraphs (one paragraph per line)</label>
+      <textarea id="body" rows="4" placeholder="Paragraph 1&#10;Paragraph 2"></textarea>
+      <label for="yt">YouTube URL (optional)</label>
+      <input id="yt" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+      <label for="fb">Facebook URL (optional)</label>
+      <input id="fb" type="url" placeholder="https://www.facebook.com/..." />
+    </div>
+
+    <div id="product-fields" class="hidden">
+      <label for="badge">Badge / Status (e.g., Free, Guide, Coming Soon)</label>
+      <input id="badge" type="text" placeholder="Free" />
+      <label for="superprofile">SuperProfile Link</label>
+      <input id="superprofile" type="url" placeholder="https://superprofile.bio/..." />
+      <label for="notes">Expanded Details / Notes</label>
+      <textarea id="notes" rows="3" placeholder="Extra details shown when user clicks overview"></textarea>
+    </div>
+
+    <div id="stats-fields" class="hidden">
+      <label for="statValue">Current Value (e.g., 84%, 1,250, 12)</label>
+      <input id="statValue" type="text" placeholder="75%" />
+      <label for="statProgress">Progress Bar % (0–100, optional)</label>
+      <input id="statProgress" type="number" min="0" max="100" placeholder="75" />
+      <label for="statDelta">Trend / Note (e.g., +12% this month)</label>
+      <input id="statDelta" type="text" placeholder="+12% vs last cycle" />
+    </div>
+
+    <label for="imgFile">Image to Compress (.webp, max width 1000px, 0.8 quality)</label>
+    <input id="imgFile" type="file" accept="image/*" onchange="handleImage(event)" />
+    <label for="imgPath">Saved Relative Image Path</label>
+    <input id="imgPath" type="text" value="../assets/news/post.webp" />
+    <img id="imgPreview" class="preview" alt="Compressed preview" />
+
+    <div>
+      <button type="button" class="secondary" onclick="generateJSON()">Preview JSON</button>
+      <button type="button" class="primary" id="postBtn" onclick="publishAndPush()">Post &amp; Push to GitHub</button>
+      <button type="button" id="dlBtn" class="hidden secondary" onclick="downloadWebp()">Download .webp</button>
+      <button type="button" class="secondary" onclick="copyJSON()">Copy JSON</button>
+    </div>
+    <div class="status" id="actionStatus"></div>
+  </div>
+
+  <div class="box">
+    <strong>Generated JSON Object</strong>
+    <pre id="output">{}</pre>
+  </div>
+
+  <script>
+    let webpDataUrl = null;
+    let lastGeneratedObj = null;
+    document.getElementById('date').value = new Date().toISOString().slice(0, 10);
+
+    if (window.location.protocol === 'file:') {
+      document.getElementById('serverStatus').innerHTML =
+        'Opened via <code>file://</code>. Start <code>python tools/publish_server.py</code> and open <code>http://localhost:8080/tools/post-helper.html</code>.';
+    }
+
+    function getSelectedSectionMeta() {
+      const sel = document.getElementById('section');
+      const opt = sel.options[sel.selectedIndex];
+      return {
+        value: sel.value,
+        jsonPath: opt.getAttribute('data-json'),
+        imgDir: opt.getAttribute('data-img-dir')
+      };
+    }
+
+    async function inspectTargetJSON() {
+      const { jsonPath } = getSelectedSectionMeta();
+      const infoEl = document.getElementById('jsonFileInfo');
+      if (window.location.protocol === 'file:') {
+        infoEl.textContent = `Target file: ${jsonPath.replace('../', '')}`;
+        return;
+      }
+      try {
+        const res = await fetch(`${jsonPath}?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const count = Array.isArray(data) ? data.length : 0;
+        infoEl.textContent = `Target file: ${jsonPath.replace('../', '')} — ${count} existing item(s).`;
+      } catch (err) {
+        infoEl.textContent = `Target file: ${jsonPath.replace('../', '')} — will create on first post.`;
+      }
+    }
+
+    function toggleMode() {
+      const { value, imgDir } = getSelectedSectionMeta();
+      const isNews = value === 'news-views';
+      const isStats = value === 'stats';
+      const isProduct = !isNews && !isStats;
+
+      document.getElementById('news-fields').classList.toggle('hidden', !isNews);
+      document.getElementById('product-fields').classList.toggle('hidden', !isProduct);
+      document.getElementById('stats-fields').classList.toggle('hidden', !isStats);
+
+      const defaultFile = isNews ? 'post.webp' : (isStats ? 'stat.webp' : 'item.webp');
+      document.getElementById('imgPath').value = `${imgDir}${defaultFile}`;
+      inspectTargetJSON();
+    }
+
+    function handleImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const cleanBase = file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9-_]+/g, '-');
+      const { imgDir } = getSelectedSectionMeta();
+      document.getElementById('imgPath').value = `${imgDir}${cleanBase || 'image'}.webp`;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1000;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          webpDataUrl = canvas.toDataURL('image/webp', 0.8);
+          const preview = document.getElementById('imgPreview');
+          preview.src = webpDataUrl;
+          preview.style.display = 'block';
+          document.getElementById('dlBtn').classList.remove('hidden');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function downloadWebp() {
+      if (!webpDataUrl) return;
+      const a = document.createElement('a');
+      a.href = webpDataUrl;
+      const fileName = (document.getElementById('imgPath').value.split('/').pop() || 'image.webp').replace(/\.[^.]+$/, '.webp');
+      a.download = fileName;
+      a.click();
+    }
+
+    function buildObject() {
+      const { value } = getSelectedSectionMeta();
+      const title = document.getElementById('title').value.trim();
+      const date = document.getElementById('date').value;
+      const overview = document.getElementById('overview').value.trim();
+      const image = document.getElementById('imgPath').value.trim();
+      const id = `${date}-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24) || 'item'}`;
+
+      if (value === 'news-views') {
+        return {
+          id,
+          date,
+          title,
+          image,
+          overview,
+          fullArticle: document.getElementById('body').value.split('\n').map(s => s.trim()).filter(Boolean),
+          youtubeUrl: document.getElementById('yt').value.trim(),
+          facebookUrl: document.getElementById('fb').value.trim()
+        };
+      }
+      if (value === 'stats') {
+        return {
+          id,
+          date,
+          label: title,
+          value: document.getElementById('statValue').value.trim(),
+          progress: Number(document.getElementById('statProgress').value || 0),
+          delta: document.getElementById('statDelta').value.trim(),
+          overview,
+          image
+        };
+      }
+      return {
+        id,
+        section: value,
+        date,
+        title,
+        badge: document.getElementById('badge').value.trim() || 'Free',
+        image,
+        overview,
+        details: document.getElementById('notes').value.trim(),
+        superProfileUrl: document.getElementById('superprofile').value.trim()
+      };
+    }
+
+    function generateJSON() {
+      lastGeneratedObj = buildObject();
+      document.getElementById('output').textContent = JSON.stringify(lastGeneratedObj, null, 2);
+      return lastGeneratedObj;
+    }
+
+    async function publishAndPush() {
+      const statusEl = document.getElementById('actionStatus');
+      const postBtn = document.getElementById('postBtn');
+      const item = generateJSON();
+
+      if (!item.title) {
+        statusEl.className = 'status err';
+        statusEl.textContent = 'Please enter a title or label before posting.';
+        return;
+      }
+
+      postBtn.disabled = true;
+      statusEl.className = 'status';
+      statusEl.textContent = 'Saving image, updating JSON, and pushing to GitHub...';
+
+      const { value } = getSelectedSectionMeta();
+      try {
+        const res = await fetch('/api/publish', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            section: value,
+            item,
+            imagePath: item.image,
+            imageBase64: webpDataUrl || ''
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        statusEl.className = 'status ok';
+        statusEl.textContent = `${data.message}${data.gitOutput ? '\n' + data.gitOutput : ''}`;
+        inspectTargetJSON();
+      } catch (err) {
+        statusEl.className = 'status err';
+        statusEl.textContent = `Publish failed: ${err.message}`;
+      } finally {
+        postBtn.disabled = false;
+      }
+    }
+
+    function copyJSON() {
+      const text = document.getElementById('output').textContent;
+      const statusEl = document.getElementById('actionStatus');
+      navigator.clipboard?.writeText(text).then(() => {
+        statusEl.className = 'status ok';
+        statusEl.textContent = 'Copied JSON to clipboard.';
+      });
+    }
+
+    inspectTargetJSON();
+  </script>
+</body>
+</html>

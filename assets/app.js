@@ -199,6 +199,18 @@ window.$idotbig.applyFilters = function(tilesContainerId, pillContainerId, stage
 window.$idotbig.openModal = function(id) { const m = document.getElementById(id); if (m) m.setAttribute('open','') }
 window.$idotbig.closeModal = function(id) { const m = document.getElementById(id); if (m) m.removeAttribute('open') }
 
+window.$idotbig.setActiveNav = function() {
+  var links = document.querySelectorAll('.main-nav a, .topbar a');
+  for (var i = 0; i < links.length; i += 1) {
+    var href = links[i].getAttribute('href');
+    if (!href) continue;
+    var seg = href.replace(/^.*\//,'').replace(/#.*$/,'');
+    var cur = window.location.pathname.replace(/^.*\//,'').replace(/#.*$/,'');
+    if (seg && seg === cur) links[i].classList.add('active');
+  }
+};
+window.$idotbig.setActiveNav();
+
 const modalBgNodes = document.querySelectorAll('.modal-bg');
 for (let i = 0; i < modalBgNodes.length; i += 1) {
   modalBgNodes[i].addEventListener('click', function(e) {
