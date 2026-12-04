@@ -10,7 +10,11 @@
     "subtitle": "Miscellaneous updates & tips",
     "actionText": "Get Kit",
     "url": "#general-01",
-    "stage": "all"
+    "stage": "all",
+    "superProfileUrl": "https://superprofile.bio/idotbig/general",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   },
   {
     "id": "general-update",
@@ -23,7 +27,11 @@
     "subtitle": "New posts & changes",
     "actionText": "Open",
     "url": "#general-update",
-    "stage": "updates"
+    "stage": "updates",
+    "superProfileUrl": "https://superprofile.bio/idotbig/general",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   },
   {
     "id": "general-guide",
@@ -36,6 +44,10 @@
     "subtitle": "Tips & how‑tos",
     "actionText": "Get Kit",
     "url": "#general-guide",
-    "stage": "guides"
+    "stage": "guides",
+    "superProfileUrl": "https://superprofile.bio/idotbig/general",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   }
 ]

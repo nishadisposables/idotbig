@@ -29,4 +29,8 @@
     <loc>https://idotbig.example/general/index.html</loc>
     <title>General | idotbig</title>
   </url>
+  <url>
+    <loc>https://idotbig.example/news-views/index.html</loc>
+    <title>News & Views</title>
+  </url>
 </urlset>

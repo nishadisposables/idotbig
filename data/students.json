@@ -9,7 +9,11 @@
     "title": "Free Govt Exam Alerts",
     "subtitle": "Daily updates for SSC, UPSC, Banking & Railway",
     "actionText": "Open",
-    "url": "#govt-exams"
+    "url": "#govt-exams",
+    "superProfileUrl": "https://superprofile.bio/idotbig/students",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   },
   {
     "id": "timed-practice-kit",
@@ -21,7 +25,11 @@
     "title": "Timed Practice Kit",
     "subtitle": "50 timed MCQs with answer key & analysis",
     "actionText": "Get Kit",
-    "url": "#timed-practice"
+    "url": "#timed-practice",
+    "superProfileUrl": "https://superprofile.bio/idotbig/students",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   },
   {
     "id": "memory-tricks-pack",
@@ -33,7 +41,11 @@
     "title": "Memory Tricks Pack",
     "subtitle": "Mnemonics, mind-maps & revision sheets",
     "actionText": "Get Kit",
-    "url": "#memory-tricks"
+    "url": "#memory-tricks",
+    "superProfileUrl": "https://superprofile.bio/idotbig/students",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   },
   {
     "id": "tap-abc-interactive",
@@ -45,6 +57,10 @@
     "title": "Tap-to-Speak ABC",
     "subtitle": "Tap a letter to hear it, double-tap for a word",
     "actionText": "Open",
-    "url": "#tap-abc"
+    "url": "#tap-abc",
+    "superProfileUrl": "https://superprofile.bio/idotbig/students",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   }
 ]

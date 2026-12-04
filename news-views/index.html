@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News & Views — idotbig</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #b91c1c;
+      --accent-soft: #fef2f2;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 3rem;
+    }
+
+    /* Compact Universe Switcher */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .topbar a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      color: var(--muted);
+      background: #f1f5f9;
+    }
+    .topbar a.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem;
+    }
+
+    /* Universe Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.25rem;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+    .hero h1 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 0.35rem; }
+    .hero p { font-size: 0.92rem; color: #cbd5e1; }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Article Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 1rem;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Clickable Overview Trigger */
+    .card-trigger {
+      cursor: pointer;
+      user-select: none;
+    }
+    .card-cover {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+    }
+    .card-summary-wrap {
+      padding: 1.15rem 1.25rem;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+    }
+    .video-pill {
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+    }
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 0.45rem;
+      color: var(--ink);
+    }
+    .card-overview {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .expand-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Expanded Body */
+    .card-expanded {
+      display: none;
+      padding: 0 1.25rem 1.35rem;
+      border-top: 1px dashed var(--border);
+      margin-top: 0.25rem;
+      padding-top: 1rem;
+    }
+    .card.is-open .card-expanded {
+      display: block;
+    }
+    .img-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 0.85rem;
+    }
+    .article-body p {
+      font-size: 0.96rem;
+      color: #1e293b;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Video Actions & On-Demand Player */
+    .media-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .btn-media {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-yt { background: #dc2626; color: #fff; }
+    .btn-fb { background: #1877f2; color: #fff; }
+    .btn-embed { background: #0f172a; color: #fff; }
+
+    .embed-box {
+      margin-top: 0.9rem;
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+    }
+    .embed-box iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Topbar Switcher (News & Views sits first) -->
+  <nav class="topbar" aria-label="Universe Switcher">
+    <a href="../index.html">Home</a>
+    <a href="./index.html" class="active">News &amp; Views</a>
+    <a href="../students/index.html">Students</a>
+    <a href="../ladies/index.html">Ladies</a>
+    <a href="../bhakti/index.html">Bhakti</a>
+    <a href="../stats/index.html">Stats</a>
+    <a href="../trading/index.html">Trading</a>
+    <a href="../general/index.html">General</a>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <span class="hero-badge">Flagship Universe</span>
+      <h1>News &amp; Views</h1>
+      <p>Daily perspectives, ground reports, and video breakdowns.</p>
+    </header>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All Views</button>
+      <button class="filter-btn" data-filter="video">With Video</button>
+      <button class="filter-btn" data-filter="article">Article Only</button>
+    </div>
+
+    <section id="feed" aria-live="polite"></section>
+  </main>
+
+  <script>
+    let allPosts = [];
+
+    function getYouTubeId(url) {
+      if (!url) return null;
+      const match = url.match(/(?:v=|youtu\.be\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : null;
+    }
+
+    function renderFeed(filter = 'all') {
+      const feed = document.getElementById('feed');
+      const filtered = allPosts.filter(post => {
+        const hasVideo = Boolean(post.youtubeUrl || post.facebookUrl);
+        if (filter === 'video') return hasVideo;
+        if (filter === 'article') return !hasVideo;
+        return true;
+      });
+
+      if (!filtered.length) {
+        feed.innerHTML = '<p style="color:#64748b;padding:1rem;">No posts in this category yet.</p>';
+        return;
+      }
+
+      feed.innerHTML = filtered.map(post => {
+        const ytId = getYouTubeId(post.youtubeUrl);
+        const hasVideo = Boolean(post.youtubeUrl || post.facebookUrl);
+        const paragraphs = (post.fullArticle || [])
+          .map(p => `<p>${p}</p>`)
+          .join('');
+
+        return `
+          <article class="card" id="post-${post.id}">
+            <div class="card-trigger" onclick="toggleArticle('${post.id}')" role="button" tabindex="0" aria-expanded="false">
+              ${post.image ? `<img class="card-cover" src="${post.image}" alt="${post.title}" loading="lazy" />` : ''}
+              <div class="card-summary-wrap">
+                <div class="meta-row">
+                  <div>
+                    <span class="tag">${post.tag || 'Daily View'}</span>
+                    ${hasVideo ? '<span class="video-pill">Video Breakdown</span>' : ''}
+                  </div>
+                  <time datetime="${post.date}">${post.date}</time>
+                </div>
+                <h2 class="card-title">${post.title}</h2>
+                <p class="card-overview">${post.overview}</p>
+                <span class="expand-hint" id="hint-${post.id}">Read full view ↓</span>
+              </div>
+            </div>
+
+            <div class="card-expanded" id="body-${post.id}">
+              ${post.imageCaption ? `<div class="img-caption">${post.imageCaption}</div>` : ''}
+              <div class="article-body">${paragraphs}</div>
+
+              ${hasVideo ? `
+                <div class="media-actions">
+                  ${ytId ? `<button class="btn-media btn-embed" onclick="loadYouTube('${post.id}', '${ytId}')">▶ Play Video Here</button>` : ''}
+                  ${post.youtubeUrl ? `<a class="btn-media btn-yt" href="${post.youtubeUrl}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ''}
+                  ${post.facebookUrl ? `<a class="btn-media btn-fb" href="${post.facebookUrl}" target="_blank" rel="noopener">Watch on Facebook ↗</a>` : ''}
+                </div>
+                <div id="player-${post.id}"></div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleArticle(id) {
+      const card = document.getElementById(`post-${id}`);
+      const hint = document.getElementById(`hint-${id}`);
+      const trigger = card.querySelector('.card-trigger');
+      const isOpen = card.classList.toggle('is-open');
+
+      trigger.setAttribute('aria-expanded', isOpen);
+      hint.textContent = isOpen ? 'Collapse view ↑' : 'Read full view ↓';
+    }
+
+    function loadYouTube(id, ytId) {
+      const slot = document.getElementById(`player-${id}`);
+      slot.innerHTML = `
+        <div class="embed-box">
+          <iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderFeed(btn.dataset.filter);
+      });
+    });
+
+    // Keyboard accessibility for card triggers
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card-trigger')) {
+        e.preventDefault();
+        e.target.click();
+      }
+    });
+
+    fetch('../data/news-views.json')
+      .then(res => res.json())
+      .then(data => {
+        allPosts = data;
+        renderFeed('all');
+      })
+      .catch(() => {
+        document.getElementById('feed').innerHTML =
+          '<p style="color:#b91c1c;">Unable to load news-views.json. Ensure you are running via a local server or GitHub Pages.</p>';
+      });
+  </script>
+</body>
+</html>

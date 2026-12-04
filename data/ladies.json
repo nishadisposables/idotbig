@@ -8,7 +8,11 @@
     "title": "Top + Bottom Colour Matcher",
     "subtitle": "Find harmonious outfit colour pairs instantly",
     "actionText": "Open",
-    "url": "#colour-matcher"
+    "url": "#colour-matcher",
+    "superProfileUrl": "https://superprofile.bio/idotbig/ladies",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   },
   {
     "id": "saree-dress-guide",
@@ -19,7 +23,11 @@
     "title": "Saree & Dress Guide",
     "subtitle": "Drape styles, fabrics & occasion picks",
     "actionText": "Open",
-    "url": "#saree-guide"
+    "url": "#saree-guide",
+    "superProfileUrl": "https://superprofile.bio/idotbig/ladies",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   },
   {
     "id": "daily-planners",
@@ -30,7 +38,11 @@
     "title": "Daily Planners Bundle",
     "subtitle": "Printable planners for home & work",
     "actionText": "Get Kit",
-    "url": "#daily-planners"
+    "url": "#daily-planners",
+    "superProfileUrl": "https://superprofile.bio/idotbig/ladies",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   },
   {
     "id": "festive-lookbook",
@@ -41,6 +53,10 @@
     "title": "Festive Lookbook",
     "subtitle": "Complete festive wardrobe planning kit",
     "actionText": "Get Kit",
-    "url": "#festive-lookbook"
+    "url": "#festive-lookbook",
+    "superProfileUrl": "https://superprofile.bio/idotbig/ladies",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   }
 ]

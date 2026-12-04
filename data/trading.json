@@ -8,7 +8,11 @@
     "title": "Risk Management Checklist",
     "subtitle": "Position sizing, stop-loss & drawdown rules",
     "actionText": "Open",
-    "url": "#risk-checklist"
+    "url": "#risk-checklist",
+    "superProfileUrl": "https://superprofile.bio/idotbig/trading",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   },
   {
     "id": "trade-journal",
@@ -19,7 +23,11 @@
     "title": "Trade Journal Template",
     "subtitle": "Structured logging for review & improvement",
     "actionText": "Get Kit",
-    "url": "#trade-journal"
+    "url": "#trade-journal",
+    "superProfileUrl": "https://superprofile.bio/idotbig/trading",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   },
   {
     "id": "pre-market-routine",
@@ -30,7 +38,11 @@
     "title": "Pre-Market Routine Kit",
     "subtitle": "Watchlist, bias & risk framework",
     "actionText": "Get Kit",
-    "url": "#pre-market"
+    "url": "#pre-market",
+    "superProfileUrl": "https://superprofile.bio/idotbig/trading",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   },
   {
     "id": "position-calculator",
@@ -41,6 +53,10 @@
     "title": "Position Size Calculator",
     "subtitle": "Calculate lot size from risk % & SL",
     "actionText": "Open",
-    "url": "#pos-calc"
+    "url": "#pos-calc",
+    "superProfileUrl": "https://superprofile.bio/idotbig/trading",
+    "image": "",
+    "details": "",
+    "comingSoon": false
   }
 ]

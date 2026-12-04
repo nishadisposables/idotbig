@@ -1,0 +1,19 @@
+[
+  {
+    "id": "2026-12-04-view-1",
+    "date": "2026-12-04",
+    "tag": "Daily View",
+    "title": "Your Headline Here",
+    "image": "../assets/news/sample-cover.webp",
+    "imageCaption": "Optional brief context for the photo",
+    "overview": "2–3 lines of overview visible by default. Clicking anywhere on the card expands the full article below.",
+    "fullArticle": [
+      "First paragraph of your detailed view.",
+      "Second paragraph expanding on the topic.",
+      "Final takeaway or conclusion."
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=VIDEO_ID",
+    "facebookUrl": "https://www.facebook.com/reel/REEL_ID",
+    "featured": true
+  }
+]

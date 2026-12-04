@@ -46,8 +46,9 @@ header {position:sticky; top:0; background: var(--canvas); z-index:200; border-b
 .main-header {display:flex; align-items:center; justify-content:space-between; height: var(--header-h); padding:0 var(--space-3)}
 .logo {font-weight:700; font-size:1.25rem; color: var(--accent)}
 .main-nav {display:flex; flex-wrap:wrap; margin-left:var(--space-4);}
-.main-nav a {margin-left:var(--space-4); color:var(--ink); text-decoration:none; font-size:0.875rem}
+.main-nav a {margin-left:var(--space-4); color:var(--ink); text-decoration:none; font-size:0.875rem; flex-shrink:0}
 .main-nav a:hover {color: var(--accent)}
+@media (max-width: 639px) {.main-nav {overflow-x:auto; flex-wrap:nowrap;}}
 
 /* --- Footer --- */
 footer {padding:var(--space-5) 0; color:var(--ink-soft); font-size:0.8rem; border-top:1px solid var(--line)}

@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -21,8 +21,10 @@
 <body>
   <header>
     <div class="main-header">
-      <a class="logo" href="../index.html"><img src="assets/logo-idotbig.png" alt="idotbig logo" width="32" height="32"></a>
+      <a class="logo" href="index.html"><img src="assets/logo-idotbig.png" alt="idotbig logo" width="32" height="32"></a>
       <nav class="main-nav">
+        <a href="news-views/index.html">News &amp; Views</a>
+        <a href="index.html">Home</a>
         <a href="students/index.html">Students</a>
         <a href="ladies/index.html">Ladies</a>
         <a href="bhakti/index.html">Bhakti</a>
@@ -37,6 +39,12 @@
     <section class="category-hero" style="margin:var(--space-4) 0 var(--space-5)">
       <h2 style="margin:0 0 var(--space-2); font-size:1.15rem;">Explore by category</h2>
       <p style="margin:0 0 var(--space-3); color:var(--ink-soft); font-size:0.875rem;">Tap any category to open its toolkit.</p>
+      <a href="news-views/index.html" class="bento-tile hero-news-tile" style="display:block; width:100%; margin-bottom:var(--space-3); padding:var(--space-4); border-radius:var(--radius); background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#fff; text-decoration:none; border:1px solid #334155; box-shadow:0 8px 24px rgba(15,23,42,0.15);">
+        <span class="badge" style="display:inline-block; font-size:0.7rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; background:var(--accent); color:#fff; padding:0.2rem 0.5rem; border-radius:6px; margin-bottom:0.5rem;">NEWS &amp; VIEWS &bull; LATEST</span>
+        <h2 id="latest-nv-title" style="margin:0 0 var(--space-2); font-size:1.25rem; line-height:1.3;">Daily Perspectives &amp; Video Commentary</h2>
+        <p id="latest-nv-overview" style="margin:0; font-size:0.9rem; color:#cbd5e1;">Tap to read today&apos;s view and watch breakdowns.</p>
+        <img id="latest-nv-img" src="" alt="" style="display:none; width:100%; max-height:200px; object-fit:cover; border-radius:var(--radius); margin-top:var(--space-3);" />
+      </a>
       <section class="bento" id="category-tiles" style="margin-top:var(--space-3)"></section>
     </section>
   </main>
@@ -116,6 +124,27 @@
       }
     })();
     $idotbig.fetchJSON('data/niches.json').then(data => $idotbig.renderCategories(data.niches, 'category-tiles'));
+
+    // News & Views hero tile: show latest post headline/overview/date and optional cover image
+    fetch('data/news-views.json')
+      .then(r => r.json())
+      .then(posts => {
+        if (!posts || !posts.length) return;
+        const latest = posts[0];
+        const titleEl = document.getElementById('latest-nv-title');
+        const overviewEl = document.getElementById('latest-nv-overview');
+        const imgEl = document.getElementById('latest-nv-img');
+        if (titleEl) titleEl.textContent = latest.title || 'Daily Perspectives & Video Commentary';
+        if (overviewEl) overviewEl.textContent = latest.overview || 'Tap to read today’s view and watch breakdowns.';
+        if (imgEl && latest.image) {
+          // Strip leading '../' since this page lives at root
+          let src = latest.image.replace(/^\.\.\//, '');
+          if (!src) src = latest.image;
+          imgEl.src = src;
+          imgEl.alt = latest.title || 'News cover';
+          imgEl.style.display = 'block';
+        }
+      });
   </script>
 </body>
 </html>
