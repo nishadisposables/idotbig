@@ -1,6 +1,6 @@
 [
   {"id":"free-govt-alerts","tab":"Govt Exams","size":"wide","badge":"FREE","badgeType":"free","title":"Free Govt Exam Alerts","subtitle":"Daily updates for SSC, UPSC, Banking & Railway","actionText":"Open","url":"#govt-exams"},
-  {"id":"timed-practice-kit","tab":"Timed Practice","size":"sm","badge":"₹200","badgeType":"200","title":"Timed Practice Kit","subtitle":"50 timed MCQs with answer key & analysis","actionText":"Get Kit","url":"#timed-practice"},
-  {"id":"memory-tricks-pack","tab":"Memory Tricks","size":"sm","badge":"₹500","badgeType":"500","title":"Memory Tricks Pack","subtitle":"Mnemonics, mind-maps & revision sheets","actionText":"Get Kit","url":"#memory-tricks"},
+  {"id":"timed-practice-kit","tab":"Timed Practice","size":"sm","badge":"Rs200","badgeType":"200","title":"Timed Practice Kit","subtitle":"50 timed MCQs with answer key & analysis","actionText":"Get Kit","url":"#timed-practice"},
+  {"id":"memory-tricks-pack","tab":"Memory Tricks","size":"sm","badge":"Rs500","badgeType":"500","title":"Memory Tricks Pack","subtitle":"Mnemonics, mind-maps & revision sheets","actionText":"Get Kit","url":"#memory-tricks"},
   {"id":"tap-abc-interactive","tab":"Kids Interactive","size":"hero","badge":"TOOL","badgeType":"tool","title":"Tap-to-Speak ABC","subtitle":"Tap a letter to hear it, double-tap for a word","actionText":"Open","url":"#tap-abc"}
 ]

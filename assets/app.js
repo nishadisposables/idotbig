@@ -22,7 +22,7 @@ window.$idotbig.renderTiles = function(data, containerId) {
       tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost coming-soon-btn">Coming Soon</span></div></div>`
       tile.addEventListener('click', function(e) { e.preventDefault(); $idotbig.showToast('Coming soon: ' + t.title) })
     } else {
-      tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost" data-url="${t.url}">${t.actionText}</span><button type="button" class="btn btn-ghost share-tile" title="Share" >🔗</button></div></div>`
+      tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost" data-url="${t.url}">${t.actionText}</span><button type="button" class="btn btn-ghost share-tile" title="Share" >Share</button></div></div>`
       const btn = tile.querySelector('.btn:not(.share-tile)')
       btn.addEventListener('click', function() { window.location.href = btn.getAttribute('data-url') })
       const sb = tile.querySelector('.share-tile')
@@ -87,7 +87,7 @@ window.$idotbig.renderCategories = function(data, containerId) {
       <div class="category-badge">${t.badge}</div>
       <h3>${t.title}</h3>
       <p class="category-tagline">${t.tagline}</p>
-      <button type="button" class="btn btn-ghost share-tile" title="Share" style="margin-top:var(--space-2); width:auto" >🔗 Share</button>
+      <button type="button" class="btn btn-ghost share-tile" title="Share" style="margin-top:var(--space-2); width:auto" >Share</button>
     `
     tile.addEventListener('click', function() {
       window.location.href = t.url
@@ -215,7 +215,7 @@ window.$idotbig.setActiveNav = function() {
 };
 window.$idotbig.setActiveNav();
 
-/* ── Search helpers ── */
+/* -- Search helpers -- */
 window.$idotbig.searchItems = function(data, query) {
   if (!query || !query.trim()) return [];
   const q = query.toLowerCase().trim();
@@ -316,7 +316,7 @@ window.$idotbig.initSearch = function(options) {
   return { render: render, input: input, results: results };
 };
 
-/* ── Share helper ── */
+/* -- Share helper -- */
 window.$idotbig.shareItem = function(item, section) {
   const title = item.title || item.label || item.headlineValue || 'idotbig';
   const overview = item.overview || item.subtitle || '';
@@ -327,33 +327,33 @@ window.$idotbig.shareItem = function(item, section) {
   const opts = [
     {
       label: 'WhatsApp',
-      icon: '💬',
+      icon: 'chat',
       url: `https://wa.me/?text=${encodeURIComponent(shareText + '\n' + itemUrl)}`
     },
     {
       label: 'Facebook',
-      icon: '📘',
+      icon: 'facebook',
       url: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(itemUrl)}`
     },
     {
       label: 'X.com',
-      icon: '𝕏',
+      icon: 'X',
       url: `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(itemUrl)}`
     },
     {
       label: 'YouTube',
-      icon: '▶️',
+      icon: 'play',
       url: item.youtubeUrl ? item.youtubeUrl : itemUrl
     },
     {
       label: 'Instagram',
-      icon: '📸',
+      icon: 'photo',
       url: null, // handled specially: copy link + hint
       copy: true
     },
     {
       label: 'Copy Link',
-      icon: '🔗',
+      icon: 'link',
       url: null,
       copy: true,
       copyText: itemUrl
@@ -422,7 +422,7 @@ for (let i = 0; i < modalBgNodes.length; i += 1) {
   })
 }
 
-/* ── END CHUNK 1 ── */
+/* -- END CHUNK 1 -- */
 // Tap-to-Speak ABC
 (function() {
   const container = document.getElementById('tap-abc')

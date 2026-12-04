@@ -65,7 +65,7 @@ footer {padding:var(--space-6) 0 var(--space-5); color:var(--ink-soft); font-siz
 .share-opt:hover { background:var(--surface-alt); border-color:var(--accent); color:var(--accent); }
 
 /* --- Search --- */
-.search-wrap { position:relative; display:inline-flex; align-items:center; gap:6px; margin:0 0 var(--space-3); }
+.search-wrap, .search-wrapper { position:relative; display:flex; align-items:center; gap:6px; margin:0 auto var(--space-3); max-width:var(--container); width:100%; }
 .search-input { flex:1; padding:var(--space-2) var(--space-3) var(--space-2) var(--space-4); padding-right: 2.5rem; border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--surface); color:var(--ink); font-size:0.875rem; min-height:var(--tap); transition:border-color .15s, box-shadow .15s; }
 .search-input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
 .search-input::placeholder { color:var(--ink-soft); }
@@ -76,7 +76,7 @@ footer {padding:var(--space-6) 0 var(--space-5); color:var(--ink-soft); font-siz
 .search-result:hover { background:var(--surface-alt); }
 .search-result:last-child { border-bottom:none }
 .search-result .title { font-weight:600; font-size:0.875rem; color:var(--ink); margin-bottom:var(--space-1); display:block }
-.search-result .preview { font-size:0.75rem; color:var(--ink-soft); line-height:1.4; display:-webkit-line-clamp; -webkit-line-clamp:2; webkit-line-clamp:2; overflow:hidden; }
+.search-result .preview { font-size:0.75rem; color:var(--ink-soft); line-height:1.4; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
 .search-empty { padding:var(--space-4); color:var(--ink-soft); text-align:center; }
 .search-category { padding:var(--space-2) var(--space-3); font-size:0.75rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:var(--space-1); border-bottom:1px solid var(--line); }
 .share-modal { display:none; position:fixed; inset:0; background:rgba(24,24,27,0.35); backdrop-filter:blur(4px); align-items:center; justify-content:center; z-index:2100; padding:var(--space-3); }
