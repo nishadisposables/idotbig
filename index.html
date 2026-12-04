@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>idotbig â€” Digital Initiative by Richa Enterprises</title>
+  <title>idotbig â€" Digital Initiative by Richa Enterprises</title>
   <link rel="icon" type="image/png" href="assets/logo-idotbig.png">
   <link rel="apple-touch-icon" href="assets/logo-idotbig.png">
-  <meta property="og:title" content="idotbig â€” Digital Initiative by Richa Enterprises">
-  <meta property="og:description" content="Digital initiative by Richa Enterprises â€“ free learning resources, students, ladies, bhakti, trading, stats & general knowledge">
+  <meta property="og:title" content="idotbig â€" Digital Initiative by Richa Enterprises">
+  <meta property="og:description" content="Digital initiative by Richa Enterprises â€" free learning resources, students, ladies, bhakti, trading, stats & general knowledge">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://idotbig.example/assets/logo-idotbig.png">
   <meta property="og:url" content="https://idotbig.example/index.html">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="idotbig â€” Digital Initiative by Richa Enterprises">
-  <meta name="twitter:description" content="Digital initiative by Richa Enterprises â€“ free learning resources, students, ladies, bhakti, trading, stats & general knowledge">
+  <meta name="twitter:title" content="idotbig â€" Digital Initiative by Richa Enterprises">
+  <meta name="twitter:description" content="Digital initiative by Richa Enterprises â€" free learning resources, students, ladies, bhakti, trading, stats & general knowledge">
   <meta name="twitter:image" content="https://idotbig.example/assets/logo-idotbig.png">
   <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="assets/style.css">
@@ -36,7 +36,7 @@
   </header>
 
   <div class="search-wrapper">
-    <input type="search" id="homeSearchInput" class="search-input" placeholder="Search all content…" aria-label="Search">
+    <input type="search" id="homeSearchInput" class="search-input" placeholder="Search all content..." aria-label="Search">
     <button type="button" id="homeSearchClear" class="search-clear" aria-label="Clear search">×</button>
     <div id="homeSearchResults" class="search-results" style="display:none"></div>
   </div>
@@ -141,7 +141,7 @@
         const overviewEl = document.getElementById('latest-nv-overview');
         const imgEl = document.getElementById('latest-nv-img');
         if (titleEl) titleEl.textContent = latest.title || 'Daily Perspectives & Video Commentary';
-        if (overviewEl) overviewEl.textContent = latest.overview || 'Tap to read today’s view and watch breakdowns.';
+        if (overviewEl) overviewEl.textContent = latest.overview || 'Tap to read today's view and watch breakdowns.';
         if (imgEl && latest.image) {
           // Strip leading '../' since this page lives at root
           let src = latest.image.replace(/^\.\.\//, '');
@@ -152,7 +152,7 @@
         }
       });
 
-    // Home page: search across ALL universes — group results by category
+    // Home page: search across ALL universes - group results by category
     (function() {
       var files = ['students','ladies','bhakti','trading','stats','general','news-views'];
       var labels = {students:'Students & Kids', ladies:'Ladies Lifestyle', bhakti:'Bhakti & Puja', trading:'Trading', stats:'World & Current Stats', general:'General', 'news-views':'News & Views'};

@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>idotbig Local Helper — WebP, JSON &amp; Git Push</h1>
+  <h1>idotbig Local Helper - WebP, JSON &amp; Git Push</h1>
   <div class="meta" id="serverStatus">
     Run <code>python tools/publish_server.py</code> from your project root and open <code>http://localhost:8080/tools/post-helper.html</code>.
   </div>
@@ -32,11 +32,11 @@
     <label for="section">Target Section</label>
     <select id="section" onchange="toggleMode()">
       <option value="news-views" data-json="../data/news-views.json" data-img-dir="../assets/news/">News &amp; Views (Article + Expandable + Video)</option>
-      <option value="students" data-json="../data/students.json" data-img-dir="../assets/products/">Product Tab — Students</option>
-      <option value="ladies" data-json="../data/ladies.json" data-img-dir="../assets/products/">Product Tab — Ladies</option>
-      <option value="bhakti" data-json="../data/bhakti.json" data-img-dir="../assets/products/">Product Tab — Bhakti</option>
-      <option value="trading" data-json="../data/trading.json" data-img-dir="../assets/products/">Product Tab — Trading</option>
-      <option value="general" data-json="../data/general.json" data-img-dir="../assets/products/">Product Tab — General</option>
+      <option value="students" data-json="../data/students.json" data-img-dir="../assets/products/">Product Tab - Students</option>
+      <option value="ladies" data-json="../data/ladies.json" data-img-dir="../assets/products/">Product Tab - Ladies</option>
+      <option value="bhakti" data-json="../data/bhakti.json" data-img-dir="../assets/products/">Product Tab - Bhakti</option>
+      <option value="trading" data-json="../data/trading.json" data-img-dir="../assets/products/">Product Tab - Trading</option>
+      <option value="general" data-json="../data/general.json" data-img-dir="../assets/products/">Product Tab - General</option>
       <option value="stats" data-json="../data/stats.json" data-img-dir="../assets/stats/">Stats Dashboard (KPI / Progress Metric)</option>
     </select>
     <div class="meta" id="jsonFileInfo">Checking local JSON file...</div>
@@ -73,7 +73,7 @@
     <div id="stats-fields" class="hidden">
       <label for="statValue">Current Value (e.g., 84%, 1,250, 12)</label>
       <input id="statValue" type="text" placeholder="75%" />
-      <label for="statProgress">Progress Bar % (0–100, optional)</label>
+      <label for="statProgress">Progress Bar % (0-100, optional)</label>
       <input id="statProgress" type="number" min="0" max="100" placeholder="75" />
       <label for="statDelta">Trend / Note (e.g., +12% this month)</label>
       <input id="statDelta" type="text" placeholder="+12% vs last cycle" />
@@ -131,9 +131,9 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const count = Array.isArray(data) ? data.length : 0;
-        infoEl.textContent = `Target file: ${jsonPath.replace('../', '')} — ${count} existing item(s).`;
+        infoEl.textContent = `Target file: ${jsonPath.replace('../', '')} - ${count} existing item(s).`;
       } catch (err) {
-        infoEl.textContent = `Target file: ${jsonPath.replace('../', '')} — will create on first post.`;
+        infoEl.textContent = `Target file: ${jsonPath.replace('../', '')} - will create on first post.`;
       }
     }
 

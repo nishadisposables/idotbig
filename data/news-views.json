@@ -6,7 +6,7 @@
     "title": "Your Headline Here",
     "image": "../assets/news/sample-cover.webp",
     "imageCaption": "Optional brief context for the photo",
-    "overview": "2–3 lines of overview visible by default. Clicking anywhere on the card expands the full article below.",
+    "overview": "2-3 lines of overview visible by default. Clicking anywhere on the card expands the full article below.",
     "fullArticle": [
       "First paragraph of your detailed view.",
       "Second paragraph expanding on the topic.",

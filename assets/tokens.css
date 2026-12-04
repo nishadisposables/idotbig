@@ -1,4 +1,4 @@
-/* idotbig — Design Tokens ONLY (do not modify unless explicitly requested) */
+/* idotbig - Design Tokens ONLY (do not modify unless explicitly requested) */
 :root {
   /* Canvas & surfaces */
   --canvas: #F1EFEA;
@@ -10,7 +10,7 @@
   --ink-soft: #6E665E;
   --line: #EAE6DF;
 
-  /* Brand accents (deep wine burgundy — editorial, professional) */
+  /* Brand accents (deep wine burgundy - editorial, professional) */
   --accent: #8E244D;
   --accent-soft: #FDF0F4;
   --accent-2: #059669;
@@ -18,7 +18,7 @@
   --gold: #D97706;
   --gold-soft: #FFFBEB;
 
-  /* Badges — gentle semantic colours */
+  /* Badges - gentle semantic colours */
   --badge-free-bg: #ECFDF5;
   --badge-free-text: #059669;
   --badge-200-bg: var(--accent-soft);

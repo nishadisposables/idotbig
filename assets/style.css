@@ -1,4 +1,4 @@
-/* idotbig — Shared layout: bento grid, pill tabs, cards, modals, mobile layout */
+/* idotbig - Shared layout: bento grid, pill tabs, cards, modals, mobile layout */
 /* Uses tokens.css vars via <link> in <head> */
 
 body {font-family: system-ui, sans-serif; background: var(--canvas); color: var(--ink); margin:0}

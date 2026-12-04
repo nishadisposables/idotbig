@@ -1,4 +1,4 @@
-// idotbig — Shared interactive wiring
+// idotbig - Shared interactive wiring
 window.$idotbig = window.$idotbig || {};
 
 window.$idotbig.fetchJSON = function(url) {
@@ -322,7 +322,7 @@ window.$idotbig.shareItem = function(item, section) {
   const overview = item.overview || item.subtitle || '';
   const pageUrl = window.location.origin + window.location.pathname;
   const itemUrl = item.url || pageUrl;
-  const shareText = overview ? `${title} — ${overview}` : title;
+  const shareText = overview ? `${title} - ${overview}` : title;
 
   const opts = [
     {
@@ -399,7 +399,7 @@ window.$idotbig.shareItem = function(item, section) {
     } else if (o.label === 'Instagram') {
       btn.onclick = () => {
         navigator.clipboard.writeText(itemUrl).then(() => {
-          hint.textContent = 'Link copied — open Instagram to share';
+          hint.textContent = 'Link copied - open Instagram to share';
           setTimeout(() => { hint.textContent = ''; }, 2000);
         });
         modal.close();
@@ -516,7 +516,7 @@ for (let i = 0; i < modalBgNodes.length; i += 1) {
     const cell = document.createElement('td'); cell.style.border='1px solid var(--line)'; cell.style.padding='8px'; cell.style.textAlign='center'; cell.style.cursor='pointer'; cell.style.minHeight='44px'
     cell.textContent=el.sym; cell.title=`${el.name} (${el.z})`; cell.addEventListener('click', () => {
       const d=document.createElement('div'); d.className='modal-box'
-      d.innerHTML=`<h3>${el.sym} — ${el.name}</h3><p>Atomic Number: ${el.z}</p><button class="btn btn-secondary" style="width:100%;margin-top:8px" onclick="this.closest('.modal').open=false">Close</button>`
+      d.innerHTML=`<h3>${el.sym} - ${el.name}</h3><p>Atomic Number: ${el.z}</p><button class="btn btn-secondary" style="width:100%;margin-top:8px" onclick="this.closest('.modal').open=false">Close</button>`
       const modal=document.createElement('div'); modal.className='modal'; modal.appendChild(d); modal.appendChild(document.createElement('span')).className='modal-bg'; document.body.appendChild(modal); modal.setAttribute('open',''); modal.querySelector('.modal-bg').addEventListener('click',e=>{if(e.target===e.currentTarget) modal.removeAttribute('open') })
     })
     row.appendChild(cell)
