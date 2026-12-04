@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>News & Views — idotbig</title>
+  <meta property="og:title" content="News & Views — idotbig" />
+  <meta property="og:description" content="Daily perspectives, ground reports, and video breakdowns from idotbig" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://idotbig.example/assets/logo-idotbig.png" />
+  <meta property="og:url" content="https://idotbig.example/news-views/index.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="News & Views — idotbig" />
+  <meta name="twitter:description" content="Daily perspectives, ground reports, and video breakdowns from idotbig" />
+  <meta name="twitter:image" content="https://idotbig.example/assets/logo-idotbig.png" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -222,6 +231,29 @@
     .btn-yt { background: #dc2626; color: #fff; }
     .btn-fb { background: #1877f2; color: #fff; }
     .btn-embed { background: #0f172a; color: #fff; }
+    /* Share modal (inline, since style.css is not loaded on this page) */
+    .share-opt { display:inline-flex; align-items:center; gap:6px; width:100%; padding:8px 12px; font-size:0.875rem; font-weight:600; border:1px solid #cbd5e1; border-radius:12px; background:#fff; color:#0f172a; cursor:pointer; transition:all .15s; }
+    .share-opt:hover { background:#f1f5f9; border-color:#b91c1c; color:#b91c1c; }
+    .share-modal { display:none; position:fixed; inset:0; background:rgba(24,24,27,0.35); backdrop-filter:blur(4px); align-items:center; justify-content:center; z-index:2100; padding:16px; }
+    .share-modal[open] { display:flex; }
+    .share-modal-bg { width:100%; height:100%; position:absolute; left:0; top:0; }
+    .share-modal-box { width:90%; max-width:420px; max-height:85vh; background:#fff; border-radius:24px; padding:24px; position:relative; overflow:auto; box-shadow:0 6px 20px rgba(24,24,27,0.08); }
+    .share-options { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+    .btn-share {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .btn-share:hover { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
 
     .embed-box {
       margin-top: 0.9rem;
@@ -238,6 +270,22 @@
       width: 100%; height: 100%;
       border: 0;
     }
+
+    /* Search (self-contained since news-views doesn't load tokens.css) */
+    .search-wrapper { position:relative; display:inline-flex; align-items:center; gap:6px; margin:0 0 12px; }
+    .search-input { flex:1; padding:8px 16px 8px 20px; padding-right:40px; border:1px solid #e2e8f0; border-radius:12px; background:#fff; color:#0f172a; font-size:0.875rem; min-height:44px; transition:border-color .15s, box-shadow .15s; }
+    .search-input:focus { outline:none; border-color:#b91c1c; box-shadow:0 0 0 3px #fef2f2; }
+    .search-input::placeholder { color:#64748b; }
+    .search-clear { display:none; position:absolute; right:12px; width:20px; height:20px; border:none; background:none; font-size:1.2rem; color:#64748b; cursor:pointer; }
+    .search-clear:hover { color:#b91c1c; }
+    .search-results { position:absolute; top:100%; left:0; right:0; margin-top:8px; border:1px solid #e2e8f0; border-radius:16px; background:#fff; box-shadow:0 6px 20px rgba(24,24,27,0.08); max-height:300px; overflow:auto; z-index:2100; }
+    .search-result { padding:8px 12px; border-bottom:1px solid #e2e8f0; cursor:pointer; transition:background .15s; }
+    .search-result:hover { background:#fef2f2; }
+    .search-result:last-child { border-bottom:none; }
+    .search-result .title { font-weight:600; font-size:0.875rem; color:#0f172a; margin-bottom:4px; display:block; }
+    .search-result .preview { font-size:0.75rem; color:#64748b; line-height:1.4; display:-webkit-line-clamp; -webkit-line-clamp:2; webkit-line-clamp:2; overflow:hidden; }
+    .search-empty { padding:16px; color:#64748b; text-align:center; }
+    .search-category { padding:8px 12px; font-size:0.75rem; color:#64748b; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px; border-bottom:1px solid #e2e8f0; }
   </style>
 </head>
 
@@ -253,6 +301,12 @@
     <a href="../trading/index.html">Trading</a>
     <a href="../general/index.html">General</a>
   </nav>
+
+  <div class="search-wrapper">
+    <input type="search" id="nvSearchInput" class="search-input" placeholder="Search news & views…" aria-label="Search">
+    <button type="button" id="nvSearchClear" class="search-clear" aria-label="Clear search">×</button>
+    <div id="nvSearchResults" class="search-results" style="display:none"></div>
+  </div>
 
   <main class="container">
     <header class="hero">
@@ -270,6 +324,7 @@
     <section id="feed" aria-live="polite"></section>
   </main>
 
+  <script src="../assets/app.js"></script>
   <script>
     let allPosts = [];
 
@@ -311,6 +366,7 @@
                     ${hasVideo ? '<span class="video-pill">Video Breakdown</span>' : ''}
                   </div>
                   <time datetime="${post.date}">${post.date}</time>
+                  <button type="button" class="btn-share" title="Share" onclick="sharePost('${post.id}')">🔗</button>
                 </div>
                 <h2 class="card-title">${post.title}</h2>
                 <p class="card-overview">${post.overview}</p>
@@ -357,6 +413,21 @@
       `;
     }
 
+    function sharePost(id) {
+      const post = allPosts.find(p => p.id === id)
+      if (!post) return
+      const itemUrl = window.location.origin + window.location.pathname + '?post=' + post.id
+      $idotbig.shareItem({
+        title: post.title,
+        subtitle: post.tag || 'Daily View',
+        overview: post.overview,
+        url: itemUrl,
+        image: post.image,
+        youtubeUrl: post.youtubeUrl,
+        facebookUrl: post.facebookUrl
+      }, 'News & Views')
+    }
+
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -378,6 +449,16 @@
       .then(data => {
         allPosts = data;
         renderFeed('all');
+        // Initialize search within News & Views
+        $idotbig.initSearch({
+          inputId: 'nvSearchInput',
+          resultsId: 'nvSearchResults',
+          data: data,
+          emptyMessage: 'No posts in this category yet.',
+          onResultClick: function(item) {
+            window.location.href = 'news-views/index.html?post=' + item.id;
+          }
+        });
       })
       .catch(() => {
         document.getElementById('feed').innerHTML =

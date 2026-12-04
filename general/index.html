@@ -35,6 +35,12 @@
     </div>
   </header>
 
+  <div class="search-wrapper">
+    <input type="search" id="generalSearchInput" class="search-input" placeholder="Search General…" aria-label="Search">
+    <button type="button" id="generalSearchClear" class="search-clear" aria-label="Clear search">×</button>
+    <div id="generalSearchResults" class="search-results" style="display:none"></div>
+  </div>
+
   <main style="max-width:var(--container); margin:0 auto; padding:0 var(--space-3) var(--space-5)">
     <h1 style="font-size:1.25rem; margin:var(--space-4) 0 var(--space-2)">General</h1>
     <div class="pill-row" id="all-niches">
@@ -78,6 +84,18 @@
       }
       $idotbig.fetchJSON('../data/general.json').then(data => $idotbig.renderTiles(data, 'generalTiles'))
       $idotbig.applyTabFilter('generalTiles', '#all-niches')
+      // Search within this page only
+      $idotbig.fetchJSON('../data/general.json').then(data => {
+        $idotbig.initSearch({
+          inputId: 'generalSearchInput',
+          resultsId: 'generalSearchResults',
+          data: data,
+          emptyMessage: 'No matches in General.',
+          onResultClick: function(item) {
+            if (item.url && item.url !== '#') window.location.href = item.url;
+          }
+        });
+      })
     </script>
     <script>
       // Remember last visited niche

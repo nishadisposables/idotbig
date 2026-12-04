@@ -50,8 +50,7 @@ header {position:sticky; top:0; background: var(--canvas); z-index:200; border-b
 .main-nav {display:flex; flex-wrap:wrap; margin-left:var(--space-4);}
 .main-nav a {margin-left:var(--space-4); color:var(--ink); text-decoration:none; font-size:0.875rem; flex-shrink:0}
 .main-nav a:hover {color: var(--accent)}
-.main-nav a.active {color: var(--accent); font-weight:600; position:relative}
-.main-nav a.active::after {content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px; border-radius:2px; background:var(--accent)}
+.main-nav a.active {color: var(--accent); font-weight:600}
 @media (max-width: 639px) {.main-nav {overflow-x:auto; flex-wrap:nowrap;}}
 
 /* --- Footer --- */
@@ -60,6 +59,31 @@ footer {padding:var(--space-6) 0 var(--space-5); color:var(--ink-soft); font-siz
 /* --- Brand logos --- */
 .logo img { width:var(--logo-size); height:var(--logo-size); display:block; object-fit:contain; border-radius:10px; background:var(--surface-alt); box-shadow: var(--shadow-sm); padding:3px }
 .footer-wrap p img { height:1.5em; vertical-align:middle; margin-left:6px; border-radius:6px; background:#fff; padding:1px; box-shadow: var(--shadow-sm) }
+
+/* --- Share button & modal --- */
+.share-opt { display:inline-flex; align-items:center; gap:6px; width:100%; padding:var(--space-2) var(--space-3); font-size:0.875rem; font-weight:600; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); color:var(--ink); cursor:pointer; transition:all .15s; }
+.share-opt:hover { background:var(--surface-alt); border-color:var(--accent); color:var(--accent); }
+
+/* --- Search --- */
+.search-wrap { position:relative; display:inline-flex; align-items:center; gap:6px; margin:0 0 var(--space-3); }
+.search-input { flex:1; padding:var(--space-2) var(--space-3) var(--space-2) var(--space-4); padding-right: 2.5rem; border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--surface); color:var(--ink); font-size:0.875rem; min-height:var(--tap); transition:border-color .15s, box-shadow .15s; }
+.search-input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.search-input::placeholder { color:var(--ink-soft); }
+.search-clear { display:none; position:absolute; right:var(--space-3); width:1.6rem; height:1.6rem; border:none; background:none; font-size:1.2rem; color:var(--ink-soft); cursor:pointer; }
+.search-clear:hover { color:var(--accent); }
+.search-results { position:absolute; top:100%; left:0; right:0; margin-top:var(--space-1); border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--surface); box-shadow: var(--shadow); max-height:300px; overflow:auto; z-index:2000; }
+.search-result { padding:var(--space-2) var(--space-3); border-bottom:1px solid var(--line); cursor:pointer; transition:background .15s; }
+.search-result:hover { background:var(--surface-alt); }
+.search-result:last-child { border-bottom:none }
+.search-result .title { font-weight:600; font-size:0.875rem; color:var(--ink); margin-bottom:var(--space-1); display:block }
+.search-result .preview { font-size:0.75rem; color:var(--ink-soft); line-height:1.4; display:-webkit-line-clamp; -webkit-line-clamp:2; webkit-line-clamp:2; overflow:hidden; }
+.search-empty { padding:var(--space-4); color:var(--ink-soft); text-align:center; }
+.search-category { padding:var(--space-2) var(--space-3); font-size:0.75rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:var(--space-1); border-bottom:1px solid var(--line); }
+.share-modal { display:none; position:fixed; inset:0; background:rgba(24,24,27,0.35); backdrop-filter:blur(4px); align-items:center; justify-content:center; z-index:2100; padding:var(--space-3); }
+.share-modal[open] { display:flex; }
+.share-modal-bg { width:100%; height:100%; position:absolute; left:0; top:0; }
+.share-modal-box { width:90%; max-width:420px; max-height:85vh; background:var(--surface); border-radius:var(--radius-lg); padding:var(--space-4); position:relative; overflow:auto; box-shadow: var(--shadow); }
+.share-options { display:flex; flex-direction:column; gap:var(--space-2); margin-top:var(--space-2); }
 
 /* --- Coming-soon state --- */
 .coming-soon { opacity:0.6; pointer-events:none; cursor:default }

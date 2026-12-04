@@ -32,6 +32,12 @@
       </nav></div>
   </header>
 
+  <div class="search-wrapper">
+    <input type="search" id="tradingSearchInput" class="search-input" placeholder="Search Trading Checklists…" aria-label="Search">
+    <button type="button" id="tradingSearchClear" class="search-clear" aria-label="Clear search">×</button>
+    <div id="tradingSearchResults" class="search-results" style="display:none"></div>
+  </div>
+
   <main style="max-width:var(--container); margin:0 auto; padding:0 var(--space-3) var(--space-5)">
     <h1 style="font-size:1.25rem; margin:var(--space-4) 0 var(--space-2)">Trading Checklists &amp; Risk Tools</h1>
     <p style="font-size:0.875rem; color:var(--ink-soft); margin-bottom:var(--space-3)">Educational checklists and risk-management concepts only. No financial advice.</p>
@@ -63,6 +69,18 @@
     }
     $idotbig.fetchJSON('../data/trading.json').then(data => $idotbig.renderTiles(data, 'tradingTiles'))
     $idotbig.applyTabFilter('tradingTiles', '#tabPills')
+    // Search within this page only
+    $idotbig.fetchJSON('../data/trading.json').then(data => {
+      $idotbig.initSearch({
+        inputId: 'tradingSearchInput',
+        resultsId: 'tradingSearchResults',
+        data: data,
+        emptyMessage: 'No matches in Trading Checklists.',
+        onResultClick: function(item) {
+          if (item.url && item.url !== '#') window.location.href = item.url;
+        }
+      });
+    })
     // Remember last visited niche
     (function() {
       const niche = localStorage.getItem('idotbig_active_niche');

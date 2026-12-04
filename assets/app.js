@@ -22,9 +22,11 @@ window.$idotbig.renderTiles = function(data, containerId) {
       tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost coming-soon-btn">Coming Soon</span></div></div>`
       tile.addEventListener('click', function(e) { e.preventDefault(); $idotbig.showToast('Coming soon: ' + t.title) })
     } else {
-      tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost" data-url="${t.url}">${t.actionText}</span></div></div>`
-      const btn = tile.querySelector('.btn')
+      tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost" data-url="${t.url}">${t.actionText}</span><button type="button" class="btn btn-ghost share-tile" title="Share" >🔗</button></div></div>`
+      const btn = tile.querySelector('.btn:not(.share-tile)')
       btn.addEventListener('click', function() { window.location.href = btn.getAttribute('data-url') })
+      const sb = tile.querySelector('.share-tile')
+      sb.addEventListener('click', function() { $idotbig.shareItem(t, t.tab || '') })
     }
     container.appendChild(tile)
   })
@@ -85,10 +87,18 @@ window.$idotbig.renderCategories = function(data, containerId) {
       <div class="category-badge">${t.badge}</div>
       <h3>${t.title}</h3>
       <p class="category-tagline">${t.tagline}</p>
+      <button type="button" class="btn btn-ghost share-tile" title="Share" style="margin-top:var(--space-2); width:auto" >🔗 Share</button>
     `
     tile.addEventListener('click', function() {
       window.location.href = t.url
     })
+    const sb = tile.querySelector('.share-tile')
+    if (sb) {
+      sb.addEventListener('click', function(e) {
+        e.stopPropagation()
+        $idotbig.shareItem(t, t.tab || '')
+      })
+    }
     container.appendChild(tile)
   })
 }
@@ -116,13 +126,7 @@ window.$idotbig.renderStats = function(data, containerId) {
     const shareBtn = tile.querySelector('.share-btn')
     const copyBtn = tile.querySelector('.copy-btn')
     shareBtn.addEventListener('click', () => {
-      const shareData = { title: t.title, text: t.shareCaption, url: t.url }
-      if (navigator.share) {
-        navigator.share(shareData).catch(() => {})
-      } else {
-        const text = `${t.shareCaption} ${window.location.origin}${window.location.pathname}${t.url}`
-        navigator.clipboard.writeText(text).then(() => { alert('Share link copied to clipboard') })
-      }
+      $idotbig.shareItem({ title: t.title, subtitle: t.subtitle, overview: t.shareCaption, url: t.url }, t.tab || '')
     })
     copyBtn.addEventListener('click', () => {
       const url = `${window.location.origin}${window.location.pathname}${t.url}`
@@ -210,6 +214,204 @@ window.$idotbig.setActiveNav = function() {
   }
 };
 window.$idotbig.setActiveNav();
+
+/* ── Search helpers ── */
+window.$idotbig.searchItems = function(data, query) {
+  if (!query || !query.trim()) return [];
+  const q = query.toLowerCase().trim();
+  return data.filter(item => {
+    const hay = [item.title, item.subtitle, item.overview, item.tag, item.badge, item.details, item.headlineValue]
+      .filter(Boolean).join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+};
+
+window.$idotbig.initSearch = function(options) {
+  const input = document.getElementById(options.inputId);
+  const results = document.getElementById(options.resultsId);
+  if (!input || !results) return;
+  const data = options.data || [];
+  const category = options.category || '';
+  const onResultClick = options.onResultClick || function(item) {
+    if (item.url && item.url !== '#') window.location.href = item.url;
+    else if (item.url && item.url !== '#') window.location.href = item.url;
+  };
+  const emptyMsg = options.emptyMessage || 'No matches found.';
+
+  const render = function() {
+    const q = input.value.trim();
+    const clearBtn = document.getElementById(options.inputId.replace('Input','Clear'));
+    if (clearBtn) clearBtn.style.display = q ? 'block' : 'none';
+    if (!q) { results.style.display = 'none'; results.innerHTML = ''; return; }
+    const matches = window.$idotbig.searchItems(data, q);
+    results.style.display = 'block';
+    if (!matches.length) {
+      results.innerHTML = '<div class="search-empty">' + emptyMsg + '</div>';
+      return;
+    }
+    let html = '';
+    if (options.groupByCategory) {
+      // group matches by item._category preserving first-seen order
+      const groups = [];
+      const order = {};
+      matches.forEach(function(item) {
+        const cat = item._category || 'Other';
+        if (!(cat in order)) { order[cat] = groups.length; groups.push({ name: cat, items: [] }); }
+        groups[order[cat]].items.push(item);
+      });
+      groups.forEach(function(g) {
+        html += '<div class="search-category">' + g.name + '</div>';
+        html += g.items.map(function(item) {
+          const title = item.title || item.headlineValue || item.label || 'Untitled';
+          const preview = item.subtitle || item.overview || item.tag || '';
+          const flatIdx = matches.indexOf(item);
+          return '<div class="search-result" data-index="' + flatIdx + '">' +
+            '<span class="title">' + title + '</span>' +
+            (preview ? '<span class="preview">' + preview + '</span>' : '') +
+            '</div>';
+        }).join('');
+      });
+    } else {
+      html += matches.map(function(item, idx) {
+        const title = item.title || item.headlineValue || item.label || 'Untitled';
+        const preview = item.subtitle || item.overview || item.tag || '';
+        return '<div class="search-result" data-index="' + idx + '">' +
+          '<span class="title">' + title + '</span>' +
+          (preview ? '<span class="preview">' + preview + '</span>' : '') +
+          '</div>';
+      }).join('');
+    }
+    results.innerHTML = html;
+    results.querySelectorAll('.search-result').forEach(function(el) {
+      el.addEventListener('click', function() {
+        const idx = parseInt(el.dataset.index, 10);
+        onResultClick(matches[idx]);
+      });
+    });
+  };
+
+  let debounceTimer;
+  input.addEventListener('input', function() {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(render, 150);
+  });
+
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      const first = results.querySelector('.search-result');
+      if (first) first.click();
+    }
+    if (e.key === 'Escape') {
+      input.value = '';
+      render();
+    }
+  });
+
+  document.addEventListener('click', function(e) {
+    if (!input.contains(e.target) && !results.contains(e.target)) {
+      results.style.display = 'none';
+    }
+  });
+
+  return { render: render, input: input, results: results };
+};
+
+/* ── Share helper ── */
+window.$idotbig.shareItem = function(item, section) {
+  const title = item.title || item.label || item.headlineValue || 'idotbig';
+  const overview = item.overview || item.subtitle || '';
+  const pageUrl = window.location.origin + window.location.pathname;
+  const itemUrl = item.url || pageUrl;
+  const shareText = overview ? `${title} — ${overview}` : title;
+
+  const opts = [
+    {
+      label: 'WhatsApp',
+      icon: '💬',
+      url: `https://wa.me/?text=${encodeURIComponent(shareText + '\n' + itemUrl)}`
+    },
+    {
+      label: 'Facebook',
+      icon: '📘',
+      url: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(itemUrl)}`
+    },
+    {
+      label: 'X.com',
+      icon: '𝕏',
+      url: `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(itemUrl)}`
+    },
+    {
+      label: 'YouTube',
+      icon: '▶️',
+      url: item.youtubeUrl ? item.youtubeUrl : itemUrl
+    },
+    {
+      label: 'Instagram',
+      icon: '📸',
+      url: null, // handled specially: copy link + hint
+      copy: true
+    },
+    {
+      label: 'Copy Link',
+      icon: '🔗',
+      url: null,
+      copy: true,
+      copyText: itemUrl
+    }
+  ];
+
+  let modal = document.getElementById('idotbig-share-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'idotbig-share-modal';
+    modal.className = 'share-modal';
+    modal.innerHTML = `
+      <div class="share-modal-bg" onclick="this.parentElement.close()"></div>
+      <div class="share-modal-box" onclick="event.stopPropagation()">
+        <h3 style="margin:0 0 var(--space-3); font-size:1.1rem;">Share</h3>
+        <div class="share-options" id="share-options"></div>
+        <p id="share-hint" style="margin-top:var(--space-3); font-size:0.82rem; color:var(--ink-soft);"></p>
+        <button class="btn btn-ghost" style="margin-top:var(--space-3); width:auto;" onclick="this.closest('.share-modal').close()">Close</button>
+      </div>
+    `;
+    modal.close = function() { this.removeAttribute('open'); };
+    document.body.appendChild(modal);
+  }
+
+  const container = modal.querySelector('#share-options');
+  container.innerHTML = '';
+  const hint = modal.querySelector('#share-hint');
+  hint.textContent = '';
+
+  opts.forEach(o => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'share-opt';
+    btn.textContent = o.icon + ' ' + o.label;
+    if (o.copy) {
+      btn.onclick = () => {
+        navigator.clipboard.writeText(o.copyText || itemUrl).then(() => {
+          hint.textContent = 'Link copied to clipboard';
+          setTimeout(() => { hint.textContent = ''; }, 1500);
+        });
+        modal.close();
+      };
+    } else if (o.label === 'Instagram') {
+      btn.onclick = () => {
+        navigator.clipboard.writeText(itemUrl).then(() => {
+          hint.textContent = 'Link copied — open Instagram to share';
+          setTimeout(() => { hint.textContent = ''; }, 2000);
+        });
+        modal.close();
+      };
+    } else {
+      btn.onclick = () => { window.open(o.url, '_blank', 'noopener'); modal.close(); };
+    }
+    container.appendChild(btn);
+  });
+
+  modal.setAttribute('open', '');
+};
 
 const modalBgNodes = document.querySelectorAll('.modal-bg');
 for (let i = 0; i < modalBgNodes.length; i += 1) {

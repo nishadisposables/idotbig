@@ -35,6 +35,12 @@
     </div>
   </header>
 
+  <div class="search-wrapper">
+    <input type="search" id="homeSearchInput" class="search-input" placeholder="Search all content…" aria-label="Search">
+    <button type="button" id="homeSearchClear" class="search-clear" aria-label="Clear search">×</button>
+    <div id="homeSearchResults" class="search-results" style="display:none"></div>
+  </div>
+
   <main>
     <section class="category-hero" style="margin:var(--space-4) 0 var(--space-5)">
       <h2 style="margin:0 0 var(--space-2); font-size:1.15rem;">Explore by category</h2>
@@ -145,6 +151,33 @@
           imgEl.style.display = 'block';
         }
       });
+
+    // Home page: search across ALL universes — group results by category
+    (function() {
+      var files = ['students','ladies','bhakti','trading','stats','general','news-views'];
+      var labels = {students:'Students & Kids', ladies:'Ladies Lifestyle', bhakti:'Bhakti & Puja', trading:'Trading', stats:'World & Current Stats', general:'General', 'news-views':'News & Views'};
+      var all = [];
+      Promise.all(files.map(function(f) {
+        var basePath = f === 'news-views' ? 'data/' : 'data/';
+        return fetch(basePath + f + '.json').then(function(r){ return r.ok ? r.json() : []; }).then(function(d){
+          (d || []).forEach(function(it){ it._category = labels[f]; all.push(it); });
+        }).catch(function(){});
+      })).then(function() {
+        window.$idotbig.initSearch({
+          inputId: 'homeSearchInput',
+          resultsId: 'homeSearchResults',
+          data: all,
+          groupByCategory: true,
+          emptyMessage: 'No matches across idotbig.',
+          onResultClick: function(item) {
+            var cat = item._category;
+            if (cat === 'News & Views') { window.location.href = 'news-views/index.html?post=' + item.id; return; }
+            var seg = cat === 'Students & Kids' ? 'students' : cat === 'Ladies Lifestyle' ? 'ladies' : cat === 'Bhakti & Puja' ? 'bhakti' : cat === 'Trading' ? 'trading' : cat === 'World & Current Stats' ? 'stats' : 'general';
+            window.location.href = seg + '/index.html';
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>

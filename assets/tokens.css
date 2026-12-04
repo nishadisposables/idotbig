@@ -10,9 +10,9 @@
   --ink-soft: #6E665E;
   --line: #EAE6DF;
 
-  /* Brand accents (soothing muted indigo) */
-  --accent: #4F46E5;
-  --accent-soft: #EEF2FF;
+  /* Brand accents (deep wine burgundy — editorial, professional) */
+  --accent: #8E244D;
+  --accent-soft: #FDF0F4;
   --accent-2: #059669;
   --accent-2-soft: #ECFDF5;
   --gold: #D97706;
@@ -21,14 +21,14 @@
   /* Badges — gentle semantic colours */
   --badge-free-bg: #ECFDF5;
   --badge-free-text: #059669;
-  --badge-200-bg: #EEF2FF;
-  --badge-200-text: #4F46E5;
+  --badge-200-bg: var(--accent-soft);
+  --badge-200-text: var(--accent);
   --badge-500-bg: #FFFBEB;
   --badge-500-text: #D97706;
   --badge-exam-bg: #FEF2F2;
   --badge-exam-text: #DC2626;
-  --badge-tool-bg: #EEF2FF;
-  --badge-tool-text: #4F46E5;
+  --badge-tool-bg: var(--accent-soft);
+  --badge-tool-text: var(--accent);
 
   /* Radii & shadows */
   --radius-sm: 10px;

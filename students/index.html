@@ -35,6 +35,12 @@
     </div>
   </header>
 
+  <div class="search-wrapper">
+    <input type="search" id="studentsSearchInput" class="search-input" placeholder="Search Students & Kids…" aria-label="Search">
+    <button type="button" id="studentsSearchClear" class="search-clear" aria-label="Clear search">×</button>
+    <div id="studentsSearchResults" class="search-results" style="display:none"></div>
+  </div>
+
   <main style="max-width:var(--container); margin:0 auto; padding:0 var(--space-3) var(--space-5)">
     <h1 style="font-size:1.25rem; margin:var(--space-4) 0 var(--space-2)">Students &amp; Kids</h1>
 
@@ -104,6 +110,19 @@
     }
     $idotbig.fetchJSON('../data/students.json').then(data => $idotbig.renderTiles(data, 'studentsTiles'))
     $idotbig.applyFilters('studentsTiles', '#tabPills', '#stageSelect')
+    // Search within this page only
+    $idotbig.fetchJSON('../data/students.json').then(data => {
+      $idotbig.initSearch({
+        inputId: 'studentsSearchInput',
+        resultsId: 'studentsSearchResults',
+        data: data,
+        emptyMessage: 'No matches in Students & Kids.',
+        onResultClick: function(item) {
+          if (item.url && item.url !== '#') window.location.href = item.url;
+          else window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    })
     // Remember last visited niche
     (function() {
       const niche = localStorage.getItem('idotbig_active_niche');

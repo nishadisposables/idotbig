@@ -32,6 +32,12 @@
       </nav></div>
   </header>
 
+  <div class="search-wrapper">
+    <input type="search" id="bhaktiSearchInput" class="search-input" placeholder="Search Bhakti & Puja…" aria-label="Search">
+    <button type="button" id="bhaktiSearchClear" class="search-clear" aria-label="Clear search">×</button>
+    <div id="bhaktiSearchResults" class="search-results" style="display:none"></div>
+  </div>
+
   <main style="max-width:var(--container); margin:0 auto; padding:0 var(--space-3) var(--space-5)">
     <h1 style="font-size:1.25rem; margin:var(--space-4) 0 var(--space-2)">Bhakti &amp; Puja</h1>
     <div class="pill-row" id="tabPills">
@@ -70,6 +76,18 @@
     }
     $idotbig.fetchJSON('../data/bhakti.json').then(data => $idotbig.renderTiles(data, 'bhaktiTiles'))
     $idotbig.applyTabFilter('bhaktiTiles', '#tabPills')
+    // Search within this page only
+    $idotbig.fetchJSON('../data/bhakti.json').then(data => {
+      $idotbig.initSearch({
+        inputId: 'bhaktiSearchInput',
+        resultsId: 'bhaktiSearchResults',
+        data: data,
+        emptyMessage: 'No matches in Bhakti & Puja.',
+        onResultClick: function(item) {
+          if (item.url && item.url !== '#') window.location.href = item.url;
+        }
+      });
+    })
     // Remember last visited niche
     (function() {
       const niche = localStorage.getItem('idotbig_active_niche');
