@@ -129,7 +129,9 @@
         });
       }
     })();
-    $idotbig.fetchJSON('data/niches.json').then(data => $idotbig.renderCategories(data.niches, 'category-tiles'));
+    $idotbig.fetchJSON('data/niches.json').then(data => {
+      if (data && data.niches) $idotbig.renderCategories(data.niches, 'category-tiles');
+    });
 
     // News & Views hero tile: show latest post headline/overview/date and optional cover image
     fetch('data/news-views.json')
