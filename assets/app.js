@@ -22,7 +22,7 @@ window.$idotbig.renderTiles = function(data, containerId) {
       tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost coming-soon-btn">Coming Soon</span></div></div>`
       tile.addEventListener('click', function(e) { e.preventDefault(); $idotbig.showToast('Coming soon: ' + t.title) })
     } else {
-      tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost" data-url="${t.url}">${t.actionText}</span><button type="button" class="btn btn-ghost share-tile" title="Share" >Share</button></div></div>`
+      tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost" data-url="${t.url}">${t.actionText}</span>&middot;<button type="button" class="btn btn-ghost share-tile" title="Share" >Share</button></div></div>`
       const btn = tile.querySelector('.btn:not(.share-tile)')
       btn.addEventListener('click', function() { window.location.href = btn.getAttribute('data-url') })
       const sb = tile.querySelector('.share-tile')

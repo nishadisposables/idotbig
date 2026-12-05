@@ -377,7 +377,7 @@
                     <span class="tag">${post.tag || 'Daily View'}</span>
                     ${hasVideo ? '<span class="video-pill">Video Breakdown</span>' : ''}
                   </div>
-                  <time datetime="${post.date}">${post.date}</time>
+                  <time datetime="${post.date}">${post.date}</time>&middot;
                   <button type="button" class="btn-share" title="Share" onclick="sharePost('${post.id}')">link</button>
                 </div>
                 <h2 class="card-title">${post.title}</h2>
@@ -482,9 +482,9 @@
       <p>idotbig is a digital initiative by Richa Enterprises <img src="../assets/logo-richa.png" alt="Richa Enterprises logo" style="height:1.2em; vertical-align:middle; margin-left:4px"></p>
       <div>
         <a href="#privacy" class="modal-link" style="color:#8E244D; text-decoration:none; font-size:0.875rem">Privacy</a>
-        <span style="margin:0 4px;">|</span>
+        <span style="margin:0 var(--space-1);">|</span>
         <a href="#terms" class="modal-link" style="color:#8E244D; text-decoration:none; font-size:0.875rem">Terms</a>
-        <span style="margin:0 4px;">|</span>
+        <span style="margin:0 var(--space-1);">|</span>
         <a href="#refund" class="modal-link" style="color:#8E244D; text-decoration:none; font-size:0.875rem">Refund</a>
       </div>
     </div>
