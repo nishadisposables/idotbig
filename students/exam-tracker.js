@@ -119,7 +119,7 @@ C.initExamTracker=function(){
     C.examsLoaded=true; C.exams=data&&data.exams?data.exams:[]; C.lastUpdated=data&&data.last_updated?data.last_updated:'';
     renderFilterBar(tracker, C.exams);
     setupFilters(C.exams);
-    renderExams(C.exams,'All','','');
+    renderExams(C.exams,'All','','','All States');
   }).catch(function(){ tracker.innerHTML='<div style="padding:var(--space-4);color:var(--ink-soft);text-align:center">Exam tracker unavailable. Try again later.</div>'; });
 };
 C.initExamTracker();
