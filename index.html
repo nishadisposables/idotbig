@@ -143,7 +143,7 @@
         const overviewEl = document.getElementById('latest-nv-overview');
         const imgEl = document.getElementById('latest-nv-img');
         if (titleEl) titleEl.textContent = latest.title || 'Daily Perspectives & Video Commentary';
-        if (overviewEl) overviewEl.textContent = latest.overview || 'Tap to read today's view and watch breakdowns.';
+        if (overviewEl) overviewEl.textContent = latest.overview || "Tap to read today's view and watch breakdowns.";
         if (imgEl && latest.image) {
           // Strip leading '../' since this page lives at root
           let src = latest.image.replace(/^\.\.\//, '');
