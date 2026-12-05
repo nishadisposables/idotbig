@@ -17,6 +17,7 @@
   <meta name="twitter:image" content="https://idotbig.example/assets/logo-idotbig.png">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="exam-tracker.css">
 </head>
 <body>
   <header>
@@ -69,6 +70,8 @@
 
     <section class="bento" id="studentsTiles" style="margin-top:var(--space-3)"></section>
 
+    <section id="idotbig-exam-tracker" style="margin-top:var(--space-6);"></section>
+
     <section style="margin:var(--space-6) 0">
       <h2 style="font-size:1rem; margin-bottom:var(--space-3)">Tap-to-Speak ABC</h2>
       <p style="font-size:0.875rem; color:var(--ink-soft); margin-bottom:var(--space-2); max-width:360px">Tap once to hear the letter, double-tap to hear a word starting with it.</p>
@@ -102,6 +105,7 @@
   <div id="refund" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3);">Refund & Digital Delivery Policy</h3><p style="margin:0; line-height:1.6;">Digital kits are delivered instantly upon purchase. All sales are final; no refunds after delivery.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">Close</button></div><span class="modal-bg"></span></div>
 
   <script src="../assets/app.js"></script>
+  <script src="exam-tracker.js"></script>
   <script>
     // Modal link handling for compliance footer
     const links = document.querySelectorAll('.modal-link');

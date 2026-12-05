@@ -1,6 +1,112 @@
-[
-  {"id":"free-govt-alerts","tab":"Govt Exams","size":"wide","badge":"FREE","badgeType":"free","title":"Free Govt Exam Alerts","subtitle":"Daily updates for SSC, UPSC, Banking & Railway","actionText":"Open","url":"#govt-exams"},
-  {"id":"timed-practice-kit","tab":"Timed Practice","size":"sm","badge":"Rs200","badgeType":"200","title":"Timed Practice Kit","subtitle":"50 timed MCQs with answer key & analysis","actionText":"Get Kit","url":"#timed-practice"},
-  {"id":"memory-tricks-pack","tab":"Memory Tricks","size":"sm","badge":"Rs500","badgeType":"500","title":"Memory Tricks Pack","subtitle":"Mnemonics, mind-maps & revision sheets","actionText":"Get Kit","url":"#memory-tricks"},
-  {"id":"tap-abc-interactive","tab":"Kids Interactive","size":"hero","badge":"TOOL","badgeType":"tool","title":"Tap-to-Speak ABC","subtitle":"Tap a letter to hear it, double-tap for a word","actionText":"Open","url":"#tap-abc"}
-]
+{
+  "last_updated": "2026-12-05T09:00:00Z",
+  "exams": [
+    {
+      "id": "jee-main-2027-s1",
+      "name": "JEE Main",
+      "scope": "Central",
+      "category": "Entrance",
+      "status": "Active",
+      "form_start": "2026-11-01",
+      "form_end": "2026-11-30",
+      "exam_date": "2027-01-22",
+      "result_date": "TBD",
+      "official_url": "https://jeemain.nta.nic.in/",
+      "notice_title": "Session 1 Notification"
+    },
+    {
+      "id": "jee-advanced-2027",
+      "name": "JEE Advanced",
+      "scope": "Central",
+      "category": "Entrance",
+      "status": "Coming Soon",
+      "form_start": null,
+      "form_end": null,
+      "exam_date": null,
+      "result_date": null,
+      "official_url": "https://jeeadv.ac/",
+      "notice_title": "Dates awaited"
+    },
+    {
+      "id": "neet-ug-2027",
+      "name": "NEET UG",
+      "scope": "Central",
+      "category": "Entrance",
+      "status": "Coming Soon",
+      "form_start": "2027-02-01",
+      "form_end": "2027-03-31",
+      "exam_date": "2027-05-04",
+      "result_date": "TBD",
+      "official_url": "https://neet.nta.nic.in/",
+      "notice_title": "Notification pending"
+    },
+    {
+      "id": "ssc-cgl-2026",
+      "name": "SSC CGL",
+      "scope": "Central",
+      "category": "Recruitment",
+      "status": "Active",
+      "form_start": "2026-08-16",
+      "form_end": "2026-09-05",
+      "exam_date": "2026-10-04",
+      "result_date": "TBD",
+      "official_url": "https://ssc.gov.in/",
+      "notice_title": "Notification"
+    },
+    {
+      "id": "rrb-ntpc-2025",
+      "name": "RRB NTPC",
+      "scope": "Central",
+      "category": "Recruitment",
+      "status": "Coming Soon",
+      "form_start": null,
+      "form_end": null,
+      "exam_date": null,
+      "result_date": null,
+      "official_url": "https://rbbl.gov.in/",
+      "notice_title": "Dates awaited"
+    },
+    {
+      "id": "bseb-12-2027",
+      "name": "Bihar Board Class 12 (Inter)",
+      "scope": "State",
+      "state": "Bihar",
+      "category": "Board",
+      "status": "Coming Soon",
+      "form_start": null,
+      "form_end": null,
+      "exam_date": null,
+      "result_date": null,
+      "official_url": "https://biharboardonline.bihar.gov.in/",
+      "notice_title": "Dates awaited"
+    },
+    {
+      "id": "jac-12-2026",
+      "name": "JAC Class 12",
+      "scope": "State",
+      "state": "Jharkhand",
+      "category": "Board",
+      "status": "Coming Soon",
+      "form_start": null,
+      "form_end": null,
+      "exam_date": null,
+      "result_date": null,
+      "official_url": "https://jac.jharkhand.gov.in/",
+      "notice_title": "Dates awaited"
+    },
+    {
+      "id": "up-police-2026",
+      "name": "UP Police Constable",
+      "scope": "State",
+      "state": "Uttar Pradesh",
+      "category": "Recruitment",
+      "status": "Coming Soon",
+      "form_start": null,
+      "form_end": null,
+      "exam_date": null,
+      "result_date": null,
+      "official_url": "https://uppbp.gov.in/",
+      "notice_title": "Dates awaited"
+    }
+  ]
+}
