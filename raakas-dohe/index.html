@@ -71,7 +71,41 @@
 <script>
 const links = document.querySelectorAll('.modal-link');
 for (let i = 0; i < links.length; i++) { links[i].addEventListener('click', function(e){ e.preventDefault(); const id = links[i].getAttribute('href').substring(1); $idotbig.openModal(id) })}
-$idotbig.fetchJSON('../data/raakas-dohe.json').then(data => $idotbig.renderTiles(data, 'raakas-dohe-tiles'))
+$idotbig.fetchJSON('../data/raakas-dohe.json').then(data => {
+  $idotbig.renderTiles(data, 'raakas-dohe-tiles')
+  const tiles = document.querySelectorAll('#raakas-dohe-tiles .tile')
+  data.forEach((item, i) => {
+    const tile = tiles[i]
+    if (!tile) return
+    const card = tile.querySelector('.card')
+    if (!card) return
+    const actionDiv = card.querySelector('.action')
+    if (!actionDiv) return
+    const shareBtn = actionDiv.querySelector('button.share-tile')
+    if (!shareBtn) return
+    const buttons = []
+    const add = function(url, label, aria) {
+      if (!url || url.trim() === '' || url === '#') return
+      const b = document.createElement('button')
+      b.type = 'button'
+      b.className = 'btn btn-ghost platform-btn'
+      b.title = label
+      b.setAttribute('aria-label', aria)
+      b.setAttribute('data-url', url)
+      b.textContent = label
+      buttons.push(b)
+    }
+    add(item.youtubeUrl, 'YouTube', 'Watch on YouTube')
+    add(item.instagramUrl, 'Instagram', 'Watch on Instagram')
+    add(item.facebookUrl, 'Facebook', 'Watch on Facebook')
+    if (buttons.length > 0) {
+      buttons.forEach(function(b) { shareBtn.parentNode.insertBefore(b, shareBtn) })
+    }
+    buttons.forEach(function(b) {
+      b.addEventListener('click', function() { window.location.href = b.getAttribute('data-url') })
+    })
+  })
+})
 $idotbig.applyTabFilter('raakas-dohe-tiles', '#tabPills')
 $idotbig.fetchJSON('../data/raakas-dohe.json').then(data => {
   $idotbig.initSearch({

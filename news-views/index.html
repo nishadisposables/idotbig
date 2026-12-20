@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -13,292 +13,6 @@
   <meta name="twitter:title" content="News & Views - idotbig" />
   <meta name="twitter:description" content="Daily perspectives, ground reports, and video breakdowns from idotbig" />
   <meta name="twitter:image" content="https://idotbig.example/assets/logo-idotbig.png" />
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --accent: #b91c1c;
-      --accent-soft: #fef2f2;
-      --border: #e2e8f0;
-      --radius: 16px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-      padding-bottom: 3rem;
-    }
-
-    /* Compact Universe Switcher */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.65rem 1rem;
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-    .topbar a {
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      color: var(--muted);
-      background: #f1f5f9;
-    }
-    .topbar a.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 1.25rem 1rem;
-    }
-
-    /* Universe Header */
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #fff;
-      padding: 1.5rem;
-      border-radius: var(--radius);
-      margin-bottom: 1.25rem;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: var(--accent);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      margin-bottom: 0.6rem;
-    }
-    .hero h1 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 0.35rem; }
-    .hero p { font-size: 0.92rem; color: #cbd5e1; }
-
-    /* Filter Pills */
-    .filters {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-      overflow-x: auto;
-    }
-    .filter-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .filter-btn.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-
-    /* Article Card */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-bottom: 1rem;
-      transition: box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .card:hover {
-      border-color: #cbd5e1;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-    }
-
-    /* Clickable Overview Trigger */
-    .card-trigger {
-      cursor: pointer;
-      user-select: none;
-    }
-    .card-cover {
-      width: 100%;
-      max-height: 320px;
-      object-fit: cover;
-      display: block;
-      background: #e2e8f0;
-    }
-    .card-summary-wrap {
-      padding: 1.15rem 1.25rem;
-    }
-    .meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 0.45rem;
-    }
-    .tag {
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-      padding: 0.18rem 0.55rem;
-      border-radius: 6px;
-    }
-    .video-pill {
-      background: #eff6ff;
-      color: #1d4ed8;
-      font-weight: 600;
-      padding: 0.18rem 0.55rem;
-      border-radius: 6px;
-    }
-    .card-title {
-      font-size: 1.18rem;
-      font-weight: 700;
-      line-height: 1.35;
-      margin-bottom: 0.45rem;
-      color: var(--ink);
-    }
-    .card-overview {
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-    .expand-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      margin-top: 0.7rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    /* Expanded Body */
-    .card-expanded {
-      display: none;
-      padding: 0 1.25rem 1.35rem;
-      border-top: 1px dashed var(--border);
-      margin-top: 0.25rem;
-      padding-top: 1rem;
-    }
-    .card.is-open .card-expanded {
-      display: block;
-    }
-    .img-caption {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-style: italic;
-      margin-bottom: 0.85rem;
-    }
-    .article-body p {
-      font-size: 0.96rem;
-      color: #1e293b;
-      margin-bottom: 0.85rem;
-    }
-
-    /* Video Actions & On-Demand Player */
-    .media-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 1rem;
-    }
-    .btn-media {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.5rem 0.9rem;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-    }
-    .btn-yt { background: #dc2626; color: #fff; }
-    .btn-fb { background: #1877f2; color: #fff; }
-    .btn-embed { background: #0f172a; color: #fff; }
-    /* Share modal (inline, since style.css is not loaded on this page) */
-    .share-opt { display:inline-flex; align-items:center; gap:6px; width:100%; padding:8px 12px; font-size:0.875rem; font-weight:600; border:1px solid #cbd5e1; border-radius:12px; background:#fff; color:#0f172a; cursor:pointer; transition:all .15s; }
-    .share-opt:hover { background:#f1f5f9; border-color:#b91c1c; color:#b91c1c; }
-    .share-modal { display:none; position:fixed; inset:0; background:rgba(24,24,27,0.35); backdrop-filter:blur(4px); align-items:center; justify-content:center; z-index:2100; padding:16px; }
-    .share-modal[open] { display:flex; }
-    .share-modal-bg { width:100%; height:100%; position:absolute; left:0; top:0; }
-    .share-modal-box { width:90%; max-width:420px; max-height:85vh; background:#fff; border-radius:24px; padding:24px; position:relative; overflow:auto; box-shadow:0 6px 20px rgba(24,24,27,0.08); }
-    .share-options { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
-    .btn-share {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      color: #475569;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-    }
-    .btn-share:hover { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
-
-    .embed-box {
-      margin-top: 0.9rem;
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #000;
-    }
-    .embed-box iframe {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: 0;
-    }
-
-    /* Search (self-contained since news-views doesn't load tokens.css) */
-    .search-wrapper { position:relative; display:inline-flex; align-items:center; gap:6px; margin:0 0 12px; }
-    .search-input { flex:1; padding:8px 16px 8px 20px; padding-right:40px; border:1px solid #e2e8f0; border-radius:12px; background:#fff; color:#0f172a; font-size:0.875rem; min-height:44px; transition:border-color .15s, box-shadow .15s; }
-    .search-input:focus { outline:none; border-color:#b91c1c; box-shadow:0 0 0 3px #fef2f2; }
-    .search-input::placeholder { color:#64748b; }
-    .search-clear { display:none; position:absolute; right:12px; width:20px; height:20px; border:none; background:none; font-size:1.2rem; color:#64748b; cursor:pointer; }
-    .search-clear:hover { color:#b91c1c; }
-    .search-results { position:absolute; top:100%; left:0; right:0; margin-top:8px; border:1px solid #e2e8f0; border-radius:16px; background:#fff; box-shadow:0 6px 20px rgba(24,24,27,0.08); max-height:300px; overflow:auto; z-index:2100; }
-    .search-result { padding:8px 12px; border-bottom:1px solid #e2e8f0; cursor:pointer; transition:background .15s; }
-    .search-result:hover { background:#fef2f2; }
-    .search-result:last-child { border-bottom:none; }
-    .search-result .title { font-weight:600; font-size:0.875rem; color:#0f172a; margin-bottom:4px; display:block; }
-    .search-result .preview { font-size:0.75rem; color:#64748b; line-height:1.4; display:-webkit-line-clamp; -webkit-line-clamp:2; webkit-line-clamp:2; overflow:hidden; }
-    .search-empty { padding:16px; color:#64748b; text-align:center; }
-    .search-category { padding:8px 12px; font-size:0.75rem; color:#64748b; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px; border-bottom:1px solid #e2e8f0; }
-
-    /* Footer & modals (self-contained, no tokens.css on this page) */
-    footer { padding:32px 0 24px; color:#64748b; font-size:0.8rem; border-top:1px solid #e2e8f0; background:#fff; margin-top:48px; }
-    .footer-wrap { max-width:1120px; margin:0 auto; padding:0 12px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-    .footer-wrap p img { height:1.5em; vertical-align:middle; margin-left:6px; border-radius:6px; background:#fff; padding:1px; box-shadow:0 1px 2px rgba(24,24,27,0.06); }
-    .modal { display:none; position:fixed; inset:0; background:rgba(43,38,34,0.45); backdrop-filter:blur(4px); align-items:center; justify-content:center; z-index:1000; }
-    .modal[open] { display:flex; }
-    .modal-bg { width:100%; height:100%; position:absolute; left:0; top:0; }
-    .modal-box { width:90%; max-width:440px; max-height:90vh; background:#fff; border-radius:24px; padding:24px; position:relative; overflow:auto; }
-    .modal-box h3 { margin:0 0 12px; }
-    .modal-box p { margin:0; line-height:1.6; }
-    .modal-close-btn { width:100%; margin-top:12px; padding:8px 12px; border:1px solid #e2e8f0; border-radius:12px; background:#fff; color:#0f172a; font-size:0.875rem; font-weight:600; cursor:pointer; }
-  </style>
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -319,7 +33,7 @@
     </nav>
     <div class="ad-banner" role="region" aria-label="Advertisement">
       <span class="ad-label">Ad</span>
-      <span class="ad-cta">Ad space — Google AdSense slot ready</span>
+      <span class="ad-cta">Ad space â€” Google AdSense slot ready</span>
     </div>
   </header>
 
@@ -387,7 +101,7 @@
                     ${hasVideo ? '<span class="video-pill">Video Breakdown</span>' : ''}
                   </div>
                   <time datetime="${post.date}">${post.date}</time>&middot;
-                  <button type="button" class="btn-share" title="Share" onclick="sharePost('${post.id}')">link</button>
+                  <button type="button" class="btn btn-ghost btn-share" title="Share" aria-label="Share this view" style="min-height:44px; min-width:44px;" onclick="event.stopPropagation(); sharePost('${post.id}')">Share</button>
                 </div>
                 <h2 class="card-title">${post.title}</h2>
                 <p class="card-overview">${post.overview}</p>
@@ -435,18 +149,32 @@
     }
 
     function sharePost(id) {
-      const post = allPosts.find(p => p.id === id)
-      if (!post) return
-      const itemUrl = window.location.origin + window.location.pathname + '?post=' + post.id
-      $idotbig.shareItem({
-        title: post.title,
-        subtitle: post.tag || 'Daily View',
-        overview: post.overview,
-        url: itemUrl,
-        image: post.image,
-        youtubeUrl: post.youtubeUrl,
-        facebookUrl: post.facebookUrl
-      }, 'News & Views')
+      const post = allPosts.find(p => p.id === id);
+      if (!post) return;
+      // Clean anchor URL so shared links open this specific article
+      const shareUrl = window.location.origin + window.location.pathname + '#' + post.id;
+      const shareText = post.overview || post.tag || 'News & Views';
+
+      const showCopied = function() {
+        const hint = document.getElementById('hint-' + post.id);
+        if (!hint) return;
+        hint.textContent = 'Copied!';
+        setTimeout(function() { hint.textContent = 'Read full view v'; }, 2000);
+      };
+
+      const fallbackCopy = function() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(showCopied).catch(function() {});
+        }
+      };
+
+      // Try the native share sheet first; fall back to clipboard copy
+      if (navigator.share) {
+        navigator.share({ title: post.title, text: shareText, url: shareUrl })
+          .catch(function() { fallbackCopy(); });
+      } else {
+        fallbackCopy();
+      }
     }
 
     document.querySelectorAll('.filter-btn').forEach(btn => {
