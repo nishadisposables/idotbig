@@ -15,6 +15,7 @@
   <meta name="twitter:image" content="https://idotbig.example/assets/logo-idotbig.png" />
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="news-views.css">
 </head>
 
 <body>
@@ -101,7 +102,7 @@
                     ${hasVideo ? '<span class="video-pill">Video Breakdown</span>' : ''}
                   </div>
                   <time datetime="${post.date}">${post.date}</time>&middot;
-                  <button type="button" class="btn btn-ghost btn-share" title="Share" aria-label="Share this view" style="min-height:44px; min-width:44px;" onclick="event.stopPropagation(); sharePost('${post.id}')">Share</button>
+                  <button type="button" class="btn btn-ghost btn-share" title="Share" aria-label="Share this view" onclick="event.stopPropagation(); sharePost('${post.id}')">Share</button>
                 </div>
                 <h2 class="card-title">${post.title}</h2>
                 <p class="card-overview">${post.overview}</p>
