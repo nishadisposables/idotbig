@@ -148,7 +148,7 @@ main h2 { font-size:1.1rem; letter-spacing:-0.015em; margin-bottom:var(--space-3
 .coming-soon-floater span { font-size: 0.875rem; color: var(--ink-soft); margin: 0; }
 @media (min-width: 768px) { .coming-soon-floater { height: 60dvh; } }
 
-/* --- Ad banner (home page) --- */
+/* --- Ad banner (all pages, permanent) --- */
 .ad-banner {
   display: flex;
   align-items: center;
@@ -157,8 +157,8 @@ main h2 { font-size:1.1rem; letter-spacing:-0.015em; margin-bottom:var(--space-3
   background: var(--surface-alt);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  min-height: 56px;
-  max-height: 72px;
+  min-height: 48px;
+  max-height: 64px;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -173,32 +173,12 @@ main h2 { font-size:1.1rem; letter-spacing:-0.015em; margin-bottom:var(--space-3
 .ad-cta {
   font-size: 0.875rem;
   color: var(--ink);
-  text-decoration: none;
   flex: 1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.ad-cta:hover { color: var(--accent); text-decoration: underline; }
-.ad-close {
-  width: var(--tap);
-  height: var(--tap);
-  min-width: var(--tap);
-  min-height: var(--tap);
-  border: none;
-  background: transparent;
-  color: var(--ink-soft);
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-  border-radius: var(--radius-sm);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.ad-close:hover { background: var(--surface); color: var(--ink); }
-.ad-banner.dismissed { display: none !important; }
+.ad-cta:hover { color: var(--accent); }
 @media (min-width: 640px) {
-  .ad-banner { min-height: 48px; max-height: 48px; padding: var(--space-2) var(--space-4); }
+  .ad-banner { min-height: 44px; max-height: 56px; padding: var(--space-2) var(--space-4); }
 }

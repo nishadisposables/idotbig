@@ -34,13 +34,11 @@
         <a href="raakas-dohe/index.html">Raakas Dohe</a>
       </nav>
     </div>
+    <div class="ad-banner" role="region" aria-label="Advertisement">
+      <span class="ad-label">Ad</span>
+      <span class="ad-cta">Ad space — Google AdSense slot ready</span>
+    </div>
   </header>
-
-  <div class="ad-banner" id="ad-banner" role="region" aria-label="Advertisement">
-    <span class="ad-label">Ad</span>
-    <a class="ad-cta" href="#">Your ad could be here — Google AdSense slot ready</a>
-    <button class="ad-close" aria-label="Dismiss ad">&times;</button>
-  </div>
 
   <div class="search-wrapper">
     <input type="search" id="homeSearchInput" class="search-input" placeholder="Search all content..." aria-label="Search">
@@ -185,19 +183,6 @@
             window.location.href = seg + '/index.html';
           }
         });
-      });
-    })();
-    // Ad banner dismissal (temporary, reset on each visit — sessionStorage so it comes back on a fresh visit)
-    (function() {
-      var banner = document.getElementById('ad-banner');
-      var close = document.querySelector('.ad-close');
-      if (!banner || !close || sessionStorage.getItem('idotbig_ad_dismissed') === '1') {
-        if (banner) banner.classList.add('dismissed');
-        return;
-      }
-      close.addEventListener('click', function() {
-        banner.classList.add('dismissed');
-        sessionStorage.setItem('idotbig_ad_dismissed', '1');
       });
     })();
   </script>
