@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raakas Dohe | idotbig</title>
+<meta name="description" content="Hindi couplets (Raakas Dohe) with bhavarth meaning and video links. Read, learn, and watch doha explanations on idotbig.">
+<link rel="icon" type="image/png" href="../assets/logo-idotbig.png">
+<link rel="apple-touch-icon" href="../assets/logo-idotbig.png">
+<meta property="og:title" content="Raakas Dohe | idotbig">
+<meta property="og:description" content="Hindi couplets (Raakas Dohe) with bhavarth meaning and video links. Read, learn, and watch doha explanations on idotbig.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://idotbig.example/assets/logo-idotbig.png">
+<meta property="og:url" content="https://idotbig.example/raakas-dohe/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Raakas Dohe | idotbig">
+<meta name="twitter:description" content="Hindi couplets (Raakas Dohe) with bhavarth meaning and video links. Read, learn, and watch doha explanations on idotbig.">
+<meta name="twitter:image" content="https://idotbig.example/assets/logo-idotbig.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Raakas Dohe",
+  "headline": "Hindi couplets with bhavarth meaning and video links",
+  "description": "Read Raakas Dohe couplets in Hindi/Hinglish with bhavarth (meaning) and linked video content from YouTube, Instagram & Facebook.",
+  "url": "https://idotbig.example/raakas-dohe/index.html",
+  "image": "https://idotbig.example/assets/logo-idotbig.png",
+  "publisher": { "@type": "Organization", "name": "idotbig", "logo": { "@type": "ImageObject", "url": "https://idotbig.example/assets/logo-idotbig.png" } }
+}
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+<div class="main-header">
+<a class="logo" href="../index.html"><img src="../assets/logo-idotbig.png" alt="idotbig logo" width="48" height="48"></a>
+<nav class="main-nav">
+<a href="../news-views/index.html">News &amp; Views</a>
+<a href="../index.html">Home</a>
+<a href="../students/index.html">Students</a>
+<a href="../ladies/index.html">Ladies</a>
+<a href="../bhakti/index.html">Bhakti</a>
+<a href="../trading/index.html">Trading</a>
+<a href="../stats/index.html">Stats</a>
+<a href="../general/index.html">General</a>
+<a href="../raakas-dohe/index.html">Raakas Dohe</a>
+</nav>
+</div>
+</header>
+
+<div class="search-wrapper">
+<input type="search" id="raakas-dohe-search-input" class="search-input" placeholder="Search Raakas Dohe..." aria-label="Search">
+<button type="button" id="raakas-dohe-search-clear" class="search-clear" aria-label="Clear search">x</button>
+<div id="raakas-dohe-search-results" class="search-results" style="display:none"></div>
+</div>
+
+<main style="max-width:var(--container); margin:0 auto; padding:0 var(--space-3) var(--space-5)">
+<h1 style="font-size:1.25rem; margin:var(--space-4) 0 var(--space-2)">Raakas Dohe</h1>
+<div class="pill-row" id="tabPills"><span class="pill active" data-tab="All Dohe">All Dohe</span></div>
+<section class="bento" id="raakas-dohe-tiles" style="margin-top:var(--space-3)"></section>
+</main>
+<footer style="margin-top:var(--space-7)">
+<div class="footer-wrap"><p>idotbig is a digital initiative by Richa Enterprises <img src="../assets/logo-richa.png" alt="Richa Enterprises logo" style="height:1.2em; vertical-align:middle; margin-left:4px"></p><div><a href="#privacy" class="modal-link">Privacy</a><span>|</span><a href="#terms" class="modal-link">Terms</a><span>|</span><a href="#refund" class="modal-link">Refund</a></div></div>
+</footer>
+
+<script src="../assets/app.js"></script>
+<script>
+const links = document.querySelectorAll('.modal-link');
+for (let i = 0; i < links.length; i++) { links[i].addEventListener('click', function(e){ e.preventDefault(); const id = links[i].getAttribute('href').substring(1); $idotbig.openModal(id) })}
+$idotbig.fetchJSON('../data/raakas-dohe.json').then(data => $idotbig.renderTiles(data, 'raakas-dohe-tiles'))
+$idotbig.applyTabFilter('raakas-dohe-tiles', '#tabPills')
+$idotbig.fetchJSON('../data/raakas-dohe.json').then(data => {
+  $idotbig.initSearch({
+    inputId: 'raakas-dohe-search-input',
+    resultsId: 'raakas-dohe-search-results',
+    data: data,
+    emptyMessage: 'No matches in Raakas Dohe.',
+    onResultClick: function(item){ if (item.url && item.url !== '#') window.location.href = item.url;}
+  })
+})
+(function(){ const niche = localStorage.getItem('idotbig_active_niche'); const pills = document.querySelectorAll('.pill'); for(let i=0;i<pills.length;i++){ if(niche) pills[i].classList.toggle('active', pills[i].dataset.tab === niche); else pills[i].addEventListener('click',function(){localStorage.setItem('idotbig_active_niche', pills[i].dataset.tab);})}}());
+</script>
+</body>
+</html>

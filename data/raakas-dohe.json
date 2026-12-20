@@ -1,0 +1,36 @@
+[
+  {
+    "id": "doha-001",
+    "tab": "All Dohe",
+    "number": 1,
+    "title": "Prem Kavita Padh Ke",
+    "subtitle": "Doha with bhavarth and video links",
+    "doha": "Padh ke prem kavita,\n       Sun ke prem kahaani.",
+    "meaning": "Sunna-Sunna karna prem ki baat,\n       Dil mein bas jana.",
+    "badge": "DOHA",
+    "badgeType": "free",
+    "size": "sm",
+    "actionText": "Get Doha",
+    "url": "#doha-001",
+    "youtubeUrl": "https://youtube.com/shorts/REPLACE_WITH_ID",
+    "instagramUrl": "https://www.instagram.com/reel/REPLACE_WITH_ID/",
+    "facebookUrl": "https://www.facebook.com/reel/REPLACE_WITH_ID/"
+  },
+  {
+    "id": "doha-002",
+    "tab": "All Dohe",
+    "number": 2,
+    "title": "Bhav Bhav Karte",
+    "subtitle": "Doha with bhavarth and video links",
+    "doha": "Bhav bhav karo daya,\n       Sadgati pao aaya.",
+    "meaning": "Daya karo, sadgati pao,\n       Bhagwan ki kripa.",
+    "badge": "DOHA",
+    "badgeType": "free",
+    "size": "sm",
+    "actionText": "Get Doha",
+    "url": "#doha-002",
+    "youtubeUrl": "https://youtube.com/shorts/REPLACE_WITH_ID",
+    "instagramUrl": "https://www.instagram.com/reel/REPLACE_WITH_ID/",
+    "facebookUrl": "https://www.facebook.com/reel/REPLACE_WITH_ID/"
+  }
+]

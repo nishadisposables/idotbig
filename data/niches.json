@@ -53,6 +53,15 @@
       "badgeType": "tool",
       "size": "sm",
       "url": "general/"
+    },
+    {
+      "slug": "raakas-dohe",
+      "title": "Raakas Dohe",
+      "tagline": "Hindi couplets with bhavarth meaning & video links",
+      "badge": "TOOL",
+      "badgeType": "tool",
+      "size": "sm",
+      "url": "raakas-dohe/index.html"
     }
   ]
 }

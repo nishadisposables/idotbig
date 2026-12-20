@@ -33,4 +33,8 @@
     <loc>https://idotbig.example/news-views/index.html</loc>
     <title>News & Views</title>
   </url>
+  <url>
+    <loc>https://idotbig.example/raakas-dohe/index.html</loc>
+    <title>Raakas Dohe</title>
+  </url>
 </urlset>
