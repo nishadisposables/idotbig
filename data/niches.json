@@ -22,8 +22,8 @@
       "slug": "bhakti",
       "title": "Bhakti & Puja",
       "tagline": "Puja checklists & guides",
-      "badge": "EXAM",
-      "badgeType": "exam",
+      "badge": "PUJA",
+      "badgeType": "tool",
       "size": "hero",
       "url": "bhakti/"
     },
