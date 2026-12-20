@@ -122,12 +122,13 @@ main h2 { font-size:1.1rem; letter-spacing:-0.015em; margin-bottom:var(--space-3
 /* --- Coming Soon floater (gated pages) --- */
 .coming-soon-floater {
   position: fixed;
-  top: 10%;
+  top: 140px;
   left: 50%;
   transform: translateX(-50%);
   width: 90vw;
   max-width: 420px;
-  height: 80dvh;
+  min-height: 80dvh;
+  max-height: calc(100dvh - 160px);
   display: flex;
   flex-direction: column;
   align-items: center;
