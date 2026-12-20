@@ -36,9 +36,9 @@
     </div>
   </header>
 
-  <div class="ad-banner" id="ad-banner" role="region" aria-label="Sponsored content">
-    <span class="ad-label">Sponsored</span>
-    <a class="ad-cta" href="#">Partner offers &rarr;</a>
+  <div class="ad-banner" id="ad-banner" role="region" aria-label="Advertisement">
+    <span class="ad-label">Ad</span>
+    <a class="ad-cta" href="#">Your ad could be here — Google AdSense slot ready</a>
     <button class="ad-close" aria-label="Dismiss ad">&times;</button>
   </div>
 
@@ -187,17 +187,17 @@
         });
       });
     })();
-    // Ad banner dismissal (persisted via localStorage)
+    // Ad banner dismissal (temporary, reset on each visit — sessionStorage so it comes back on a fresh visit)
     (function() {
       var banner = document.getElementById('ad-banner');
       var close = document.querySelector('.ad-close');
-      if (!banner || !close || localStorage.getItem('idotbig_ad_dismissed')) {
+      if (!banner || !close || sessionStorage.getItem('idotbig_ad_dismissed') === '1') {
         if (banner) banner.classList.add('dismissed');
         return;
       }
       close.addEventListener('click', function() {
         banner.classList.add('dismissed');
-        localStorage.setItem('idotbig_ad_dismissed', '1');
+        sessionStorage.setItem('idotbig_ad_dismissed', '1');
       });
     })();
   </script>
