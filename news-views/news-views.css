@@ -213,19 +213,21 @@
   border: 0;
 }
 
-/* Share button: 44px tap target */
+/* Share button: compact */
 .btn-share {
-  min-height: 44px;
-  min-width: 44px;
+  min-height: 28px;
+  min-width: auto;
   background: #f1f5f9;
   border: 1px solid #cbd5e1;
   color: #475569;
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  padding: 4px 10px;
+  position: relative;
 }
 .btn-share:hover { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
