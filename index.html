@@ -36,6 +36,12 @@
     </div>
   </header>
 
+  <div class="ad-banner" id="ad-banner" role="region" aria-label="Sponsored content">
+    <span class="ad-label">Sponsored</span>
+    <a class="ad-cta" href="#">Partner offers &rarr;</a>
+    <button class="ad-close" aria-label="Dismiss ad">&times;</button>
+  </div>
+
   <div class="search-wrapper">
     <input type="search" id="homeSearchInput" class="search-input" placeholder="Search all content..." aria-label="Search">
     <button type="button" id="homeSearchClear" class="search-clear" aria-label="Clear search">x</button>
@@ -179,6 +185,19 @@
             window.location.href = seg + '/index.html';
           }
         });
+      });
+    })();
+    // Ad banner dismissal (persisted via localStorage)
+    (function() {
+      var banner = document.getElementById('ad-banner');
+      var close = document.querySelector('.ad-close');
+      if (!banner || !close || localStorage.getItem('idotbig_ad_dismissed')) {
+        if (banner) banner.classList.add('dismissed');
+        return;
+      }
+      close.addEventListener('click', function() {
+        banner.classList.add('dismissed');
+        localStorage.setItem('idotbig_ad_dismissed', '1');
       });
     })();
   </script>

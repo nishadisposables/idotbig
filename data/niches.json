@@ -51,7 +51,7 @@
       "tagline": "Catch-all space for miscellaneous items",
       "badge": "STAT",
       "badgeType": "tool",
-      "size": "sm",
+      "size": "wide",
       "url": "general/"
     },
     {
@@ -60,7 +60,7 @@
       "tagline": "Hindi couplets with bhavarth meaning & video links",
       "badge": "TOOL",
       "badgeType": "tool",
-      "size": "sm",
+      "size": "wide",
       "url": "raakas-dohe/index.html"
     }
   ]
