@@ -65,8 +65,11 @@
 </main>
 <footer style="margin-top:var(--space-7)">
     <div class="footer-wrap">
-      <p>idotbig is a digital initiative by Richa Enterprises <img src="../assets/logo-richa.png" alt="Richa Enterprises logo"></p>
-      <div>
+      <div class="footer-brand">
+        <p>idotbig is a digital initiative by Richa Enterprises</p>
+        <img src="../assets/logo-richa.png" alt="Richa Enterprises logo">
+      </div>
+      <div class="footer-links">
         <a href="../about/">About</a><span>|</span><a href="../contact/">Contact</a><span>|</span><a href="../privacy/">Privacy</a><span>|</span><a href="../terms/">Terms</a><span>|</span><a href="#refund" class="modal-link">Refund</a>
       </div>
     </div>
@@ -76,7 +79,22 @@
 <script>
 const links = document.querySelectorAll('.modal-link');
 for (let i = 0; i < links.length; i++) { links[i].addEventListener('click', function(e){ e.preventDefault(); const id = links[i].getAttribute('href').substring(1); $idotbig.openModal(id) })}
-    $idotbig.fetchJSON('../data/raakas-dohe.json').then(data => {
+const FALLBACK_DOHE = [
+  {
+    id: "prem-kavita-padh-ke",
+    title: "Prem Kavita Padh Ke",
+    subtitle: "Doha with bhavarth and video summary",
+    badge: "FREE",
+    badgeType: "free",
+    access: "free",
+    actionText: "Get Doha",
+    url: "#prem-kavita-padh-ke"
+  }
+];
+    $idotbig.fetchJSON('../data/raakas-dohe.json')
+.catch(() => FALLBACK_DOHE)
+.then(data => {
+  if (!data || !data.length) data = FALLBACK_DOHE
   $idotbig.renderTiles(data, 'raakas-dohe-tiles')
   const tiles = document.querySelectorAll('#raakas-dohe-tiles .tile')
   data.forEach((item, i) => {
@@ -105,7 +123,7 @@ for (let i = 0; i < links.length; i++) { links[i].addEventListener('click', func
   })
 })
 $idotbig.applyTabFilter('raakas-dohe-tiles', '#tabPills')
-$idotbig.fetchJSON('../data/raakas-dohe.json').then(data => {
+$idotbig.fetchJSON('../data/raakas-dohe.json').catch(() => FALLBACK_DOHE).then(data => {
   $idotbig.initSearch({
     inputId: 'raakas-dohe-search-input',
     resultsId: 'raakas-dohe-search-results',

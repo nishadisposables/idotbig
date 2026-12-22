@@ -54,15 +54,30 @@ header {position:sticky; top:0; background: var(--canvas); z-index:200; border-b
 .main-nav a {margin-left:var(--space-4); color:var(--ink); text-decoration:none; font-size:0.875rem; flex-shrink:0}
 .main-nav a:hover {color: var(--accent)}
 .main-nav a.active {color: var(--accent); font-weight:600}
-@media (max-width: 639px) {.main-nav {overflow-x:auto; flex-wrap:nowrap;}}
-
-/* --- Two‑row mobile header: logo + nav stack vertically, no horizontal scroll --- */
-@media (max-width: 767px) {
-  .main-header {flex-direction: column; align-items: flex-start; height: auto; gap: var(--space-3); padding: var(--space-2) var(--space-3);}
-  .main-header .logo {order: 1; margin-bottom: var(--space-2);}
-  .main-header .main-nav {order: 2; width: 100%; margin-left: 0;}
-  .main-nav {flex-direction: column; margin-left: 0; width: 100%;}
-  .main-nav a {margin: 0; padding: var(--space-2) 0; display: block; text-align: left;}
+/* --- Mobile header: strictly 2 horizontal rows on <= 768px, no horizontal scroll --- */
+@media (max-width: 768px) {
+  .main-header,
+  .main-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 0.35rem 0.4rem;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+  .main-header .logo {
+    grid-column: span 5;
+    margin: 0;
+  }
+  .main-nav a {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    font-size: 0.78rem;
+    padding: 0.35rem 0.25rem;
+    margin: 0;
+  }
 }
 
 /* --- Left‑edge tab button for trust links (About, Contact) --- */
@@ -322,4 +337,52 @@ main h2 { font-size:1.1rem; letter-spacing:-0.015em; margin-bottom:var(--space-3
 /* --- Motion guardrails --- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* === Consolidated Header, Drawer, Footer & Dohe Fixes === */
+
+/* 1. Left Drawer: top padding before Home + clean spacing */
+.drawer {
+  padding-top: 1.25rem;
+}
+.drawer a:first-child {
+  margin-top: 0.5rem;
+  padding-top: 0.65rem;
+}
+
+/* 2. Footer: revert link styling to homepage & balance brand + logo */
+.footer-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.footer-brand p,
+.footer-wrap p {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+}
+.footer-brand img,
+.footer-wrap img[src*="logo-richa"] {
+  height: 2em;
+  width: auto;
+  flex-shrink: 0;
+  vertical-align: middle;
+  border-radius: 6px;
+  background: #fff;
+  padding: 2px;
+}
+.footer-links a,
+.footer-wrap nav a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
 }

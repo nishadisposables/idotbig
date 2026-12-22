@@ -31,7 +31,6 @@ window.$idotbig = window.$idotbig || {};
     drawer.innerHTML =
       '<a href="' + prefix + 'index.html">Home</a>' +
       '<a href="' + prefix + 'news-views/index.html">News &amp; Views</a>' +
-      '<a href="' + prefix + 'students/index.html">Students</a>' +
       '<a href="' + prefix + 'raakas-dohe/index.html">Raakas Dohe</a>' +
       '<a href="' + prefix + 'about/">About</a>' +
       '<a href="' + prefix + 'contact/">Contact</a>'
