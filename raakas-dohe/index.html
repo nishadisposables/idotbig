@@ -44,10 +44,6 @@
 <a href="../stats/index.html">Stats</a>
 <a href="../general/index.html">General</a>
 <a href="../raakas-dohe/index.html">Raakas Dohe</a>
-<a href="../about/">About</a>
-<a href="../contact/">Contact</a>
-<a href="../privacy/">Privacy</a>
-<a href="../terms/">Terms</a>
 </nav>
 </div>
     <div class="ad-banner" role="region" aria-label="Advertisement">
@@ -68,14 +64,19 @@
 <section class="bento" id="raakas-dohe-tiles" style="margin-top:var(--space-3)"></section>
 </main>
 <footer style="margin-top:var(--space-7)">
-<div class="footer-wrap"><p>idotbig is a digital initiative by Richa Enterprises <img src="../assets/logo-richa.png" alt="Richa Enterprises logo" style="height:1.2em; vertical-align:middle; margin-left:4px"></p><div><a href="#privacy" class="modal-link">Privacy</a><span>|</span><a href="#terms" class="modal-link">Terms</a><span>|</span><a href="#refund" class="modal-link">Refund</a></div></div>
-</footer>
+    <div class="footer-wrap">
+      <p>idotbig is a digital initiative by Richa Enterprises <img src="../assets/logo-richa.png" alt="Richa Enterprises logo"></p>
+      <div>
+        <a href="../about/">About</a><span>|</span><a href="../contact/">Contact</a><span>|</span><a href="../privacy/">Privacy</a><span>|</span><a href="../terms/">Terms</a><span>|</span><a href="#refund" class="modal-link">Refund</a>
+      </div>
+    </div>
+  </footer>
 
 <script src="../assets/app.js"></script>
 <script>
 const links = document.querySelectorAll('.modal-link');
 for (let i = 0; i < links.length; i++) { links[i].addEventListener('click', function(e){ e.preventDefault(); const id = links[i].getAttribute('href').substring(1); $idotbig.openModal(id) })}
-$idotbig.fetchJSON('../data/raakas-dohe.json').then(data => {
+    $idotbig.fetchJSON('../data/raakas-dohe.json').then(data => {
   $idotbig.renderTiles(data, 'raakas-dohe-tiles')
   const tiles = document.querySelectorAll('#raakas-dohe-tiles .tile')
   data.forEach((item, i) => {
@@ -85,29 +86,22 @@ $idotbig.fetchJSON('../data/raakas-dohe.json').then(data => {
     if (!card) return
     const actionDiv = card.querySelector('.action')
     if (!actionDiv) return
-    const shareBtn = actionDiv.querySelector('button.share-tile')
-    if (!shareBtn) return
-    const buttons = []
-    const add = function(url, label, aria) {
-      if (!url || url.trim() === '' || url === '#') return
-      const b = document.createElement('button')
-      b.type = 'button'
-      b.className = 'btn btn-ghost platform-btn'
-      b.title = label
-      b.setAttribute('aria-label', aria)
-      b.setAttribute('data-url', url)
-      b.textContent = label
-      buttons.push(b)
+    // Replace action area: remove share-tile + platform buttons; wire "Get Doha" to shareItem
+    actionDiv.innerHTML = '<span class="btn btn-ghost" data-url="#">' + (item.actionText || 'Get Doha') + '</span>'
+    const actionBtn = actionDiv.querySelector('.btn')
+    if (actionBtn) {
+      actionBtn.addEventListener('click', function(e) {
+        e.preventDefault()
+        const sharePayload = {
+          title: item.title,
+          text: item.doha + '
+
+' + item.meaning,
+          url: window.location.origin + window.location.pathname + '#' + item.id
+        }
+        $idotbig.shareItem(sharePayload)
+      })
     }
-    add(item.youtubeUrl, 'YouTube', 'Watch on YouTube')
-    add(item.instagramUrl, 'Instagram', 'Watch on Instagram')
-    add(item.facebookUrl, 'Facebook', 'Watch on Facebook')
-    if (buttons.length > 0) {
-      buttons.forEach(function(b) { shareBtn.parentNode.insertBefore(b, shareBtn) })
-    }
-    buttons.forEach(function(b) {
-      b.addEventListener('click', function() { window.location.href = b.getAttribute('data-url') })
-    })
   })
 })
 $idotbig.applyTabFilter('raakas-dohe-tiles', '#tabPills')

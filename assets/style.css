@@ -69,7 +69,8 @@ header {position:sticky; top:0; background: var(--canvas); z-index:200; border-b
 .tab-btn {
   position: fixed;
   left: 0;
-  top: var(--header-h);
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 2105;
   width: var(--tap);
   height: var(--tap);
@@ -88,11 +89,12 @@ header {position:sticky; top:0; background: var(--canvas); z-index:200; border-b
   padding: 0;
 }
 .tab-btn:hover { color: var(--accent); border-color: var(--accent); }
+.tab-btn.open { transform: rotate(45deg); }
 
 .drawer {
   position: fixed;
   left: 0;
-  top: var(--header-h);
+  top: 50%;
   width: 260px;
   max-width: calc(100vw - 16px);
   height: calc(100vh - var(--header-h));
@@ -106,10 +108,10 @@ header {position:sticky; top:0; background: var(--canvas); z-index:200; border-b
   flex-direction: column;
   gap: var(--space-2);
   overflow-y: auto;
-  transform: translateX(-100%);
+  transform: translateX(-100%) translateY(-50%);
   transition: transform 150ms ease-out;
 }
-.drawer.open { transform: translateX(0); }
+.drawer.open { transform: translateX(0) translateY(-50%); }
 
 .backdrop {
   position: fixed;
@@ -141,10 +143,10 @@ header {position:sticky; top:0; background: var(--canvas); z-index:200; border-b
 /* --- Footer --- */
 footer {padding:var(--space-6) 0 var(--space-5); color:var(--ink-soft); font-size:0.8rem; border-top:1px solid var(--line); background: var(--surface)}
 .footer-wrap {max-width:var(--container); margin:0 auto; padding:0 var(--space-3); display:flex; justify-content:space-between; align-items:center; gap:var(--space-3); flex-wrap:wrap}
-.footer-wrap p {font-weight:700; font-size:1.15rem;}
+.footer-wrap p {font-weight:800; font-size:1.25rem;}
 /* --- Brand logos --- */
 .logo img { width:var(--logo-size); height:var(--logo-size); display:block; object-fit:contain; border-radius:10px; background:var(--surface-alt); box-shadow: var(--shadow-sm); padding:3px }
-.footer-wrap p img { height:1.5em; vertical-align:middle; margin-left:6px; border-radius:6px; background:#fff; padding:1px; box-shadow: var(--shadow-sm) }
+.footer-wrap p img { height:2em; vertical-align:middle; margin-left:6px; border-radius:6px; background:#fff; padding:1px; box-shadow: var(--shadow-sm) }
 
 /* --- Share button & modal --- */
 .share-opt { display:inline-flex; align-items:center; gap:6px; width:100%; padding:var(--space-2) var(--space-3); font-size:0.875rem; font-weight:600; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); color:var(--ink); cursor:pointer; transition:all .15s; }
