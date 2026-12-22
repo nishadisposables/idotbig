@@ -95,6 +95,25 @@ const FALLBACK_DOHE = [
 .catch(() => FALLBACK_DOHE)
 .then(data => {
   if (!data || !data.length) data = FALLBACK_DOHE
+  data = data.map(function(d) {
+    return {
+      id: d.id,
+      tab: d.tab,
+      title: d.title || d.name || '',
+      subtitle: d.subtitle || d.summary || d.bhavarth || '',
+      doha: d.doha,
+      meaning: d.meaning,
+      badge: d.badge,
+      badgeType: d.badgeType,
+      access: d.access,
+      size: d.size || 'sm',
+      actionText: d.actionText || 'Get Doha',
+      url: d.url || d.href || ('#' + d.id),
+      youtubeUrl: d.youtubeUrl,
+      instagramUrl: d.instagramUrl,
+      facebookUrl: d.facebookUrl
+    }
+  })
   $idotbig.renderTiles(data, 'raakas-dohe-tiles')
   const tiles = document.querySelectorAll('#raakas-dohe-tiles .tile')
   data.forEach((item, i) => {
