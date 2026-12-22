@@ -67,11 +67,9 @@
     <div class="footer-wrap">
       <div class="footer-brand">
         <p>idotbig is a digital initiative by Richa Enterprises</p>
-        <img src="../assets/logo-richa.png" alt="Richa Enterprises logo">
+        <img src="../assets/logo-richa.png" alt="Richa Enterprises logo" style="height:32px;width:auto;flex-shrink:0;">
       </div>
-      <div class="footer-links">
-        <a href="../about/">About</a><span>|</span><a href="../contact/">Contact</a><span>|</span><a href="../privacy/">Privacy</a><span>|</span><a href="../terms/">Terms</a><span>|</span><a href="#refund" class="modal-link">Refund</a>
-      </div>
+      <nav class="footer-nav" style="display:flex;align-items:center;justify-content:center;gap:0.75rem;flex-wrap:wrap;"><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="#refund" class="modal-link">Refund</a></nav>
     </div>
   </footer>
 
@@ -101,57 +99,75 @@ const FALLBACK_DOHE = [
     url: "#bhav-bhav-karte"
   }
 ];
-    $idotbig.fetchJSON('../data/raakas-dohe.json')
-.catch(() => FALLBACK_DOHE)
-.then(data => {
-  if (!data || !data.length) data = FALLBACK_DOHE
-  data = data.map(function(d) {
-    return {
-      id: d.id,
-      tab: d.tab,
-      title: d.title || d.name || '',
-      subtitle: d.subtitle || d.summary || d.bhavarth || '',
-      doha: d.doha,
-      meaning: d.meaning,
-      badge: d.badge,
-      badgeType: d.badgeType,
-      access: d.access,
-      size: d.size || 'sm',
-      actionText: d.actionText || 'Get Doha',
-      url: d.url || d.href || ('#' + d.id),
-      youtubeUrl: d.youtubeUrl,
-      instagramUrl: d.instagramUrl,
-      facebookUrl: d.facebookUrl
-    }
-  })
-  $idotbig.renderTiles(data, 'raakas-dohe-tiles')
-  const tiles = document.querySelectorAll('#raakas-dohe-tiles .tile')
-  data.forEach((item, i) => {
-    const tile = tiles[i]
-    if (!tile) return
-    const card = tile.querySelector('.card')
-    if (!card) return
-    const actionDiv = card.querySelector('.action')
-    if (!actionDiv) return
-    // Replace action area: remove share-tile + platform buttons; wire "Get Doha" to shareItem
-    actionDiv.innerHTML = '<span class="btn btn-ghost" data-url="#">' + (item.actionText || 'Get Doha') + '</span>'
-    const actionBtn = actionDiv.querySelector('.btn')
-    if (actionBtn) {
-      actionBtn.addEventListener('click', function(e) {
-        e.preventDefault()
-        const sharePayload = {
-          title: item.title,
-          text: item.doha + '
-
-' + item.meaning,
-          url: window.location.origin + window.location.pathname + '#' + item.id
+    // Render fallback immediately so tiles never disappear
+    function renderDohe(data) {
+      if (!data || !data.length) data = FALLBACK_DOHE
+      data = data.map(function(d) {
+        return {
+          id: d.id,
+          tab: d.tab,
+          title: d.title || d.name || '',
+          subtitle: d.subtitle || d.summary || d.bhavarth || '',
+          doha: d.doha,
+          meaning: d.meaning,
+          badge: d.badge,
+          badgeType: d.badgeType,
+          access: d.access,
+          size: d.size || 'sm',
+          actionText: d.actionText || 'Get Doha',
+          url: d.url || d.href || ('#' + d.id),
+          youtubeUrl: d.youtubeUrl,
+          instagramUrl: d.instagramUrl,
+          facebookUrl: d.facebookUrl
         }
-        $idotbig.shareItem(sharePayload)
+      })
+      $idotbig.renderTiles(data, 'raakas-dohe-tiles')
+      const tiles = document.querySelectorAll('#raakas-dohe-tiles .tile')
+      data.forEach((item, i) => {
+        const tile = tiles[i]
+        if (!tile) return
+        const card = tile.querySelector('.card')
+        if (!card) return
+        const actionDiv = card.querySelector('.action')
+        if (!actionDiv) return
+        actionDiv.innerHTML = '<span class="btn btn-ghost" data-url="#">' + (item.actionText || 'Get Doha') + '</span>'
+        const actionBtn = actionDiv.querySelector('.btn')
+        if (actionBtn) {
+          actionBtn.addEventListener('click', function(e) {
+            e.preventDefault()
+            const sharePayload = {
+              title: item.title,
+              text: item.doha + '\n\n' + item.meaning,
+              url: window.location.origin + window.location.pathname + '#' + item.id
+            }
+            $idotbig.shareItem(sharePayload)
+          })
+        }
       })
     }
-  })
-})
-$idotbig.applyTabFilter('raakas-dohe-tiles', '#tabPills')
+    // Try fetching JSON; log errors and fall back immediately
+    $idotbig.fetchJSON('../data/raakas-dohe.json')
+      .then(function(data) {
+        if (!data || !data.length) {
+          console.warn('[raakas-dohe] JSON empty, using FALLBACK_DOHE')
+          renderDohe(FALLBACK_DOHE)
+        } else {
+          renderDohe(data)
+        }
+      })
+      .catch(function(err) {
+        console.warn('[raakas-dohe] Fetch failed:', err, '- using FALLBACK_DOHE')
+        renderDohe(FALLBACK_DOHE)
+      })
+    // Immediate render on load if JSON hasn't resolved (safety net)
+    setTimeout(function() {
+      const grid = document.getElementById('raakas-dohe-tiles')
+      if (grid && !grid.children.length) renderDohe(FALLBACK_DOHE)
+    }, 800)
+    // Unused legacy guard to keep reference alive
+    if (false) {
+    }
+    $idotbig.applyTabFilter('raakas-dohe-tiles', '#tabPills')
 $idotbig.fetchJSON('../data/raakas-dohe.json').catch(() => FALLBACK_DOHE).then(data => {
   $idotbig.initSearch({
     inputId: 'raakas-dohe-search-input',
