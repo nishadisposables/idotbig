@@ -26,8 +26,17 @@ window.$idotbig = window.$idotbig || {};
     drawer.setAttribute('role', 'dialog')
     drawer.setAttribute('aria-labelledby', 'tab-btn')
     drawer.setAttribute('aria-label', 'Trust links')
-    const depth = window.location.pathname.split('/').filter(Boolean).length - 1
-    const prefix = depth > 0 ? '../' : ''
+    // Compute a relative prefix to the site root so drawer links resolve
+    // correctly under GitHub Pages subpaths (e.g. /idotbig/) AND root deploys.
+    // '/': '', '/idotbig/': '', '/raakas-dohe/': '../',
+    // '/idotbig/raakas-dohe/': '../', '/idotbig/a/b/': '../../'
+    const segs = window.location.pathname.split('/').filter(Boolean)
+    let base = 0
+    if (segs[0] === 'idotbig') base = 1  // GitHub Pages project subpath
+    let dirs = segs.slice()
+    if (dirs.length && /\.[a-z0-9]+$/i.test(dirs[dirs.length - 1])) dirs.pop()  // drop trailing file (e.g. index.html)
+    const depth = Math.max(0, dirs.length - base)
+    let prefix = depth > 0 ? '../'.repeat(depth) : ''
     drawer.innerHTML =
       '<a href="' + prefix + 'index.html">Home</a>' +
       '<a href="' + prefix + 'news-views/index.html">News &amp; Views</a>' +
