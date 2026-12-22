@@ -1,6 +1,29 @@
 // idotbig - Shared interactive wiring
 window.$idotbig = window.$idotbig || {};
 
+/* -- Compact mobile header: hamburger drawer -- */
+(function() {
+  var btn = document.querySelector('.hamburger, .menu-toggle')
+  var nav = document.querySelector('.main-nav')
+  if (!btn || !nav) return
+  btn.addEventListener('click', function() {
+    var open = nav.classList.toggle('open')
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false')
+  })
+  // Close drawer when a nav link is tapped
+  var links = nav.querySelectorAll('a')
+  for (var i = 0; i < links.length; i += 1) {
+    links[i].addEventListener('click', function() {
+      nav.classList.remove('open')
+      if (btn) btn.setAttribute('aria-expanded', 'false')
+    })
+  }
+  // Close drawer on escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') { nav.classList.remove('open'); if (btn) btn.setAttribute('aria-expanded', 'false') }
+  })
+})();
+
 window.$idotbig.fetchJSON = function(url) {
   return fetch(url).then(r => r.ok ? r.json() : [])
 }

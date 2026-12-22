@@ -1,7 +1,10 @@
 /* idotbig - Shared layout: bento grid, pill tabs, cards, modals, mobile layout */
 /* Uses tokens.css vars via <link> in <head> */
 
-body {font-family: system-ui, sans-serif; background: var(--canvas); color: var(--ink); margin:0}
+html, body { box-sizing: border-box; }
+html { overflow-x: clip; }
+body {font-family: system-ui, sans-serif; background: var(--canvas); color: var(--ink); margin:0; overflow-x: clip;}
+*, *::before, *::after { box-sizing: inherit; }
 
 /* --- Bento Grid --- */
 .bento {display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--space-3); padding:var(--space-3)}
@@ -53,6 +56,23 @@ header {position:sticky; top:0; background: var(--canvas); z-index:200; border-b
 .main-nav a.active {color: var(--accent); font-weight:600}
 @media (max-width: 639px) {.main-nav {overflow-x:auto; flex-wrap:nowrap;}}
 
+/* --- Compact mobile header: single slim row + hamburger drawer --- */
+.hamburger {display:none; background:none; border:none; cursor:pointer; min-width:var(--tap); min-height:var(--tap); padding:4px; font-size:1.25rem; color:var(--accent); line-height:1; align-self:center}
+.menu-toggle {display:none; background:none; border:none; cursor:pointer; min-width:var(--tap); min-height:var(--tap); padding:4px; font-size:1.25rem; color:var(--accent); line-height:1; align-self:center}
+
+/* Mobile drawer (below 768px) */
+@media (max-width: 767px) {
+  .main-header {height:56px; padding:0 var(--space-3);}
+  .hamburger, .menu-toggle {display:inline-flex;}
+  .main-nav {position:absolute; top:var(--header-h); left:0; right:0; flex-direction:column; background:var(--surface); border-bottom:1px solid var(--line); box-shadow:var(--shadow); padding:var(--space-2) var(--space-3); display:none; flex-wrap:nowrap; z-index:2100;}
+  .main-nav.open {display:flex;}
+  .main-nav a {margin-left:0; padding:var(--space-2) 0; display:block;}
+}
+@media (min-width: 768px) {
+  .main-header {height: var(--header-h);}
+  .hamburger, .menu-toggle {display:none;}
+}
+
 /* --- Footer --- */
 footer {padding:var(--space-6) 0 var(--space-5); color:var(--ink-soft); font-size:0.8rem; border-top:1px solid var(--line); background: var(--surface)}
 .footer-wrap {max-width:var(--container); margin:0 auto; padding:0 var(--space-3); display:flex; justify-content:space-between; align-items:center; gap:var(--space-3); flex-wrap:wrap}
@@ -84,6 +104,29 @@ footer {padding:var(--space-6) 0 var(--space-5); color:var(--ink-soft); font-siz
 .share-modal-bg { width:100%; height:100%; position:absolute; left:0; top:0; }
 .share-modal-box { width:90%; max-width:420px; max-height:85vh; background:var(--surface); border-radius:var(--radius-lg); padding:var(--space-4); position:relative; overflow:auto; box-shadow: var(--shadow); }
 .share-options { display:flex; flex-direction:column; gap:var(--space-2); margin-top:var(--space-2); }
+
+/* --- Trust pages card layout --- */
+.trust-card {max-width:760px; margin:var(--space-5) auto; padding:var(--space-5) var(--space-4); background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm);}
+.trust-card h1 {margin:0 0 var(--space-3); font-size:1.5rem; line-height:1.3; color:var(--ink);}
+.trust-card h2 {margin:var(--space-4) 0 var(--space-2); font-size:1.15rem; line-height:1.3; color:var(--ink);}
+.trust-card h3 {margin:var(--space-3) 0 var(--space-2); font-size:1.05rem; line-height:1.3; color:var(--ink);}
+.trust-card p {margin:0 0 var(--space-3); line-height:1.65; color:var(--ink);}
+.trust-card ul {margin:0 0 var(--space-3); padding-left:var(--space-4); line-height:1.8; color:var(--ink);}
+.trust-card li {margin:0 0 var(--space-2);}
+.trust-card a {color:var(--accent); text-decoration:none;}
+.trust-card a:hover {text-decoration:underline;}
+.trust-card code {font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.875em; background:var(--surface-alt); padding:2px 4px; border-radius:4px;}
+
+/* --- Scroll wrapper for wide tables/trackers --- */
+.scroll-wrapper {overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch; margin:0 calc(var(--space-3) * -1) var(--space-3); padding:0 var(--space-3);}
+.scroll-wrapper > * {min-width:0; max-width:100%;}
+
+/* Fix flex/grid item overflow */
+.flex-item, .grid-item {min-width:0;}
+
+/* --- Page container padding --- */
+main > *:not(header):not(footer) { padding-left:var(--space-3); padding-right:var(--space-3); }
+@media (max-width: 359px) { main > *:not(header):not(footer) { padding-left:var(--space-2); padding-right:var(--space-2); } }
 
 /* --- Coming-soon state --- */
 .coming-soon { opacity:0.6; pointer-events:none; cursor:default }
