@@ -67,9 +67,9 @@
     <div class="footer-wrap">
       <div class="footer-brand">
         <p>idotbig is a digital initiative by Richa Enterprises</p>
-        <img src="../assets/logo-richa.png" alt="Richa Enterprises logo" style="height:32px;width:auto;flex-shrink:0;">
+        <img src="../assets/logo-richa.png" alt="Richa Enterprises logo">
       </div>
-      <nav class="footer-nav" style="display:flex;align-items:center;justify-content:center;gap:0.75rem;flex-wrap:wrap;"><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="#refund" class="modal-link">Refund</a></nav>
+      <nav class="footer-nav"><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="#refund" class="modal-link">Refund</a></nav>
     </div>
   </footer>
 
@@ -148,11 +148,12 @@ const FALLBACK_DOHE = [
     // Try fetching JSON; log errors and fall back immediately
     $idotbig.fetchJSON('../data/raakas-dohe.json')
       .then(function(data) {
-        if (!data || !data.length) {
+        console.log('[raakas-dohe] fetch resolved:', typeof data, Array.isArray(data) ? data.length : (data && data.items ? data.items.length : 'object'))
+        if (!data || (!Array.isArray(data) && (!data.items || !data.items.length))) {
           console.warn('[raakas-dohe] JSON empty, using FALLBACK_DOHE')
           renderDohe(FALLBACK_DOHE)
         } else {
-          renderDohe(data)
+          renderDohe(Array.isArray(data) ? data : (data && data.items) || [])
         }
       })
       .catch(function(err) {
