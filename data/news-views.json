@@ -14,6 +14,7 @@
     ],
     "youtubeUrl": "https://www.youtube.com/watch?v=VIDEO_ID",
     "facebookUrl": "https://www.facebook.com/reel/REEL_ID",
-    "featured": true
+    "featured": true,
+    "access": "free"
   }
 ]

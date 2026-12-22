@@ -37,4 +37,20 @@
     <loc>https://idotbig.example/raakas-dohe/index.html</loc>
     <title>Raakas Dohe</title>
   </url>
+   <url>
+     <loc>https://idotbig.example/about/index.html</loc>
+     <title>About idotbig</title>
+   </url>
+   <url>
+     <loc>https://idotbig.example/contact/index.html</loc>
+     <title>Contact idotbig</title>
+   </url>
+   <url>
+     <loc>https://idotbig.example/privacy/index.html</loc>
+     <title>Privacy Policy</title>
+   </url>
+   <url>
+     <loc>https://idotbig.example/terms/index.html</loc>
+     <title>Terms of Use</title>
+   </url>
 </urlset>

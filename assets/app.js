@@ -13,6 +13,7 @@ window.$idotbig.renderTiles = function(data, containerId) {
   data.forEach(t => {
     const sizeClass = t.size || 'sm'
     const badgeCls = badgeMap[t.badgeType] || 'badge-free'
+    const access = t.access || (t.badgeType === '200' || t.badgeType === '500' ? 'paid' : 'free')
     const isComingSoon = t.comingSoon === true || !t.url || t.url === '#'
     const tile = document.createElement('div')
     tile.className = 'tile tile-' + sizeClass + ' ' + badgeCls + (isComingSoon ? ' coming-soon' : '')
@@ -22,7 +23,9 @@ window.$idotbig.renderTiles = function(data, containerId) {
       tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost coming-soon-btn">Coming Soon</span></div></div>`
       tile.addEventListener('click', function(e) { e.preventDefault(); $idotbig.showToast('Coming soon: ' + t.title) })
     } else {
-      tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost" data-url="${t.url}">${t.actionText}</span>&middot;<button type="button" class="btn btn-ghost share-tile" title="Share" >Share</button></div></div>`
+      const targetUrl = access === 'paid' ? (t.superProfileUrl || t.url) : t.url
+      const accessLabel = access === 'paid' ? 'Paid' : 'Free'
+      tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><span class="pill-access access-${access}">${accessLabel}</span><div class="action"><span class="btn btn-ghost" data-url="${targetUrl}">${t.actionText}</span>&middot;<button type="button" class="btn btn-ghost share-tile" title="Share" >Share</button></div></div>`
       const btn = tile.querySelector('.btn:not(.share-tile)')
       btn.addEventListener('click', function() { window.location.href = btn.getAttribute('data-url') })
       const sb = tile.querySelector('.share-tile')
@@ -78,6 +81,8 @@ window.$idotbig.renderCategories = function(data, containerId) {
   data.forEach(t => {
     const sizeClass = t.size || 'wide'
     const badgeCls = badgeMap[t.badgeType] || 'badge-free'
+    const access = t.access || (t.badgeType === '200' || t.badgeType === '500' ? 'paid' : 'free')
+    const accessLabel = access === 'paid' ? 'Paid' : 'Free'
     const tile = document.createElement('div')
     tile.className = 'tile tile-' + sizeClass + ' ' + badgeCls + ' category-tile'
     tile.style.cursor = 'pointer'
@@ -87,6 +92,7 @@ window.$idotbig.renderCategories = function(data, containerId) {
       <div class="category-badge">${t.badge}</div>
       <h3>${t.title}</h3>
       <p class="category-tagline">${t.tagline}</p>
+      <span class="pill-access access-${access}">${accessLabel}</span>
       <button type="button" class="btn btn-ghost share-tile" title="Share" style="margin-top:var(--space-2); width:auto" >Share</button>
     `
     tile.addEventListener('click', function() {

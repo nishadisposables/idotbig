@@ -183,3 +183,24 @@ main h2 { font-size:1.1rem; letter-spacing:-0.015em; margin-bottom:var(--space-3
 @media (min-width: 640px) {
   .ad-banner { min-height: 44px; max-height: 56px; padding: var(--space-2) var(--space-4); }
 }
+
+/* --- Access pills (Free / Paid) --- */
+.pill-access {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  margin: 0 0 var(--space-2) 0;
+}
+.access-free { color: #2E7D32; border: 1px solid rgba(46,125,50,0.35); background: rgba(46,125,50,0.06); }
+.access-paid { color: #B45309; border: 1px solid rgba(180,83,9,0.35); background: rgba(180,83,9,0.06); }
+
+/* --- Motion guardrails --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

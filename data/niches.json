@@ -6,6 +6,7 @@
       "tagline": "Educational games & interactive ABC",
       "badge": "FREE",
       "badgeType": "free",
+      "access": "free",
       "size": "wide",
       "url": "students/"
     },
@@ -15,6 +16,7 @@
       "tagline": "Fashion & lifestyle tools",
       "badge": "TOOL",
       "badgeType": "tool",
+      "access": "free",
       "size": "wide",
       "url": "ladies/"
     },
@@ -24,6 +26,7 @@
       "tagline": "Puja checklists & guides",
       "badge": "PUJA",
       "badgeType": "tool",
+      "access": "free",
       "size": "hero",
       "url": "bhakti/"
     },
@@ -33,6 +36,7 @@
       "tagline": "Quick dashboards",
       "badge": "STAT",
       "badgeType": "tool",
+      "access": "free",
       "size": "hero",
       "url": "stats/"
     },
@@ -42,6 +46,7 @@
       "tagline": "Risk tools & templates",
       "badge": "FREE",
       "badgeType": "free",
+      "access": "free",
       "size": "wide",
       "url": "trading/"
     },
@@ -51,6 +56,7 @@
       "tagline": "Catch-all space for miscellaneous items",
       "badge": "STAT",
       "badgeType": "tool",
+      "access": "free",
       "size": "wide",
       "url": "general/"
     },
@@ -60,6 +66,7 @@
       "tagline": "Hindi couplets with bhavarth meaning & video links",
       "badge": "TOOL",
       "badgeType": "tool",
+      "access": "free",
       "size": "wide",
       "url": "raakas-dohe/index.html"
     }
