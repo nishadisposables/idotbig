@@ -61,7 +61,6 @@ header {position:sticky; top:0; background: var(--canvas); z-index:200; border-b
     display: flex;
     flex-wrap: wrap;
     gap: 6px 8px;
-    overflow-x: hidden;
     max-width: 100%;
   }
   .main-header .logo {
@@ -69,7 +68,8 @@ header {position:sticky; top:0; background: var(--canvas); z-index:200; border-b
     flex: 0 0 auto;
   }
   .main-nav a {
-    flex: 0 0 auto;
+    flex: 1 1 auto;
+    min-width: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -156,7 +156,7 @@ header {position:sticky; top:0; background: var(--canvas); z-index:200; border-b
 /* --- Footer --- */
 footer {padding:var(--space-6) 0 var(--space-5); color:var(--ink-soft); font-size:0.8rem; border-top:1px solid var(--line); background: var(--surface)}
 .footer-wrap {max-width:var(--container); margin:0 auto; padding:0 var(--space-3); display:flex; justify-content:space-between; align-items:center; gap:var(--space-3); flex-wrap:wrap}
-.footer-wrap p {font-weight:800; font-size:1.25rem;}
+.footer-wrap p {font-size: 0.95rem; font-weight: 600; line-height: 1.35; margin: 0;}
 /* --- Brand logos --- */
 .logo img { width:var(--logo-size); height:var(--logo-size); display:block; object-fit:contain; border-radius:10px; background:var(--surface-alt); box-shadow: var(--shadow-sm); padding:3px }
 .footer-wrap p img { height:2em; vertical-align:middle; margin-left:6px; border-radius:6px; background:#fff; padding:1px; box-shadow: var(--shadow-sm) }
@@ -383,28 +383,6 @@ main h2 { font-size:1.1rem; letter-spacing:-0.015em; margin-bottom:var(--space-3
   font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
-}/* --- Mobile header: 2 balanced rows, no clustering --- */
-@media (max-width: 768px) {
-  .main-header,
-  .main-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 8px;
-    overflow-x: hidden;
-    max-width: 100%;
-  }
-  .main-header .logo {
-    margin: 0 0 6px 0;
-    flex: 0 0 auto;
-  }
-  .main-nav a {
-    flex: 0 0 auto;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    padding: 4px 8px;
-    font-size: 0.75rem;
-  }
 }
 
 

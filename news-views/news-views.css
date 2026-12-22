@@ -1,7 +1,6 @@
 /* news-views page-scoped styles (uses tokens.css variables) */
 
 /* Topbar switcher */
-.topbar-wrap { overflow-x: clip; }
 .topbar {
   position: sticky;
   top: 0;
