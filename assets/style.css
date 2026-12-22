@@ -10,7 +10,7 @@ body {font-family: system-ui, sans-serif; background: var(--canvas); color: var(
 .bento {display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--space-3); padding:var(--space-3)}
 @media (min-width: 640px) {.bento {grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr));}}
 @media (min-width: 1024px) {.bento {grid-template-columns:repeat(12, minmax(0, 1fr)); gap:var(--space-4)}}
-.tile {background: var(--surface); border-radius: var(--radius); padding: var(--space-3); break-inside: avoid; border:1px solid var(--line); box-shadow: var(--shadow-sm)}
+.tile {position: relative; background: var(--surface); border-radius: var(--radius); padding: var(--space-3); break-inside: avoid; border:1px solid var(--line); box-shadow: var(--shadow-sm)}
 .tile:hover { box-shadow: var(--shadow); }
 .tile-sm {grid-column: span 1; min-height: 140px;}
 .tile-wide {grid-column: span 2;}
@@ -56,26 +56,92 @@ header {position:sticky; top:0; background: var(--canvas); z-index:200; border-b
 .main-nav a.active {color: var(--accent); font-weight:600}
 @media (max-width: 639px) {.main-nav {overflow-x:auto; flex-wrap:nowrap;}}
 
-/* --- Compact mobile header: single slim row + hamburger drawer --- */
-.hamburger {display:none; background:none; border:none; cursor:pointer; min-width:var(--tap); min-height:var(--tap); padding:4px; font-size:1.25rem; color:var(--accent); line-height:1; align-self:center}
-.menu-toggle {display:none; background:none; border:none; cursor:pointer; min-width:var(--tap); min-height:var(--tap); padding:4px; font-size:1.25rem; color:var(--accent); line-height:1; align-self:center}
-
-/* Mobile drawer (below 768px) */
+/* --- Two‑row mobile header: logo + nav stack vertically, no horizontal scroll --- */
 @media (max-width: 767px) {
-  .main-header {height:56px; padding:0 var(--space-3);}
-  .hamburger, .menu-toggle {display:inline-flex;}
-  .main-nav {position:absolute; top:var(--header-h); left:0; right:0; flex-direction:column; background:var(--surface); border-bottom:1px solid var(--line); box-shadow:var(--shadow); padding:var(--space-2) var(--space-3); display:none; flex-wrap:nowrap; z-index:2100;}
-  .main-nav.open {display:flex;}
-  .main-nav a {margin-left:0; padding:var(--space-2) 0; display:block;}
+  .main-header {flex-direction: column; align-items: flex-start; height: auto; gap: var(--space-3); padding: var(--space-2) var(--space-3);}
+  .main-header .logo {order: 1; margin-bottom: var(--space-2);}
+  .main-header .main-nav {order: 2; width: 100%; margin-left: 0;}
+  .main-nav {flex-direction: column; margin-left: 0; width: 100%;}
+  .main-nav a {margin: 0; padding: var(--space-2) 0; display: block; text-align: left;}
 }
-@media (min-width: 768px) {
-  .main-header {height: var(--header-h);}
-  .hamburger, .menu-toggle {display:none;}
+
+/* --- Left‑edge tab button for trust links (About, Contact) --- */
+.tab-btn {
+  position: fixed;
+  left: 0;
+  top: var(--header-h);
+  z-index: 2105;
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 1.25rem;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+}
+.tab-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.drawer {
+  position: fixed;
+  left: 0;
+  top: var(--header-h);
+  width: 260px;
+  max-width: calc(100vw - 16px);
+  height: calc(100vh - var(--header-h));
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-3);
+  z-index: 2100;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 150ms ease-out;
+}
+.drawer.open { transform: translateX(0); }
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 38, 34, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease-out;
+  z-index: 2099;
+}
+.backdrop.show { opacity: 1; pointer-events: auto; }
+
+.drawer a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+.drawer a:last-child { border-bottom: none; }
+.drawer a:hover { color: var(--accent); }
+.drawer a.tilt { transform: rotate(180deg); }
+.drawer a.untilt { transform: rotate(0deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer, .backdrop { transition: none !important; }
 }
 
 /* --- Footer --- */
 footer {padding:var(--space-6) 0 var(--space-5); color:var(--ink-soft); font-size:0.8rem; border-top:1px solid var(--line); background: var(--surface)}
 .footer-wrap {max-width:var(--container); margin:0 auto; padding:0 var(--space-3); display:flex; justify-content:space-between; align-items:center; gap:var(--space-3); flex-wrap:wrap}
+.footer-wrap p {font-weight:700; font-size:1.15rem;}
 /* --- Brand logos --- */
 .logo img { width:var(--logo-size); height:var(--logo-size); display:block; object-fit:contain; border-radius:10px; background:var(--surface-alt); box-shadow: var(--shadow-sm); padding:3px }
 .footer-wrap p img { height:1.5em; vertical-align:middle; margin-left:6px; border-radius:6px; background:#fff; padding:1px; box-shadow: var(--shadow-sm) }
@@ -83,6 +149,14 @@ footer {padding:var(--space-6) 0 var(--space-5); color:var(--ink-soft); font-siz
 /* --- Share button & modal --- */
 .share-opt { display:inline-flex; align-items:center; gap:6px; width:100%; padding:var(--space-2) var(--space-3); font-size:0.875rem; font-weight:600; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); color:var(--ink); cursor:pointer; transition:all .15s; }
 .share-opt:hover { background:var(--surface-alt); border-color:var(--accent); color:var(--accent); }
+
+.share-tile {
+  position: absolute;
+  right: var(--space-2);
+  top: var(--space-2);
+  font-size: 0.75rem;
+  z-index: 10;
+}
 
 /* --- Search --- */
 .search-wrap, .search-wrapper { position:relative; display:flex; align-items:center; gap:6px; margin:0 auto var(--space-3); max-width:var(--container); width:100%; }

@@ -1,28 +1,90 @@
 // idotbig - Shared interactive wiring
 window.$idotbig = window.$idotbig || {};
 
-/* -- Compact mobile header: hamburger drawer -- */
-(function() {
-  var btn = document.querySelector('.hamburger, .menu-toggle')
-  var nav = document.querySelector('.main-nav')
-  if (!btn || !nav) return
-  btn.addEventListener('click', function() {
-    var open = nav.classList.toggle('open')
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false')
-  })
-  // Close drawer when a nav link is tapped
-  var links = nav.querySelectorAll('a')
-  for (var i = 0; i < links.length; i += 1) {
-    links[i].addEventListener('click', function() {
-      nav.classList.remove('open')
-      if (btn) btn.setAttribute('aria-expanded', 'false')
-    })
+/* Drawer toggle state management (elements are created dynamically if missing) */
+(function initDrawer() {
+  let btn = document.querySelector('.tab-btn')
+  let drawer = document.getElementById('trust-drawer')
+  let backdrop = document.getElementById('backdrop')
+
+  if (!btn) {
+    btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'tab-btn'
+    btn.id = 'tab-btn'
+    btn.setAttribute('aria-controls', 'trust-drawer')
+    btn.setAttribute('aria-expanded', 'false')
+    btn.setAttribute('aria-label', 'Open trust links')
+    btn.textContent = '+'
+    document.body.appendChild(btn)
   }
-  // Close drawer on escape
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') { nav.classList.remove('open'); if (btn) btn.setAttribute('aria-expanded', 'false') }
+
+  if (!drawer) {
+    drawer = document.createElement('nav')
+    drawer.id = 'trust-drawer'
+    drawer.className = 'drawer'
+    drawer.setAttribute('role', 'dialog')
+    drawer.setAttribute('aria-labelledby', 'tab-btn')
+    drawer.setAttribute('aria-label', 'Trust links')
+    const depth = window.location.pathname.split('/').filter(Boolean).length - 1
+    const prefix = depth > 0 ? '../' : ''
+    drawer.innerHTML =
+      '<a href="' + prefix + 'about/">About</a>' +
+      '<a href="' + prefix + 'contact/">Contact</a>'
+    document.body.appendChild(drawer)
+  }
+
+  if (!backdrop) {
+    backdrop = document.createElement('div')
+    backdrop.className = 'backdrop'
+    backdrop.id = 'backdrop'
+    document.body.appendChild(backdrop)
+  }
+
+  function openDrawer() {
+    btn.setAttribute('aria-expanded', 'true')
+    drawer.classList.add('open')
+    backdrop.classList.add('show')
+    btn.textContent = '×'
+  }
+  function closeDrawer() {
+    btn.setAttribute('aria-expanded', 'false')
+    drawer.classList.remove('open')
+    backdrop.classList.remove('show')
+    btn.textContent = '+'
+  }
+  btn.addEventListener('click', function() {
+    drawer.classList.contains('open') ? closeDrawer() : openDrawer()
   })
+  backdrop.addEventListener('click', closeDrawer)
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeDrawer()
+  })
+  // Close when any nav/trust link is tapped
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer))
 })();
+
+window.$idotbig.shareTile = function(item) {
+  const title = item.title || item.label || item.headlineValue || 'idotbig'
+  const overview = item.overview || item.subtitle || ''
+  const pageUrl = window.location.origin + window.location.pathname
+  const itemUrl = item.url || pageUrl
+  // Prefer native Web Share API
+  if (navigator && navigator.share) {
+    navigator.share({title, text: title + (overview ? ' - ' + overview : ''), url: itemUrl})
+      .catch(() => {})
+  } else {
+    // Fallback: copy link to clipboard
+    navigator.clipboard.writeText(itemUrl).then(() => {
+      const shareBtn = document.querySelector('.share-tile')
+      if (shareBtn) {
+        const orig = shareBtn.textContent
+        shareBtn.textContent = 'Copied!'
+        setTimeout(() => { shareBtn.textContent = orig }, 1500)
+      }
+    }).catch(() => {})
+  }
+}
 
 window.$idotbig.fetchJSON = function(url) {
   return fetch(url).then(r => r.ok ? r.json() : [])
@@ -52,7 +114,7 @@ window.$idotbig.renderTiles = function(data, containerId) {
       const btn = tile.querySelector('.btn:not(.share-tile)')
       btn.addEventListener('click', function() { window.location.href = btn.getAttribute('data-url') })
       const sb = tile.querySelector('.share-tile')
-      sb.addEventListener('click', function() { $idotbig.shareItem(t, t.tab || '') })
+      sb.addEventListener('click', function(e) { e.stopPropagation(); $idotbig.shareTile(t) })
     }
     container.appendChild(tile)
   })
