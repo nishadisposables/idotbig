@@ -174,3 +174,14 @@
 @media (min-width: 768px) {
   #idotbig-exam-tracker .idt-exam-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 }
+/* Label/value spacing fix (Form / Exam / Result) */
+#idotbig-exam-tracker .date-grid span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+#idotbig-exam-tracker .date-grid strong {
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
