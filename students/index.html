@@ -20,10 +20,11 @@
   <link rel="stylesheet" href="exam-tracker.css">
 </head>
 <body>
-<div class="coming-soon-floater" role="status" aria-live="polite" style="display:none;">
-  <strong>Coming Soon</strong>
-  <span>Updates in progress</span>
-</div>
+  <div class="coming-soon-floater" role="status" aria-live="polite">
+    <strong>Coming Soon</strong>
+    <span>Updates in progress</span>
+  </div>
+
   <header>
     <div class="main-header">
       <a class="logo" href="../index.html"><img src="../assets/logo-idotbig.png" alt="idotbig logo" width="48" height="48"></a>
@@ -39,11 +40,12 @@
         <a href="../raakas-dohe/index.html">Raakas Dohe</a>
       </nav>
     </div>
+</header>
     <div class="ad-banner" role="region" aria-label="Advertisement">
       <span class="ad-label">Ad</span>
       <span class="ad-cta">Ad space — Google AdSense slot ready</span>
     </div>
-  </header>
+
 
   <div class="search-wrapper">
     <input type="search" id="studentsSearchInput" class="search-input" placeholder="Search Students & Kids..." aria-label="Search">
@@ -53,8 +55,7 @@
 
   <main style="max-width:var(--container); margin:0 auto; padding:0 var(--space-3) var(--space-5)">
     <h1 style="font-size:1.25rem; margin:var(--space-4) 0 var(--space-2)">Students &amp; Kids</h1>
-<div class="scroll-wrapper"><section id="idotbig-exam-tracker" style="margin-top:var(--space-6);"></section></div>
-
+    <div class="scroll-wrapper"><section id="idotbig-exam-tracker" style="margin-top:var(--space-6);"></section></div>
 
     <!-- Subtopic pills -->
     <div class="pill-row" id="tabPills">
@@ -100,7 +101,13 @@
         <p>idotbig is a digital initiative by Richa Enterprises</p>
         <img src="../assets/logo-richa.png" alt="Richa Enterprises logo">
       </div>
-      <nav class="footer-nav"><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="#refund" class="modal-link">Refund</a></nav>
+      <nav class="footer-nav">
+        <a href="../about/">About</a>
+        <a href="../contact/">Contact</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="#refund" class="modal-link">Refund</a>
+      </nav>
     </div>
   </footer>
 
@@ -108,7 +115,7 @@
 
   <div id="terms" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Terms of Use</h3><p style="margin:0; line-height:1.6">Content is for educational and informational purposes only.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Agree</button></div><span class="modal-bg"></span></div>
 
-  <div id="refund" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3);">Refund & Digital Delivery Policy</h3><p style="margin:0; line-height:1.6;">Digital kits are delivered instantly upon purchase. All sales are final; no refunds after delivery.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">Close</button></div><span class="modal-bg"></span></div>
+  <div id="refund" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3);">Refund &amp; Digital Delivery Policy</h3><p style="margin:0; line-height:1.6;">Digital kits are delivered instantly upon purchase. All sales are final; no refunds after delivery.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">Close</button></div><span class="modal-bg"></span></div>
 
   <script src="../assets/app.js"></script>
   <script src="exam-tracker.js"></script>
@@ -117,13 +124,13 @@
     const links = document.querySelectorAll('.modal-link');
     for (let i = 0; i < links.length; i += 1) {
       links[i].addEventListener('click', function(e) {
-        e.preventDefault()
-        const id = links[i].getAttribute('href').substring(1)
-        $idotbig.openModal(id)
-      })
+        e.preventDefault();
+        const id = links[i].getAttribute('href').substring(1);
+        $idotbig.openModal(id);
+      });
     }
-    $idotbig.fetchJSON('../data/students.json').then(data => $idotbig.renderTiles(data, 'studentsTiles'))
-    $idotbig.applyFilters('studentsTiles', '#tabPills', '#stageSelect')
+    $idotbig.fetchJSON('../data/students.json').then(data => $idotbig.renderTiles(data, 'studentsTiles'));
+    $idotbig.applyFilters('studentsTiles', '#tabPills', '#stageSelect');
     // Search within this page only
     $idotbig.fetchJSON('../data/students.json').then(data => {
       $idotbig.initSearch({
@@ -136,7 +143,7 @@
           else window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
-    })
+    });
     // Remember last visited niche
     (function() {
       const niche = localStorage.getItem('idotbig_active_niche');
