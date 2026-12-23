@@ -403,6 +403,12 @@ window.$idotbig.initSearch = function(options) {
   const results = document.getElementById(options.resultsId);
   if (!input || !results) return;
 
+  // Tear down any prior instance bound to the same results container so duplicate
+  // calls never stack competing document/input/click listeners.
+  if (typeof results._idotbigSearchCleanup === 'function') {
+    results._idotbigSearchCleanup();
+  }
+
   const data = options.data || [];
   const onResultClick = options.onResultClick || function(item) {
     if (item.url && item.url !== '#') window.location.href = item.url;
@@ -413,9 +419,19 @@ window.$idotbig.initSearch = function(options) {
     document.getElementById(options.inputId.replace(/-input$/, '-clear'));
   const wrapper = input.closest('.search-wrapper') || input.parentElement;
   let currentMatches = [];
+  let isSelectingResult = false;
+  let releaseTimer = null;
+  let debounceTimer = null;
 
   const hideResults = function() {
     results.style.display = 'none';
+  };
+
+  const scheduleRelease = function() {
+    clearTimeout(releaseTimer);
+    releaseTimer = setTimeout(function() {
+      isSelectingResult = false;
+    }, 150);
   };
 
   const render = function() {
@@ -471,56 +487,57 @@ window.$idotbig.initSearch = function(options) {
     results.innerHTML = html;
   };
 
-  // Prevent blur / outside click handlers from swallowing clicks on results
-  results.addEventListener('mousedown', function(e) {
+  const markSelecting = function(e) {
     if (e.target.closest('.search-result')) {
+      isSelectingResult = true;
+      clearTimeout(releaseTimer);
       e.preventDefault();
     }
-  });
+  };
 
-  // Event delegation on results so re-renders never orphan click listeners
-  results.addEventListener('click', function(e) {
+  const handleResultClick = function(e) {
     const el = e.target.closest('.search-result');
     if (!el) return;
     e.preventDefault();
     e.stopPropagation();
     const idx = parseInt(el.dataset.index, 10);
     const item = currentMatches[idx];
-    if (!item) return;
+    clearTimeout(debounceTimer);
+    clearTimeout(releaseTimer);
+    isSelectingResult = false;
     hideResults();
+    if (!item) return;
     onResultClick(item);
-  });
+  };
 
-  results.addEventListener('keydown', function(e) {
+  const handleResultKeydown = function(e) {
     if (e.key === 'Enter' || e.key === ' ') {
       const el = e.target.closest('.search-result');
       if (!el) return;
       e.preventDefault();
       el.click();
     }
-  });
+  };
 
-  if (clearBtn) {
-    clearBtn.addEventListener('click', function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      input.value = '';
-      render();
-      input.focus();
-    });
-  }
+  const handleClearClick = function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    clearTimeout(debounceTimer);
+    input.value = '';
+    render();
+    input.focus();
+  };
 
-  input.addEventListener('focus', function() {
+  const handleInputFocus = function() {
     if (input.value.trim()) render();
-  });
+  };
 
-  let debounceTimer;
-  input.addEventListener('input', function() {
+  const handleInputChange = function() {
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(render, 150);
-  });
+  };
 
-  input.addEventListener('keydown', function(e) {
+  const handleInputKeydown = function(e) {
     if (e.key === 'Enter') {
       const first = results.querySelector('.search-result');
       if (first) {
@@ -529,20 +546,52 @@ window.$idotbig.initSearch = function(options) {
       }
     }
     if (e.key === 'Escape') {
+      clearTimeout(debounceTimer);
       input.value = '';
       render();
     }
-  });
+  };
 
-  document.addEventListener('click', function(e) {
+  const handleWindowPointerUp = function() {
+    if (isSelectingResult) scheduleRelease();
+  };
+
+  const handleDocumentClick = function(e) {
+    if (isSelectingResult) return;
     const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
     const inside = wrapper
       ? (wrapper.contains(e.target) || path.includes(wrapper))
       : (input.contains(e.target) || results.contains(e.target) || path.includes(input) || path.includes(results));
     if (!inside) hideResults();
-  });
+  };
 
-  return { render: render, hide: hideResults, input: input, results: results };
+  results.addEventListener('pointerdown', markSelecting);
+  results.addEventListener('mousedown', markSelecting);
+  results.addEventListener('click', handleResultClick);
+  results.addEventListener('keydown', handleResultKeydown);
+  if (clearBtn) clearBtn.addEventListener('click', handleClearClick);
+  input.addEventListener('focus', handleInputFocus);
+  input.addEventListener('input', handleInputChange);
+  input.addEventListener('keydown', handleInputKeydown);
+  window.addEventListener('pointerup', handleWindowPointerUp);
+  document.addEventListener('click', handleDocumentClick);
+
+  results._idotbigSearchCleanup = function() {
+    clearTimeout(debounceTimer);
+    clearTimeout(releaseTimer);
+    results.removeEventListener('pointerdown', markSelecting);
+    results.removeEventListener('mousedown', markSelecting);
+    results.removeEventListener('click', handleResultClick);
+    results.removeEventListener('keydown', handleResultKeydown);
+    if (clearBtn) clearBtn.removeEventListener('click', handleClearClick);
+    input.removeEventListener('focus', handleInputFocus);
+    input.removeEventListener('input', handleInputChange);
+    input.removeEventListener('keydown', handleInputKeydown);
+    window.removeEventListener('pointerup', handleWindowPointerUp);
+    document.removeEventListener('click', handleDocumentClick);
+  };
+
+  return { render: render, hide: hideResults, input: input, results: results, destroy: results._idotbigSearchCleanup };
 };
 
 /* -- Share helper -- */
