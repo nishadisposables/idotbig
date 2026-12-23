@@ -77,6 +77,15 @@ window.$idotbig = window.$idotbig || {};
   drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
 })();
 
+function escapeText(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 window.$idotbig.shareTile = function(item) {
   const title = item.title || item.label || item.headlineValue || 'idotbig';
   const overview = item.overview || item.subtitle || '';
@@ -107,7 +116,7 @@ window.$idotbig.renderTiles = function(data, containerId) {
   container.innerHTML = '';
   const badgeMap = { free: 'badge-free', '200': 'badge-200', '500': 'badge-500', exam: 'badge-exam', tool: 'badge-tool' };
 
-  data.forEach(t => {
+  (data || []).forEach(t => {
     const sizeClass = t.size || 'sm';
     const badgeCls = badgeMap[t.badgeType] || 'badge-free';
     const access = t.access || (t.badgeType === '200' || t.badgeType === '500' ? 'paid' : 'free');
@@ -118,20 +127,24 @@ window.$idotbig.renderTiles = function(data, containerId) {
     if (t.stage) tile.dataset.stage = t.stage;
 
     if (isComingSoon) {
-      tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><div class="action"><span class="btn btn-ghost coming-soon-btn">Coming Soon</span></div></div>`;
+      tile.innerHTML = `<div class="card"><h3>${escapeText(t.title)}</h3><p>${escapeText(t.subtitle)}</p><div class="action"><span class="btn btn-ghost coming-soon-btn">Coming Soon</span></div></div>`;
+      tile.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.$idotbig.showToast('Coming soon: ' + (t.title || 'Update'));
+      });
     } else {
       const targetUrl = access === 'paid' ? (t.superProfileUrl || t.url) : t.url;
       const accessLabel = access === 'paid' ? 'Paid' : 'Free';
-      tile.innerHTML = `<div class="card"><h3>${t.title}</h3><p>${t.subtitle}</p><span class="pill-access access-${access}">${accessLabel}</span><div class="action"><span class="btn btn-ghost" data-url="${targetUrl}">${t.actionText}</span>&middot;<button type="button" class="btn btn-ghost share-tile" title="Share">Share</button></div></div>`;
+      tile.innerHTML = `<div class="card"><h3>${escapeText(t.title)}</h3><p>${escapeText(t.subtitle)}</p><span class="pill-access access-${access}">${accessLabel}</span><div class="action"><span class="btn btn-ghost" data-url="${escapeText(targetUrl)}">${escapeText(t.actionText || 'Open')}</span>&middot;<button type="button" class="btn btn-ghost share-tile" title="Share">Share</button></div></div>`;
       const actionBtn = tile.querySelector('.btn:not(.share-tile)');
       if (actionBtn) actionBtn.addEventListener('click', function() { window.location.href = actionBtn.getAttribute('data-url'); });
       const sb = tile.querySelector('.share-tile');
-      if (sb) sb.addEventListener('click', function(e) { e.stopPropagation(); $idotbig.shareTile(t); });
+      if (sb) sb.addEventListener('click', function(e) { e.stopPropagation(); window.$idotbig.shareTile(t); });
     }
     container.appendChild(tile);
   });
 
-  if (data.length === 0) $idotbig.showComingSoonPlaceholder(containerId);
+  if (!data || data.length === 0) window.$idotbig.showComingSoonPlaceholder(containerId);
 };
 
 window.$idotbig.showComingSoonPlaceholder = function(containerId) {
@@ -174,7 +187,7 @@ window.$idotbig.renderCategories = function(data, containerId) {
   container.innerHTML = '';
   const badgeMap = { free: 'badge-free', '200': 'badge-200', '500': 'badge-500', exam: 'badge-exam', tool: 'badge-tool', stat: 'badge-tool' };
 
-  data.forEach(t => {
+  (data || []).forEach(t => {
     const sizeClass = t.size || 'wide';
     const badgeCls = badgeMap[t.badgeType] || 'badge-free';
     const access = t.access || (t.badgeType === '200' || t.badgeType === '500' ? 'paid' : 'free');
@@ -184,10 +197,10 @@ window.$idotbig.renderCategories = function(data, containerId) {
     tile.style.cursor = 'pointer';
     const monogram = (t.title || '?').charAt(0);
     tile.innerHTML = `
-      <div class="category-monogram">${monogram}</div>
-      <div class="category-badge">${t.badge}</div>
-      <h3>${t.title}</h3>
-      <p class="category-tagline">${t.tagline}</p>
+      <div class="category-monogram">${escapeText(monogram)}</div>
+      <div class="category-badge">${escapeText(t.badge)}</div>
+      <h3>${escapeText(t.title)}</h3>
+      <p class="category-tagline">${escapeText(t.tagline)}</p>
       <span class="pill-access access-${access}">${accessLabel}</span>
       <button type="button" class="btn btn-ghost share-tile" title="Share" style="margin-top:var(--space-2); width:auto">Share</button>
     `;
@@ -196,7 +209,7 @@ window.$idotbig.renderCategories = function(data, containerId) {
     if (sb) {
       sb.addEventListener('click', function(e) {
         e.stopPropagation();
-        $idotbig.shareItem(t, t.tab || '');
+        window.$idotbig.shareItem(t, t.tab || '');
       });
     }
     container.appendChild(tile);
@@ -208,17 +221,17 @@ window.$idotbig.renderStats = function(data, containerId) {
   if (!container) return;
   container.innerHTML = '';
 
-  data.forEach(t => {
+  (data || []).forEach(t => {
     const tile = document.createElement('div');
     tile.className = `tile tile-${t.size || 'sm'}`;
     tile.id = `stat-${t.id}`;
     tile.dataset.tab = t.tab || '';
     tile.innerHTML = `
       <div class="card">
-        <h3 style="margin:0 0 var(--space-2); font-size:1.5rem; color:var(--accent)">${t.headlineValue}</h3>
-        <p style="margin:0 0 var(--space-2);">${t.title}</p>
-        <p style="margin:0 0 var(--space-2); font-size:0.875rem; color:var(--ink-soft)">${t.subtitle}</p>
-        <p style="margin:0; font-size:0.8rem; color:var(--ink-soft)">${t.sourceNote}</p>
+        <h3 style="margin:0 0 var(--space-2); font-size:1.5rem; color:var(--accent)">${escapeText(t.headlineValue)}</h3>
+        <p style="margin:0 0 var(--space-2);">${escapeText(t.title)}</p>
+        <p style="margin:0 0 var(--space-2); font-size:0.875rem; color:var(--ink-soft)">${escapeText(t.subtitle)}</p>
+        <p style="margin:0; font-size:0.8rem; color:var(--ink-soft)">${escapeText(t.sourceNote)}</p>
         <div class="action">
           <button type="button" class="btn btn-secondary share-btn" style="width:auto">Share</button>
           <button type="button" class="btn btn-ghost copy-btn" style="width:auto">Copy Post</button>
@@ -227,7 +240,7 @@ window.$idotbig.renderStats = function(data, containerId) {
     const shareBtn = tile.querySelector('.share-btn');
     const copyBtn = tile.querySelector('.copy-btn');
     shareBtn.addEventListener('click', () => {
-      $idotbig.shareItem({ title: t.title, subtitle: t.subtitle, overview: t.shareCaption, url: t.url }, t.tab || '');
+      window.$idotbig.shareItem({ title: t.title, subtitle: t.subtitle, overview: t.shareCaption, url: t.url }, t.tab || '');
     });
     copyBtn.addEventListener('click', () => {
       const url = `${window.location.origin}${window.location.pathname}${t.url || ''}`;
@@ -338,7 +351,7 @@ window.$idotbig.closeModal = function(target) {
 };
 
 document.addEventListener('click', function(e) {
-  const closeTrigger = e.target.closest('.modal .modal-close, .modal .btn, .modal .modal-bg');
+  const closeTrigger = e.target.closest('.modal .modal-close, .modal .modal-close-btn, .modal .btn, .modal .modal-bg');
   if (closeTrigger) {
     const modal = closeTrigger.closest('.modal');
     if (modal) {
@@ -378,8 +391,8 @@ window.$idotbig.setActiveNav();
 window.$idotbig.searchItems = function(data, query) {
   if (!query || !query.trim()) return [];
   const q = query.toLowerCase().trim();
-  return data.filter(item => {
-    const hay = [item.title, item.subtitle, item.overview, item.tag, item.badge, item.details, item.headlineValue]
+  return (data || []).filter(item => {
+    const hay = [item.title, item.subtitle, item.overview, item.tag, item.badge, item.details, item.headlineValue, item.meaning, item.translation]
       .filter(Boolean).join(' ').toLowerCase();
     return hay.includes(q);
   });
@@ -389,21 +402,35 @@ window.$idotbig.initSearch = function(options) {
   const input = document.getElementById(options.inputId);
   const results = document.getElementById(options.resultsId);
   if (!input || !results) return;
+
   const data = options.data || [];
   const onResultClick = options.onResultClick || function(item) {
     if (item.url && item.url !== '#') window.location.href = item.url;
   };
   const emptyMsg = options.emptyMessage || 'No matches found.';
   const clearBtn = document.getElementById(options.inputId.replace('Input', 'Clear'));
+  const wrapper = input.closest('.search-wrapper') || input.parentElement;
+  let currentMatches = [];
+
+  const hideResults = function() {
+    results.style.display = 'none';
+  };
 
   const render = function() {
     const q = input.value.trim();
     if (clearBtn) clearBtn.style.display = q ? 'block' : 'none';
-    if (!q) { results.style.display = 'none'; results.innerHTML = ''; return; }
-    const matches = window.$idotbig.searchItems(data, q);
+    if (!q) {
+      currentMatches = [];
+      results.innerHTML = '';
+      hideResults();
+      return;
+    }
+
+    currentMatches = window.$idotbig.searchItems(data, q);
     results.style.display = 'block';
-    if (!matches.length) {
-      results.innerHTML = '<div class="search-empty">' + emptyMsg + '</div>';
+
+    if (!currentMatches.length) {
+      results.innerHTML = '<div class="search-empty">' + escapeText(emptyMsg) + '</div>';
       return;
     }
 
@@ -411,50 +438,79 @@ window.$idotbig.initSearch = function(options) {
     if (options.groupByCategory) {
       const groups = [];
       const order = {};
-      matches.forEach(function(item) {
+      currentMatches.forEach(function(item) {
         const cat = item._category || 'Other';
         if (!(cat in order)) { order[cat] = groups.length; groups.push({ name: cat, items: [] }); }
         groups[order[cat]].items.push(item);
       });
       groups.forEach(function(g) {
-        html += '<div class="search-category">' + g.name + '</div>';
+        html += '<div class="search-category">' + escapeText(g.name) + '</div>';
         html += g.items.map(function(item) {
           const title = item.title || item.headlineValue || item.label || 'Untitled';
           const preview = item.subtitle || item.overview || item.tag || '';
-          const flatIdx = matches.indexOf(item);
-          return '<div class="search-result" data-index="' + flatIdx + '">' +
-            '<span class="title">' + title + '</span>' +
-            (preview ? '<span class="preview">' + preview + '</span>' : '') +
+          const flatIdx = currentMatches.indexOf(item);
+          return '<div class="search-result" data-index="' + flatIdx + '" role="option" tabindex="0">' +
+            '<span class="title">' + escapeText(title) + '</span>' +
+            (preview ? '<span class="preview">' + escapeText(preview) + '</span>' : '') +
             '</div>';
         }).join('');
       });
     } else {
-      html += matches.map(function(item, idx) {
+      html += currentMatches.map(function(item, idx) {
         const title = item.title || item.headlineValue || item.label || 'Untitled';
         const preview = item.subtitle || item.overview || item.tag || '';
-        return '<div class="search-result" data-index="' + idx + '">' +
-          '<span class="title">' + title + '</span>' +
-          (preview ? '<span class="preview">' + preview + '</span>' : '') +
+        return '<div class="search-result" data-index="' + idx + '" role="option" tabindex="0">' +
+          '<span class="title">' + escapeText(title) + '</span>' +
+          (preview ? '<span class="preview">' + escapeText(preview) + '</span>' : '') +
           '</div>';
       }).join('');
     }
 
     results.innerHTML = html;
-    results.querySelectorAll('.search-result').forEach(function(el) {
-      el.addEventListener('click', function() {
-        const idx = parseInt(el.dataset.index, 10);
-        onResultClick(matches[idx]);
-      });
-    });
   };
 
+  // Prevent blur / outside click handlers from swallowing clicks on results
+  results.addEventListener('mousedown', function(e) {
+    if (e.target.closest('.search-result')) {
+      e.preventDefault();
+    }
+  });
+
+  // Event delegation on results so re-renders never orphan click listeners
+  results.addEventListener('click', function(e) {
+    const el = e.target.closest('.search-result');
+    if (!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const idx = parseInt(el.dataset.index, 10);
+    const item = currentMatches[idx];
+    if (!item) return;
+    hideResults();
+    onResultClick(item);
+  });
+
+  results.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const el = e.target.closest('.search-result');
+      if (!el) return;
+      e.preventDefault();
+      el.click();
+    }
+  });
+
   if (clearBtn) {
-    clearBtn.addEventListener('click', function() {
+    clearBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
       input.value = '';
       render();
       input.focus();
     });
   }
+
+  input.addEventListener('focus', function() {
+    if (input.value.trim()) render();
+  });
 
   let debounceTimer;
   input.addEventListener('input', function() {
@@ -465,7 +521,10 @@ window.$idotbig.initSearch = function(options) {
   input.addEventListener('keydown', function(e) {
     if (e.key === 'Enter') {
       const first = results.querySelector('.search-result');
-      if (first) first.click();
+      if (first) {
+        e.preventDefault();
+        first.click();
+      }
     }
     if (e.key === 'Escape') {
       input.value = '';
@@ -474,12 +533,14 @@ window.$idotbig.initSearch = function(options) {
   });
 
   document.addEventListener('click', function(e) {
-    if (!input.contains(e.target) && !results.contains(e.target)) {
-      results.style.display = 'none';
-    }
+    const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+    const inside = wrapper
+      ? (wrapper.contains(e.target) || path.includes(wrapper))
+      : (input.contains(e.target) || results.contains(e.target) || path.includes(input) || path.includes(results));
+    if (!inside) hideResults();
   });
 
-  return { render: render, input: input, results: results };
+  return { render: render, hide: hideResults, input: input, results: results };
 };
 
 /* -- Share helper -- */
