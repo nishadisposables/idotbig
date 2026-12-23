@@ -441,11 +441,11 @@ main h2 { font-size:1.1rem; letter-spacing:-0.015em; margin-bottom:var(--space-3
 /* === video_1.mp4 fixes: drawer close inset, mobile nav wrap, footer pills, Richa logo === */
 
 /* Drawer: safe inset ONLY while the drawer is open (closed + stays docked at the notch) */
-.tab-btn.open { top: 0.5rem; left: 0.5rem; }
+.tab-btn.open { top: 0.75rem; left: 0.75rem; }
 
-/* Mobile header nav: clean wrapping, no rigid nowrap, min-width:0 so nothing spills past the right edge */
+/* Mobile header: left padding so fixed + notch never overlaps nav/AD bar */
 @media (max-width: 768px) {
-  .main-header { min-width: 0; }
+  .main-header { padding-left: 3.5rem; min-width: 0; }
   .main-nav {
     flex-wrap: wrap;
     gap: 0.4rem 0.75rem;
@@ -454,30 +454,25 @@ main h2 { font-size:1.1rem; letter-spacing:-0.015em; margin-bottom:var(--space-3
   .main-nav a { margin-left: 0; min-width: 0; }
 }
 
+/* Trust containers & body text: prevent right-edge clipping */
+.trust-shell, .trust-card, .trust-panel { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+main p, main li { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+
 /* Footer: pill-styled nav links (About Contact Privacy Terms Refund) */
 .footer-wrap nav a {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0.35rem 0.9rem;
-  font-size: 0.85rem;
-  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 999px;
   color: var(--ink);
   text-decoration: none;
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  font-size: 0.85rem;
 }
-.footer-wrap nav a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--surface);
-  text-decoration: none;
-}
-.footer-wrap nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Footer Richa logo: legible 40px mark */
-.footer-brand img,
-.footer-wrap img[src*="logo-richa"] { height: 40px; }
+/* Footer Richa logo: legible mark beside tagline */
+.footer-wrap img[src*="logo-richa"] {
+  height: 36px;
+  width: auto;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
