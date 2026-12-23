@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>News & Views - idotbig</title>
-  <meta property="og:title" content="News & Views - idotbig" />
+  <title>News &amp; Views - idotbig</title>
+  <meta property="og:title" content="News &amp; Views - idotbig" />
   <meta property="og:description" content="Daily perspectives, ground reports, and video breakdowns from idotbig" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://idotbig.example/assets/logo-idotbig.png" />
   <meta property="og:url" content="https://idotbig.example/news-views/index.html" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="News & Views - idotbig" />
+  <meta name="twitter:title" content="News &amp; Views - idotbig" />
   <meta name="twitter:description" content="Daily perspectives, ground reports, and video breakdowns from idotbig" />
   <meta name="twitter:image" content="https://idotbig.example/assets/logo-idotbig.png" />
   <link rel="stylesheet" href="../assets/tokens.css">
@@ -32,30 +32,33 @@
       <a href="../general/index.html">General</a>
       <a href="../raakas-dohe/index.html">Raakas Dohe</a>
     </nav>
-</header>
-    <div class="ad-banner" role="region" aria-label="Advertisement">
-      <span class="ad-label">Ad</span>
-      <span class="ad-cta">Ad space — Google AdSense slot ready</span>
-    </div>
+  </header>
 
+  <div class="ad-banner" role="region" aria-label="Advertisement">
+    <span class="ad-label">Ad</span>
+    <span class="ad-cta">Ad space — Google AdSense slot ready</span>
+  </div>
 
   <div class="search-wrapper">
-    <input type="search" id="nvSearchInput" class="search-input" placeholder="Search news & views..." aria-label="Search">
+    <input type="search" id="nvSearchInput" class="search-input" placeholder="Search news &amp; views..." aria-label="Search">
     <button type="button" id="nvSearchClear" class="search-clear" aria-label="Clear search">x</button>
     <div id="nvSearchResults" class="search-results" style="display:none"></div>
   </div>
 
   <main class="container">
-    <header class="hero">
+    <section class="hero" aria-label="Flagship overview">
       <span class="hero-badge">Flagship Universe</span>
       <h1>News &amp; Views</h1>
       <p>Daily perspectives, ground reports, and video breakdowns.</p>
-    </header>
+    </section>
 
-    <div class="filters">
-      <button class="filter-btn active" data-filter="all">All Views</button>
-      <button class="filter-btn" data-filter="video">With Video</button>
-      <button class="filter-btn" data-filter="article">Article Only</button>
+    <div class="filters-bar">
+      <div class="filters" role="group" aria-label="Filter views">
+        <button type="button" class="filter-btn active" data-filter="all">All Views</button>
+        <button type="button" class="filter-btn" data-filter="video">With Video</button>
+        <button type="button" class="filter-btn" data-filter="article">Article Only</button>
+      </div>
+      <span class="feed-count" id="feedCount" aria-live="polite"></span>
     </div>
 
     <section id="feed" aria-live="polite"></section>
@@ -64,6 +67,16 @@
   <script src="../assets/app.js"></script>
   <script>
     let allPosts = [];
+    let currentFilter = 'all';
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function getYouTubeId(url) {
       if (!url) return null;
@@ -72,7 +85,10 @@
     }
 
     function renderFeed(filter = 'all') {
+      currentFilter = filter;
       const feed = document.getElementById('feed');
+      const countEl = document.getElementById('feedCount');
+
       const filtered = allPosts.filter(post => {
         const hasVideo = Boolean(post.youtubeUrl || post.facebookUrl);
         if (filter === 'video') return hasVideo;
@@ -80,48 +96,55 @@
         return true;
       });
 
+      if (countEl) {
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'view' : 'views'}`;
+      }
+
       if (!filtered.length) {
         feed.innerHTML = '<p style="color:#64748b;padding:1rem;">No posts in this category yet.</p>';
         return;
       }
 
       feed.innerHTML = filtered.map(post => {
+        const safeId = escapeHtml(post.id);
         const ytId = getYouTubeId(post.youtubeUrl);
         const hasVideo = Boolean(post.youtubeUrl || post.facebookUrl);
         const paragraphs = (post.fullArticle || [])
-          .map(p => `<p>${p}</p>`)
+          .map(p => `<p>${escapeHtml(p)}</p>`)
           .join('');
 
         return `
-          <article class="card" id="post-${post.id}">
-            <div class="card-trigger" onclick="toggleArticle('${post.id}')" role="button" tabindex="0" aria-expanded="false">
-              ${post.image ? `<img class="card-cover" src="${post.image}" alt="${post.title}" loading="lazy" />` : ''}
+          <article class="card" id="post-${safeId}">
+            <div class="card-trigger" onclick="toggleArticle('${safeId}')" role="button" tabindex="0" aria-expanded="false">
+              ${post.image ? `<img class="card-cover" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" loading="lazy" />` : ''}
               <div class="card-summary-wrap">
                 <div class="meta-row">
-                  <div>
-                    <span class="tag">${post.tag || 'Daily View'}</span>
+                  <div class="meta-left">
+                    <span class="tag">${escapeHtml(post.tag || 'Daily View')}</span>
                     ${hasVideo ? '<span class="video-pill">Video Breakdown</span>' : ''}
                   </div>
-                  <time datetime="${post.date}">${post.date}</time>&middot;
-                  <button type="button" class="btn btn-ghost btn-share" title="Share" aria-label="Share this view" onclick="event.stopPropagation(); sharePost('${post.id}')">Share</button>
+                  <div class="meta-right">
+                    <time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time>
+                    <button type="button" class="btn btn-ghost btn-share" title="Share" aria-label="Share this view" onclick="event.stopPropagation(); sharePost('${safeId}')">Share</button>
+                  </div>
                 </div>
-                <h2 class="card-title">${post.title}</h2>
-                <p class="card-overview">${post.overview}</p>
-                <span class="expand-hint" id="hint-${post.id}">Read full view v</span>
+                <h2 class="card-title">${escapeHtml(post.title)}</h2>
+                <p class="card-overview">${escapeHtml(post.overview)}</p>
+                <span class="expand-hint" id="hint-${safeId}">Read full view v</span>
               </div>
             </div>
 
-            <div class="card-expanded" id="body-${post.id}">
-              ${post.imageCaption ? `<div class="img-caption">${post.imageCaption}</div>` : ''}
+            <div class="card-expanded" id="body-${safeId}">
+              ${post.imageCaption ? `<div class="img-caption">${escapeHtml(post.imageCaption)}</div>` : ''}
               <div class="article-body">${paragraphs}</div>
 
               ${hasVideo ? `
                 <div class="media-actions">
-                  ${ytId ? `<button class="btn-media btn-embed" onclick="loadYouTube('${post.id}', '${ytId}')">P Play Video Here</button>` : ''}
-                  ${post.youtubeUrl ? `<a class="btn-media btn-yt" href="${post.youtubeUrl}" target="_blank" rel="noopener">Watch on YouTube ></a>` : ''}
-                  ${post.facebookUrl ? `<a class="btn-media btn-fb" href="${post.facebookUrl}" target="_blank" rel="noopener">Watch on Facebook ></a>` : ''}
+                  ${ytId ? `<button type="button" class="btn-media btn-embed" onclick="toggleYouTube('${safeId}', '${ytId}')">Play Video Here</button>` : ''}
+                  ${post.youtubeUrl ? `<a class="btn-media btn-yt" href="${escapeHtml(post.youtubeUrl)}" target="_blank" rel="noopener">Watch on YouTube &gt;</a>` : ''}
+                  ${post.facebookUrl ? `<a class="btn-media btn-fb" href="${escapeHtml(post.facebookUrl)}" target="_blank" rel="noopener">Watch on Facebook &gt;</a>` : ''}
                 </div>
-                <div id="player-${post.id}"></div>
+                <div id="player-${safeId}"></div>
               ` : ''}
             </div>
           </article>
@@ -129,21 +152,34 @@
       }).join('');
     }
 
-    function toggleArticle(id) {
+    function toggleArticle(id, forceOpen = null) {
       const card = document.getElementById(`post-${id}`);
+      if (!card) return;
       const hint = document.getElementById(`hint-${id}`);
       const trigger = card.querySelector('.card-trigger');
-      const isOpen = card.classList.toggle('is-open');
+      const isOpen = typeof forceOpen === 'boolean'
+        ? card.classList.toggle('is-open', forceOpen)
+        : card.classList.toggle('is-open');
 
-      trigger.setAttribute('aria-expanded', isOpen);
-      hint.textContent = isOpen ? 'Collapse view u' : 'Read full view v';
+      if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
+      if (hint) hint.textContent = isOpen ? 'Collapse view ^' : 'Read full view v';
+      if (!isOpen) {
+        const player = document.getElementById(`player-${id}`);
+        if (player) player.innerHTML = '';
+      }
     }
 
-    function loadYouTube(id, ytId) {
+    function toggleYouTube(id, ytId) {
       const slot = document.getElementById(`player-${id}`);
+      if (!slot) return;
+      if (slot.innerHTML.trim()) {
+        slot.innerHTML = '';
+        return;
+      }
       slot.innerHTML = `
         <div class="embed-box">
-          <iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1"
+          <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1"
+            title="YouTube video breakdown"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
         </div>
@@ -151,32 +187,47 @@
     }
 
     function sharePost(id) {
-      const post = allPosts.find(p => p.id === id);
+      const post = allPosts.find(p => String(p.id) === String(id));
       if (!post) return;
-      // Clean anchor URL so shared links open this specific article
-      const shareUrl = window.location.origin + window.location.pathname + '#' + post.id;
+      const shareUrl = `${window.location.origin}${window.location.pathname}?post=${encodeURIComponent(post.id)}#post-${encodeURIComponent(post.id)}`;
       const shareText = post.overview || post.tag || 'News & Views';
 
-      const showCopied = function() {
-        const hint = document.getElementById('hint-' + post.id);
+      const showCopied = () => {
+        const hint = document.getElementById(`hint-${post.id}`);
         if (!hint) return;
-        hint.textContent = 'Copied!';
-        setTimeout(function() { hint.textContent = 'Read full view v'; }, 2000);
+        const prev = hint.textContent;
+        hint.textContent = 'Link copied!';
+        setTimeout(() => { hint.textContent = prev; }, 2000);
       };
 
-      const fallbackCopy = function() {
+      const fallbackCopy = () => {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(shareUrl).then(showCopied).catch(function() {});
+          navigator.clipboard.writeText(shareUrl).then(showCopied).catch(() => {});
         }
       };
 
-      // Try the native share sheet first; fall back to clipboard copy
       if (navigator.share) {
-        navigator.share({ title: post.title, text: shareText, url: shareUrl })
-          .catch(function() { fallbackCopy(); });
+        navigator.share({ title: post.title, text: shareText, url: shareUrl }).catch(fallbackCopy);
       } else {
         fallbackCopy();
       }
+    }
+
+    function focusRequestedPost() {
+      const params = new URLSearchParams(window.location.search);
+      const queryId = params.get('post');
+      const hashId = window.location.hash.startsWith('#post-')
+        ? window.location.hash.slice('#post-'.length)
+        : '';
+      const targetId = queryId || hashId;
+      if (!targetId) return;
+
+      const card = document.getElementById(`post-${targetId}`);
+      if (!card) return;
+      toggleArticle(targetId, true);
+      card.classList.add('is-highlighted');
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => card.classList.remove('is-highlighted'), 2400);
     }
 
     document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -187,7 +238,6 @@
       });
     });
 
-    // Keyboard accessibility for card triggers
     document.addEventListener('keydown', (e) => {
       if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card-trigger')) {
         e.preventDefault();
@@ -198,31 +248,49 @@
     fetch('../data/news-views.json')
       .then(res => res.json())
       .then(data => {
-        allPosts = data;
-        renderFeed('all');
-        // Initialize search within News & Views
+        allPosts = Array.isArray(data) ? data : [];
+        renderFeed(currentFilter);
+        focusRequestedPost();
+
         $idotbig.initSearch({
           inputId: 'nvSearchInput',
           resultsId: 'nvSearchResults',
-          data: data,
+          data: allPosts,
           emptyMessage: 'No posts in this category yet.',
           onResultClick: function(item) {
-            window.location.href = 'news-views/index.html?post=' + item.id;
+            const target = `./index.html?post=${encodeURIComponent(item.id)}#post-${encodeURIComponent(item.id)}`;
+            if (window.location.pathname.endsWith('/news-views/') || window.location.pathname.endsWith('/news-views/index.html')) {
+              history.pushState(null, '', target);
+              renderFeed('all');
+              document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+              focusRequestedPost();
+            } else {
+              window.location.href = target;
+            }
           }
         });
       })
       .catch(() => {
+        const countEl = document.getElementById('feedCount');
+        if (countEl) countEl.textContent = '';
         document.getElementById('feed').innerHTML =
           '<p style="color:#b91c1c;">Unable to load news-views.json. Ensure you are running via a local server or GitHub Pages.</p>';
       });
   </script>
-      <footer style="margin-top:48px">
+
+  <footer style="margin-top:48px">
     <div class="footer-wrap">
       <div class="footer-brand">
         <p>idotbig is a digital initiative by Richa Enterprises</p>
         <img src="../assets/logo-richa.png" alt="Richa Enterprises logo">
       </div>
-      <nav class="footer-nav"><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="#refund" class="modal-link">Refund</a></nav>
+      <nav class="footer-nav">
+        <a href="../about/">About</a>
+        <a href="../contact/">Contact</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="#refund" class="modal-link">Refund</a>
+      </nav>
     </div>
   </footer>
 
@@ -230,7 +298,7 @@
     <div class="modal-box">
       <h3 style="margin:0 0 12px">Privacy Policy</h3>
       <p style="margin:0; line-height:1.6">Your privacy matters to us. This site does not collect personal data beyond what is voluntarily submitted through contact forms.</p>
-      <button class="modal-close-btn">I Understand</button>
+      <button type="button" class="btn btn-secondary modal-close-btn">I Understand</button>
     </div>
     <span class="modal-bg"></span>
   </div>
@@ -239,30 +307,28 @@
     <div class="modal-box">
       <h3 style="margin:0 0 12px">Terms of Use</h3>
       <p style="margin:0; line-height:1.6">Content for educational and informational purposes only.</p>
-      <button class="modal-close-btn">I Agree</button>
+      <button type="button" class="btn btn-secondary modal-close-btn">I Agree</button>
     </div>
     <span class="modal-bg"></span>
   </div>
 
   <div id="refund" class="modal" role="dialog">
     <div class="modal-box">
-      <h3 style="margin:0 0 12px">Refund & Digital Delivery Policy</h3>
+      <h3 style="margin:0 0 12px">Refund &amp; Digital Delivery Policy</h3>
       <p style="margin:0; line-height:1.6">Digital kits are delivered instantly upon purchase. All sales are final; no refunds after delivery. Physical kits shipped within 5 business days.</p>
-      <button class="modal-close-btn">Close</button>
+      <button type="button" class="btn btn-secondary modal-close-btn">Close</button>
     </div>
     <span class="modal-bg"></span>
   </div>
 
   <script>
-    // Modal link handling for compliance footer
-    const links = document.querySelectorAll('.modal-link');
-    for (let i = 0; i < links.length; i += 1) {
-      links[i].addEventListener('click', function(e) {
+    document.querySelectorAll('.modal-link').forEach(link => {
+      link.addEventListener('click', function(e) {
         e.preventDefault();
-        const id = links[i].getAttribute('href').substring(1);
-        $idotbig.openModal(id);
+        const id = (link.getAttribute('href') || '').replace(/^#/, '');
+        if (id) $idotbig.openModal(id);
       });
-    }
+    });
   </script>
 </body>
 </html>
