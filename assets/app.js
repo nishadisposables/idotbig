@@ -392,7 +392,7 @@ window.$idotbig.searchItems = function(data, query) {
   if (!query || !query.trim()) return [];
   const q = query.toLowerCase().trim();
   return (data || []).filter(item => {
-    const hay = [item.title, item.subtitle, item.overview, item.tag, item.badge, item.details, item.headlineValue, item.meaning, item.translation]
+    const hay = [item.title, item.subtitle, item.overview, item.tag, item.badge, item.details, item.headlineValue, item.meaning, item.translation, item.doha]
       .filter(Boolean).join(' ').toLowerCase();
     return hay.includes(q);
   });
@@ -408,7 +408,9 @@ window.$idotbig.initSearch = function(options) {
     if (item.url && item.url !== '#') window.location.href = item.url;
   };
   const emptyMsg = options.emptyMessage || 'No matches found.';
-  const clearBtn = document.getElementById(options.inputId.replace('Input', 'Clear'));
+  const clearBtn =
+    document.getElementById(options.inputId.replace('Input', 'Clear')) ||
+    document.getElementById(options.inputId.replace(/-input$/, '-clear'));
   const wrapper = input.closest('.search-wrapper') || input.parentElement;
   let currentMatches = [];
 
@@ -612,159 +614,3 @@ window.$idotbig.shareItem = function(item) {
   modal.setAttribute('open', '');
   syncBodyModalLock();
 };
-
-/* -- END CHUNK 1 -- */
-// Tap-to-Speak ABC
-(function() {
-  const container = document.getElementById('tap-abc');
-  if (!container) return;
-  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-  const words = { A:'Apple', B:'Ball', C:'Cat', D:'Dog', E:'Egg', F:'Fish', G:'Goat', H:'House', I:'Ice', J:'Juice', K:'Kite', L:'Lamp', M:'Moon', N:'Nest', O:'Orange', P:'Pen', Q:'Queen', R:'Rose', S:'Sun', T:'Tree', U:'Umbrella', V:'Van', W:'Water', X:'Box', Y:'Yarn', Z:'Zebra' };
-  const speak = (txt) => { if ('speechSynthesis' in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance(txt)); };
-  let lastClick = { time: 0, letter: null };
-  const grid = document.createElement('div');
-  grid.style.display = 'grid';
-  grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(44px, 1fr))';
-  grid.style.gap = '4px';
-  letters.forEach(l => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = l;
-    btn.style.cssText = 'min-width:44px; min-height:44px; font-size:1.2rem;';
-    btn.dataset.letter = l;
-    btn.addEventListener('click', () => {
-      const now = Date.now();
-      if (lastClick.letter === l && now - lastClick.time < 300) speak(words[l]);
-      else speak(l);
-      lastClick = { time: now, letter: l };
-    });
-    grid.appendChild(btn);
-  });
-  container.appendChild(grid);
-})();
-
-// Colour Matcher top/bottom
-(function() {
-  const container = document.getElementById('colour-matcher');
-  if (!container) return;
-  const palette = ['#FFD1DC', '#FFFFFF', '#ADD8E6', '#87CEFA', '#F0E68C', '#98FB98', '#DDA0DD', '#FF69B4'];
-  const mix = (c1, c2) => {
-    const p1 = parseInt(c1.slice(1), 16), p2 = parseInt(c2.slice(1), 16);
-    const r = Math.round(((p1 >> 16) + (p2 >> 16)) / 2);
-    const g = Math.round(((p1 >> 8 & 255) + (p2 >> 8 & 255)) / 2);
-    const b = Math.round(((p1 & 255) + (p2 & 255)) / 2);
-    return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
-  };
-  const topSel = document.createElement('select');
-  topSel.id = 'top-color';
-  palette.forEach(c => topSel.add(new Option(c, c, false, c === '#FFFFFF')));
-  const botSel = document.createElement('select');
-  botSel.id = 'bottom-color';
-  palette.forEach(c => botSel.add(new Option(c, c, false, c === '#FFD1DC')));
-  topSel.style.width = botSel.style.width = '100%';
-  topSel.style.marginBottom = '8px';
-  const out = document.createElement('div');
-  out.id = 'colour-result';
-  out.style.cssText = 'padding:8px; border:1px solid var(--line); border-radius:8px; margin-top:8px;';
-  function render() {
-    const res = mix(topSel.value, botSel.value);
-    out.innerHTML = `<strong>Mixed:</strong> <span style="display:inline-block;width:24px;height:24px;background:${res};vertical-align:middle;border:1px solid #999;margin-left:8px"></span> ${res}`;
-  }
-  topSel.onchange = render;
-  botSel.onchange = render;
-  container.append(topSel, botSel, out);
-  render();
-})();
-
-// Puja Samagri Checklist
-(function() {
-  const container = document.getElementById('puja-checklist');
-  if (!container) return;
-  const items = ['Thakur Prasad', 'Aarti Sangrah', 'Puja Vidhi', 'Puja Samagri', 'Daily Ritual'];
-  const list = document.createElement('ul');
-  list.style.listStyle = 'none';
-  list.style.padding = '0';
-  items.forEach(item => {
-    const li = document.createElement('li');
-    li.style.padding = '8px 0';
-    const cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.id = `puja-${item.toLowerCase().replace(/\s+/g, '-')}`;
-    cb.style.cssText = 'margin-right:8px; transform:scale(1.2);';
-    const label = document.createElement('label');
-    label.htmlFor = cb.id;
-    label.textContent = item;
-    label.style.cursor = 'pointer';
-    cb.onchange = () => { label.style.textDecoration = cb.checked ? 'line-through' : 'none'; };
-    li.append(cb, label);
-    list.appendChild(li);
-  });
-  container.appendChild(list);
-})();
-
-// Timed Practice Countdown
-(function() {
-  const container = document.getElementById('timed-practice');
-  if (!container) return;
-  let interval, remaining = 300;
-  const display = document.createElement('div');
-  display.id = 'timer-display';
-  display.style.cssText = 'font-size:2rem; text-align:center; margin:16px 0;';
-  const controls = document.createElement('div');
-  controls.style.cssText = 'display:flex; gap:8px; justify-content:center;';
-  const startBtn = document.createElement('button'); startBtn.type = 'button'; startBtn.className = 'btn btn-primary'; startBtn.textContent = 'Start';
-  const pauseBtn = document.createElement('button'); pauseBtn.type = 'button'; pauseBtn.className = 'btn btn-secondary'; pauseBtn.textContent = 'Pause';
-  const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'btn btn-ghost'; resetBtn.textContent = 'Reset';
-  const update = () => {
-    const m = Math.floor(remaining / 60).toString().padStart(2, '0');
-    const s = (remaining % 60).toString().padStart(2, '0');
-    display.textContent = `${m}:${s}`;
-  };
-  startBtn.onclick = () => { if (interval) return; interval = setInterval(() => { if (--remaining < 0) { remaining = 0; clearInterval(interval); interval = null; } update(); }, 1000); };
-  pauseBtn.onclick = () => { clearInterval(interval); interval = null; };
-  resetBtn.onclick = () => { clearInterval(interval); interval = null; remaining = 300; update(); };
-  controls.append(startBtn, pauseBtn, resetBtn);
-  container.append(display, controls);
-  update();
-})();
-
-/* Mini Periodic Table Modal */
-(function() {
-  const elements = [
-    { sym: 'H', name: 'Hydrogen', z: 1 }, { sym: 'He', name: 'Helium', z: 2 },
-    { sym: 'Li', name: 'Lithium', z: 3 }, { sym: 'Be', name: 'Beryllium', z: 4 },
-    { sym: 'B', name: 'Boron', z: 5 }, { sym: 'C', name: 'Carbon', z: 6 },
-    { sym: 'N', name: 'Nitrogen', z: 7 }, { sym: 'O', name: 'Oxygen', z: 8 },
-    { sym: 'F', name: 'Fluorine', z: 9 }, { sym: 'Ne', name: 'Neon', z: 10 }
-  ];
-  const container = document.getElementById('periodic-table');
-  if (!container) return;
-  const table = document.createElement('table');
-  table.style.cssText = 'border-collapse:collapse; width:100%;';
-  let row = document.createElement('tr');
-  elements.forEach((el, i) => {
-    if (i % 5 === 0 && i !== 0) { table.appendChild(row); row = document.createElement('tr'); }
-    const cell = document.createElement('td');
-    cell.style.cssText = 'border:1px solid var(--line); padding:8px; text-align:center; cursor:pointer; min-height:44px;';
-    cell.textContent = el.sym;
-    cell.title = `${el.name} (${el.z})`;
-    cell.addEventListener('click', () => {
-      const modal = document.createElement('div');
-      modal.className = 'modal';
-      const box = document.createElement('div');
-      box.className = 'modal-box';
-      box.innerHTML = `<h3>${el.sym} - ${el.name}</h3><p>Atomic Number: ${el.z}</p><button type="button" class="btn btn-secondary modal-close" style="width:100%;margin-top:8px">Close</button>`;
-      const bg = document.createElement('span');
-      bg.className = 'modal-bg';
-      modal.append(box, bg);
-      document.body.appendChild(modal);
-      window.$idotbig.openModal(modal);
-      const closePeriodic = () => { window.$idotbig.closeModal(modal); modal.remove(); };
-      box.querySelector('.modal-close').addEventListener('click', closePeriodic);
-      bg.addEventListener('click', closePeriodic);
-    });
-    row.appendChild(cell);
-  });
-  table.appendChild(row);
-  container.appendChild(table);
-})();

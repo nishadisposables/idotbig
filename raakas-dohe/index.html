@@ -157,7 +157,7 @@
     });
   }
 
-  function focusDohe(item) {
+  function focusDohe(item, openShare = false) {
     if (!item) return;
     const targetId = `dohe-${item.id}`;
     let el = document.getElementById(targetId);
@@ -169,13 +169,15 @@
       el.classList.add('is-highlighted');
       setTimeout(() => el.classList.remove('is-highlighted'), 2000);
     }
-    $idotbig.shareItem({
-      title: item.title,
-      subtitle: item.doha || item.meaning || item.subtitle,
-      overview: item.meaning || item.subtitle,
-      url: `${window.location.origin}${window.location.pathname}#${item.id}`,
-      youtubeUrl: item.youtubeUrl
-    });
+    if (openShare) {
+      $idotbig.shareItem({
+        title: item.title,
+        subtitle: item.doha || item.meaning || item.subtitle,
+        overview: item.meaning || item.subtitle,
+        url: `${window.location.origin}${window.location.pathname}#${item.id}`,
+        youtubeUrl: item.youtubeUrl
+      });
+    }
   }
 
   function renderDohe(raw) {
@@ -195,7 +197,7 @@
         actionBtn.addEventListener('click', function(e) {
           e.preventDefault();
           e.stopPropagation();
-          focusDohe(item);
+          focusDohe(item, true);
         });
       }
     });
@@ -209,7 +211,7 @@
         data: currentItems,
         emptyMessage: 'No matches in Raakas Dohe.',
         onResultClick: function(item) {
-          focusDohe(item);
+          focusDohe(item, false);
         }
       });
     }
