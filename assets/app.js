@@ -403,8 +403,6 @@ window.$idotbig.initSearch = function(options) {
   const results = document.getElementById(options.resultsId);
   if (!input || !results) return;
 
-  // Tear down any prior instance bound to the same results container so duplicate
-  // calls never stack competing document/input/click listeners.
   if (typeof results._idotbigSearchCleanup === 'function') {
     results._idotbigSearchCleanup();
   }
@@ -418,8 +416,9 @@ window.$idotbig.initSearch = function(options) {
     document.getElementById(options.inputId.replace('Input', 'Clear')) ||
     document.getElementById(options.inputId.replace(/-input$/, '-clear'));
   const wrapper = input.closest('.search-wrapper') || input.parentElement;
+
   let currentMatches = [];
-  let isSelectingResult = false;
+  let pendingSelectIndex = null;
   let releaseTimer = null;
   let debounceTimer = null;
 
@@ -430,8 +429,8 @@ window.$idotbig.initSearch = function(options) {
   const scheduleRelease = function() {
     clearTimeout(releaseTimer);
     releaseTimer = setTimeout(function() {
-      isSelectingResult = false;
-    }, 150);
+      pendingSelectIndex = null;
+    }, 300);
   };
 
   const render = function() {
@@ -487,35 +486,46 @@ window.$idotbig.initSearch = function(options) {
     results.innerHTML = html;
   };
 
-  const markSelecting = function(e) {
-    if (e.target.closest('.search-result')) {
-      isSelectingResult = true;
-      clearTimeout(releaseTimer);
-      e.preventDefault();
+  const commitSelection = function(idx) {
+    const item = currentMatches[idx];
+    clearTimeout(debounceTimer);
+    clearTimeout(releaseTimer);
+    pendingSelectIndex = null;
+    if (!item) {
+      hideResults();
+      return;
     }
+    onResultClick(item);
+    hideResults();
+  };
+
+  const markSelecting = function(e) {
+    const el = e.target && e.target.closest ? e.target.closest('.search-result') : null;
+    if (!el) return;
+    const idx = parseInt(el.dataset.index, 10);
+    if (!Number.isNaN(idx)) {
+      pendingSelectIndex = idx;
+    }
+    clearTimeout(releaseTimer);
+    e.preventDefault();
   };
 
   const handleResultClick = function(e) {
-    const el = e.target.closest('.search-result');
+    const el = e.target && e.target.closest ? e.target.closest('.search-result') : null;
     if (!el) return;
     e.preventDefault();
     e.stopPropagation();
     const idx = parseInt(el.dataset.index, 10);
-    const item = currentMatches[idx];
-    clearTimeout(debounceTimer);
-    clearTimeout(releaseTimer);
-    isSelectingResult = false;
-    hideResults();
-    if (!item) return;
-    onResultClick(item);
+    commitSelection(Number.isNaN(idx) ? pendingSelectIndex : idx);
   };
 
   const handleResultKeydown = function(e) {
     if (e.key === 'Enter' || e.key === ' ') {
-      const el = e.target.closest('.search-result');
+      const el = e.target && e.target.closest ? e.target.closest('.search-result') : null;
       if (!el) return;
       e.preventDefault();
-      el.click();
+      const idx = parseInt(el.dataset.index, 10);
+      commitSelection(idx);
     }
   };
 
@@ -523,6 +533,7 @@ window.$idotbig.initSearch = function(options) {
     e.preventDefault();
     e.stopPropagation();
     clearTimeout(debounceTimer);
+    pendingSelectIndex = null;
     input.value = '';
     render();
     input.focus();
@@ -542,31 +553,40 @@ window.$idotbig.initSearch = function(options) {
       const first = results.querySelector('.search-result');
       if (first) {
         e.preventDefault();
-        first.click();
+        const idx = parseInt(first.dataset.index, 10);
+        commitSelection(idx);
       }
     }
     if (e.key === 'Escape') {
       clearTimeout(debounceTimer);
+      pendingSelectIndex = null;
       input.value = '';
       render();
     }
   };
 
   const handleWindowPointerUp = function() {
-    if (isSelectingResult) scheduleRelease();
+    if (pendingSelectIndex !== null) scheduleRelease();
   };
 
-  const handleDocumentClick = function(e) {
-    if (isSelectingResult) return;
+  const handleDocumentClickCapture = function(e) {
     const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
     const inside = wrapper
       ? (wrapper.contains(e.target) || path.includes(wrapper))
       : (input.contains(e.target) || results.contains(e.target) || path.includes(input) || path.includes(results));
-    if (!inside) hideResults();
+
+    if (inside) {
+      if (pendingSelectIndex !== null) {
+        const idx = pendingSelectIndex;
+        commitSelection(idx);
+      }
+      return;
+    }
+    hideResults();
   };
 
-  results.addEventListener('pointerdown', markSelecting);
-  results.addEventListener('mousedown', markSelecting);
+  results.addEventListener('pointerdown', markSelecting, true);
+  results.addEventListener('mousedown', markSelecting, true);
   results.addEventListener('click', handleResultClick);
   results.addEventListener('keydown', handleResultKeydown);
   if (clearBtn) clearBtn.addEventListener('click', handleClearClick);
@@ -574,13 +594,13 @@ window.$idotbig.initSearch = function(options) {
   input.addEventListener('input', handleInputChange);
   input.addEventListener('keydown', handleInputKeydown);
   window.addEventListener('pointerup', handleWindowPointerUp);
-  document.addEventListener('click', handleDocumentClick);
+  document.addEventListener('click', handleDocumentClickCapture, true);
 
   results._idotbigSearchCleanup = function() {
     clearTimeout(debounceTimer);
     clearTimeout(releaseTimer);
-    results.removeEventListener('pointerdown', markSelecting);
-    results.removeEventListener('mousedown', markSelecting);
+    results.removeEventListener('pointerdown', markSelecting, true);
+    results.removeEventListener('mousedown', markSelecting, true);
     results.removeEventListener('click', handleResultClick);
     results.removeEventListener('keydown', handleResultKeydown);
     if (clearBtn) clearBtn.removeEventListener('click', handleClearClick);
@@ -588,7 +608,7 @@ window.$idotbig.initSearch = function(options) {
     input.removeEventListener('input', handleInputChange);
     input.removeEventListener('keydown', handleInputKeydown);
     window.removeEventListener('pointerup', handleWindowPointerUp);
-    document.removeEventListener('click', handleDocumentClick);
+    document.removeEventListener('click', handleDocumentClickCapture, true);
   };
 
   return { render: render, hide: hideResults, input: input, results: results, destroy: results._idotbigSearchCleanup };
