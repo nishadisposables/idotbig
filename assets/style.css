@@ -47,43 +47,93 @@ body.modal-open { overflow: hidden; }
 .btn-gold { background: var(--gold); color: var(--ink); border: none; border-radius: var(--radius); }
 .btn-ghost { background: transparent; color: var(--accent); padding: 0; border: none; }
 
-/* --- Header --- */
-header { position: sticky; top: 0; background: var(--canvas); z-index: 200; border-bottom: 1px solid var(--line); box-shadow: var(--header-shadow); }
-.main-header { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); padding: var(--space-2) var(--space-3); }
-.logo { font-weight: 700; font-size: 1.25rem; color: var(--accent); text-decoration: none; flex-shrink: 0; }
-.logo img { width: var(--logo-size); height: var(--logo-size); display: block; object-fit: contain; border-radius: 10px; background: var(--surface-alt); box-shadow: var(--shadow-sm); padding: 3px; }
-.main-nav { display: flex; flex-wrap: wrap; align-items: center; margin-left: var(--space-4); }
-.main-nav a { margin-left: var(--space-4); color: var(--ink); text-decoration: none; font-size: 0.875rem; flex-shrink: 0; }
-.main-nav a:hover { color: var(--accent); }
+/* --- Header: logo on left, nav beside it on right in strictly 2 rows --- */
+header {
+  position: sticky;
+  top: 0;
+  background: var(--canvas);
+  z-index: 900;
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--header-shadow);
+}
+
+.main-header {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  min-height: var(--header-h);
+  padding: var(--space-2) var(--space-3);
+}
+
+.logo {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.logo img {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  display: block;
+  object-fit: contain;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  box-shadow: var(--shadow-sm);
+  padding: 3px;
+}
+
+.main-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 6px 10px;
+  max-height: 76px; /* constrains nav to 2 rows */
+  overflow: hidden;
+}
+
+.main-nav a {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 4px 8px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+}
+
+.main-nav a:hover { color: var(--accent); background: var(--surface-alt); }
 .main-nav a.active { color: var(--accent); font-weight: 600; }
 
-/* --- Mobile header: balanced wrap, clear of fixed + notch --- */
+/* Mobile header: keeps logo left + nav beside it in 2 rows, never overlaps ad banner */
 @media (max-width: 768px) {
   .main-header {
-    padding-left: 3.5rem;
-    min-width: 0;
-    flex-wrap: wrap;
-    gap: 6px 8px;
-    max-width: 100%;
+    gap: 8px;
+    padding: 8px 10px;
   }
-  .main-header .logo { margin: 0 0 6px 0; flex: 0 0 auto; }
+  .logo img {
+    width: 40px;
+    height: 40px;
+  }
   .main-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 0.75rem;
-    margin-left: 0;
-    min-width: 0;
-    max-width: 100%;
+    gap: 4px 6px;
+    max-height: 64px; /* strictly 2 compact rows on mobile */
   }
   .main-nav a {
-    margin-left: 0;
-    flex: 1 1 auto;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    padding: 4px 8px;
-    font-size: 0.75rem;
+    padding: 3px 6px;
+    font-size: 0.72rem;
   }
   main > *:not(header):not(footer),
   .container,
@@ -97,12 +147,42 @@ header { position: sticky; top: 0; background: var(--canvas); z-index: 200; bord
   .footer-wrap { padding-left: 3.75rem; }
 }
 
-/* --- Left-edge tab button & drawer --- */
+/* --- Ad banner: strictly below header & nav links in normal flow --- */
+.ad-banner {
+  position: relative;
+  z-index: 1;
+  clear: both;
+  max-width: var(--container);
+  margin: var(--space-2) auto var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-height: 44px;
+  max-height: 56px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.ad-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-secondary); flex-shrink: 0; }
+.ad-cta { font-size: 0.875rem; color: var(--ink); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ad-cta:hover { color: var(--accent); }
+@media (max-width: 768px) {
+  .ad-banner {
+    margin: 8px 10px 10px 3.75rem;
+    min-height: 40px;
+    max-height: 48px;
+  }
+}
+
+/* --- Middle-docked tab button & drawer --- */
 .tab-btn {
   position: fixed;
   left: 0;
-  top: 0;
-  transform: translateY(0);
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 2105;
   width: var(--tap);
   height: var(--tap);
@@ -110,7 +190,9 @@ header { position: sticky; top: 0; background: var(--canvas); z-index: 200; bord
   min-height: var(--tap);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-left: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
   font-size: 1.25rem;
   color: var(--ink);
@@ -119,16 +201,25 @@ header { position: sticky; top: 0; background: var(--canvas); z-index: 200; bord
   justify-content: center;
   line-height: 1;
   padding: 0;
+  transition: transform 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
 }
 .tab-btn:hover { color: var(--accent); border-color: var(--accent); }
 .tab-btn.open,
 .tab-btn[aria-expanded="true"] {
-  top: 0.75rem;
-  left: 0.75rem;
-  transform: rotate(45deg);
+  left: 260px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  border-left: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--ink);
   color: var(--canvas);
   border-color: transparent;
+}
+@media (max-width: 340px) {
+  .tab-btn.open,
+  .tab-btn[aria-expanded="true"] {
+    left: calc(100vw - 56px);
+  }
 }
 
 .drawer {
@@ -136,13 +227,13 @@ header { position: sticky; top: 0; background: var(--canvas); z-index: 200; bord
   left: 0;
   top: 50%;
   width: 260px;
-  max-width: calc(100vw - 16px);
+  max-width: calc(100vw - 56px);
   height: calc(100vh - var(--header-h));
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: 4.25rem var(--space-3) var(--space-3);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  box-shadow: var(--shadow);
+  padding: var(--space-4) var(--space-3);
   z-index: 2100;
   display: flex;
   flex-direction: column;
@@ -171,14 +262,13 @@ header { position: sticky; top: 0; background: var(--canvas); z-index: 200; bord
   border-bottom: 1px solid var(--line);
   font-size: 0.875rem;
 }
-.drawer a:first-child { margin-top: 0.25rem; }
 .drawer a:last-child { border-bottom: none; }
 .drawer a:hover { color: var(--accent); }
 .drawer a.tilt { transform: rotate(180deg); }
 .drawer a.untilt { transform: rotate(0deg); }
 
 @media (prefers-reduced-motion: reduce) {
-  .drawer, .backdrop { transition: none !important; }
+  .drawer, .backdrop, .tab-btn { transition: none !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
@@ -309,25 +399,6 @@ main p, main li { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .category-tagline { margin: 0; font-size: 0.8rem; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .category-monogram { display: inline-block; width: 16px; text-align: center; line-height: 1; margin-bottom: var(--space-2); }
 main h2 { font-size: 1.1rem; letter-spacing: -0.015em; margin-bottom: var(--space-3); }
-
-/* --- Ad banner (all pages, permanent) --- */
-.ad-banner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  min-height: 48px;
-  max-height: 64px;
-  overflow: hidden;
-  box-sizing: border-box;
-}
-.ad-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-secondary); flex-shrink: 0; }
-.ad-cta { font-size: 0.875rem; color: var(--ink); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ad-cta:hover { color: var(--accent); }
-@media (min-width: 640px) { .ad-banner { min-height: 44px; max-height: 56px; padding: var(--space-2) var(--space-4); } }
 
 /* --- Access pills --- */
 .pill-access { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border-radius: var(--radius); margin: 0 0 var(--space-2) 0; }
