@@ -28,13 +28,11 @@ window.$idotbig = window.$idotbig || {};
     drawer.setAttribute('aria-label', 'Trust links')
     // Compute a relative prefix to the site root so drawer links resolve
     // correctly under GitHub Pages subpaths (e.g. /idotbig/) AND root deploys.
-    // '/': '', '/idotbig/': '', '/raakas-dohe/': '../',
-    // '/idotbig/raakas-dohe/': '../', '/idotbig/a/b/': '../../'
     const segs = window.location.pathname.split('/').filter(Boolean)
     let base = 0
-    if (segs[0] === 'idotbig') base = 1  // GitHub Pages project subpath
+    if (segs[0] === 'idotbig') base = 1
     let dirs = segs.slice()
-    if (dirs.length && /\.[a-z0-9]+$/i.test(dirs[dirs.length - 1])) dirs.pop()  // drop trailing file (e.g. index.html)
+    if (dirs.length && /\.[a-z0-9]+$/i.test(dirs[dirs.length - 1])) dirs.pop()
     const depth = Math.max(0, dirs.length - base)
     let prefix = depth > 0 ? '../'.repeat(depth) : ''
     drawer.innerHTML =
@@ -72,7 +70,6 @@ window.$idotbig = window.$idotbig || {};
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') closeDrawer()
   })
-  // Close when any nav/trust link is tapped
   drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer))
 })();
 
@@ -81,12 +78,10 @@ window.$idotbig.shareTile = function(item) {
   const overview = item.overview || item.subtitle || ''
   const pageUrl = window.location.origin + window.location.pathname
   const itemUrl = item.url || pageUrl
-  // Prefer native Web Share API
   if (navigator && navigator.share) {
     navigator.share({title, text: title + (overview ? ' - ' + overview : ''), url: itemUrl})
       .catch(() => {})
   } else {
-    // Fallback: copy link to clipboard
     navigator.clipboard.writeText(itemUrl).then(() => {
       const shareBtn = document.querySelector('.share-tile')
       if (shareBtn) {
@@ -288,9 +283,8 @@ window.$idotbig.applyFilters = function(tilesContainerId, pillContainerId, stage
       t.style.display = (tabOk && stageOk) ? '' : 'none'
       if (tabOk && stageOk) visibleCount++
     }
-    // show / hide coming-soon placeholder
-    const ph = document.getElementById(tilesContainerId)
-    if (ph) ph.style.display = visibleCount ? 'none' : 'block'
+    const ph = tilesEl.querySelector('.coming-soon-placeholder')
+    if (ph) ph.style.display = visibleCount ? 'none' : ''
   }
   for (let pi = 0; pi < pills.length; pi += 1) {
     pills[pi].addEventListener('click', function() {
@@ -303,8 +297,59 @@ window.$idotbig.applyFilters = function(tilesContainerId, pillContainerId, stage
   update()
 }
 
-window.$idotbig.openModal = function(id) { const m = document.getElementById(id); if (m) m.setAttribute('open','') }
-window.$idotbig.closeModal = function(id) { const m = document.getElementById(id); if (m) m.removeAttribute('open') }
+/* -- Modal helpers (single source of truth for #privacy, #terms, #refund, etc.) -- */
+function syncBodyModalLock() {
+  const anyOpen = Array.from(document.querySelectorAll('.modal[open], .modal.open')).some(
+    m => getComputedStyle(m).display !== 'none'
+  )
+  document.body.classList.toggle('modal-open', anyOpen)
+  document.body.style.overflow = anyOpen ? 'hidden' : ''
+  document.documentElement.style.overflow = anyOpen ? 'hidden' : ''
+}
+
+window.$idotbig.openModal = function(id) {
+  const m = document.getElementById(id)
+  if (!m) return
+  m.style.display = ''
+  m.setAttribute('open', '')
+  m.classList.add('open')
+  m.setAttribute('aria-hidden', 'false')
+  syncBodyModalLock()
+}
+
+window.$idotbig.closeModal = function(target) {
+  const m = typeof target === 'string' ? document.getElementById(target) : target
+  if (!m) return
+  m.removeAttribute('open')
+  m.classList.remove('open', 'is-open', 'active')
+  m.setAttribute('aria-hidden', 'true')
+  m.style.display = 'none'
+  syncBodyModalLock()
+}
+
+document.addEventListener('click', function(e) {
+  const closeTrigger = e.target.closest('.modal .modal-close, .modal .btn, .modal .modal-bg')
+  if (closeTrigger) {
+    const modal = closeTrigger.closest('.modal')
+    if (modal) {
+      e.preventDefault()
+      e.stopPropagation()
+      window.$idotbig.closeModal(modal)
+      return
+    }
+  }
+  const modalBackdrop = e.target.classList && e.target.classList.contains('modal') ? e.target : null
+  if (modalBackdrop && modalBackdrop.hasAttribute('open')) {
+    window.$idotbig.closeModal(modalBackdrop)
+  }
+})
+
+document.addEventListener('keydown', function(e) {
+  if (e.key !== 'Escape') return
+  document.querySelectorAll('.modal[open], .modal.open').forEach(function(m) {
+    window.$idotbig.closeModal(m)
+  })
+})
 
 window.$idotbig.setActiveNav = function() {
   var links = document.querySelectorAll('.main-nav a, .topbar a');
@@ -334,10 +379,8 @@ window.$idotbig.initSearch = function(options) {
   const results = document.getElementById(options.resultsId);
   if (!input || !results) return;
   const data = options.data || [];
-  const category = options.category || '';
   const onResultClick = options.onResultClick || function(item) {
     if (item.url && item.url !== '#') window.location.href = item.url;
-    else if (item.url && item.url !== '#') window.location.href = item.url;
   };
   const emptyMsg = options.emptyMessage || 'No matches found.';
 
@@ -354,7 +397,6 @@ window.$idotbig.initSearch = function(options) {
     }
     let html = '';
     if (options.groupByCategory) {
-      // group matches by item._category preserving first-seen order
       const groups = [];
       const order = {};
       matches.forEach(function(item) {
@@ -421,46 +463,19 @@ window.$idotbig.initSearch = function(options) {
 
 /* -- Share helper -- */
 window.$idotbig.shareItem = function(item, section) {
-  const title = item.title || item.label || item.headlineValue || 'idotbig';
-  const overview = item.overview || item.subtitle || '';
-  const pageUrl = window.location.origin + window.location.pathname;
-  const itemUrl = item.url || pageUrl;
-  const shareText = overview ? `${title} - ${overview}` : title;
+  const title = item.title || item.label || item.headlineValue || 'idotbig'
+  const overview = item.overview || item.subtitle || ''
+  const pageUrl = window.location.origin + window.location.pathname
+  const itemUrl = item.url || pageUrl
+  const shareText = overview ? `${title} - ${overview}` : title
 
   const opts = [
-    {
-      label: 'WhatsApp',
-      icon: 'chat',
-      url: `https://wa.me/?text=${encodeURIComponent(shareText + '\n' + itemUrl)}`
-    },
-    {
-      label: 'Facebook',
-      icon: 'facebook',
-      url: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(itemUrl)}`
-    },
-    {
-      label: 'X.com',
-      icon: 'X',
-      url: `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(itemUrl)}`
-    },
-    {
-      label: 'YouTube',
-      icon: 'play',
-      url: item.youtubeUrl ? item.youtubeUrl : itemUrl
-    },
-    {
-      label: 'Instagram',
-      icon: 'photo',
-      url: null, // handled specially: copy link + hint
-      copy: true
-    },
-    {
-      label: 'Copy Link',
-      icon: 'link',
-      url: null,
-      copy: true,
-      copyText: itemUrl
-    }
+    { label: 'WhatsApp', icon: 'chat', url: `https://wa.me/?text=${encodeURIComponent(shareText + '\n' + itemUrl)}` },
+    { label: 'Facebook', icon: 'facebook', url: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(itemUrl)}` },
+    { label: 'X.com', icon: 'X', url: `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(itemUrl)}` },
+    { label: 'YouTube', icon: 'play', url: item.youtubeUrl ? item.youtubeUrl : itemUrl },
+    { label: 'Instagram', icon: 'photo', url: null, copy: true },
+    { label: 'Copy Link', icon: 'link', url: null, copy: true, copyText: itemUrl }
   ];
 
   let modal = document.getElementById('idotbig-share-modal');
@@ -474,7 +489,7 @@ window.$idotbig.shareItem = function(item, section) {
         <h3 style="margin:0 0 var(--space-3); font-size:1.1rem;">Share</h3>
         <div class="share-options" id="share-options"></div>
         <p id="share-hint" style="margin-top:var(--space-3); font-size:0.82rem; color:var(--ink-soft);"></p>
-        <button class="btn btn-ghost" style="margin-top:var(--space-3); width:auto;" onclick="this.closest('.share-modal').close()">Close</button>
+        <button type="button" class="btn btn-ghost" style="margin-top:var(--space-3); width:auto;" onclick="this.closest('.share-modal').close()">Close</button>
       </div>
     `;
     modal.close = function() { this.removeAttribute('open'); };
@@ -516,15 +531,6 @@ window.$idotbig.shareItem = function(item, section) {
   modal.setAttribute('open', '');
 };
 
-const modalBgNodes = document.querySelectorAll('.modal-bg');
-for (let i = 0; i < modalBgNodes.length; i += 1) {
-  modalBgNodes[i].addEventListener('click', function(e) {
-    if (e.target === modalBgNodes[i]) {
-      modalBgNodes[i].parentElement.removeAttribute('open')
-    }
-  })
-}
-
 /* -- END CHUNK 1 -- */
 // Tap-to-Speak ABC
 (function() {
@@ -551,6 +557,7 @@ for (let i = 0; i < modalBgNodes.length; i += 1) {
   })
   container.appendChild(grid)
 })();
+
 // Colour Matcher top/bottom
 (function() {
   const container = document.getElementById('colour-matcher')
@@ -581,6 +588,7 @@ for (let i = 0; i < modalBgNodes.length; i += 1) {
   })
   container.appendChild(list)
 })();
+
 // Timed Practice Countdown
 (function() {
   const container = document.getElementById('timed-practice')
@@ -619,8 +627,13 @@ for (let i = 0; i < modalBgNodes.length; i += 1) {
     const cell = document.createElement('td'); cell.style.border='1px solid var(--line)'; cell.style.padding='8px'; cell.style.textAlign='center'; cell.style.cursor='pointer'; cell.style.minHeight='44px'
     cell.textContent=el.sym; cell.title=`${el.name} (${el.z})`; cell.addEventListener('click', () => {
       const d=document.createElement('div'); d.className='modal-box'
-      d.innerHTML=`<h3>${el.sym} - ${el.name}</h3><p>Atomic Number: ${el.z}</p><button class="btn btn-secondary" style="width:100%;margin-top:8px" onclick="this.closest('.modal').open=false">Close</button>`
-      const modal=document.createElement('div'); modal.className='modal'; modal.appendChild(d); modal.appendChild(document.createElement('span')).className='modal-bg'; document.body.appendChild(modal); modal.setAttribute('open',''); modal.querySelector('.modal-bg').addEventListener('click',e=>{if(e.target===e.currentTarget) modal.removeAttribute('open') })
+      d.innerHTML=`<h3>${el.sym} - ${el.name}</h3><p>Atomic Number: ${el.z}</p><button type="button" class="btn btn-secondary modal-close" style="width:100%;margin-top:8px">Close</button>`
+      const modal=document.createElement('div'); modal.className='modal'; modal.appendChild(d); modal.appendChild(document.createElement('span')).className='modal-bg'; document.body.appendChild(modal);
+      window.$idotbig.openModal(modal.id || '')
+      modal.setAttribute('open',''); modal.classList.add('open'); syncBodyModalLock()
+      const closePeriodic = () => { window.$idotbig.closeModal(modal); modal.remove() }
+      d.querySelector('.modal-close').addEventListener('click', closePeriodic)
+      modal.querySelector('.modal-bg').addEventListener('click', e => { if (e.target === e.currentTarget) closePeriodic() })
     })
     row.appendChild(cell)
   })
