@@ -47,139 +47,183 @@
 </nav>
 </div>
 </header>
-    <div class="ad-banner" role="region" aria-label="Advertisement">
-      <span class="ad-label">Ad</span>
-      <span class="ad-cta">Ad space — Google AdSense slot ready</span>
-    </div>
-
+<div class="ad-banner" role="region" aria-label="Advertisement">
+  <span class="ad-label">Ad</span>
+  <span class="ad-cta">Ad space — Google AdSense slot ready</span>
+</div>
 
 <div class="search-wrapper">
-<input type="search" id="raakas-dohe-search-input" class="search-input" placeholder="Search Raakas Dohe..." aria-label="Search">
-<button type="button" id="raakas-dohe-search-clear" class="search-clear" aria-label="Clear search">x</button>
-<div id="raakas-dohe-search-results" class="search-results" style="display:none"></div>
+  <input type="search" id="raakas-dohe-search-input" class="search-input" placeholder="Search Raakas Dohe..." aria-label="Search">
+  <button type="button" id="raakas-dohe-search-clear" class="search-clear" aria-label="Clear search">x</button>
+  <div id="raakas-dohe-search-results" class="search-results" style="display:none"></div>
 </div>
 
 <main style="max-width:var(--container); margin:0 auto; padding:0 var(--space-3) var(--space-5)">
-<h1 style="font-size:1.25rem; margin:var(--space-4) 0 var(--space-2)">Raakas Dohe</h1>
-<div class="pill-row" id="tabPills"><span class="pill active" data-tab="All Dohe">All Dohe</span></div>
-<section class="bento" id="raakas-dohe-tiles" style="margin-top:var(--space-3)"></section>
+  <h1 style="font-size:1.25rem; margin:var(--space-4) 0 var(--space-2)">Raakas Dohe</h1>
+  <div class="pill-row" id="tabPills"><span class="pill active" data-tab="All Dohe">All Dohe</span></div>
+  <section class="bento" id="raakas-dohe-tiles" style="margin-top:var(--space-3)"></section>
 </main>
+
 <footer style="margin-top:var(--space-7)">
-    <div class="footer-wrap">
-      <div class="footer-brand">
-        <p>idotbig is a digital initiative by Richa Enterprises</p>
-        <img src="../assets/logo-richa.png" alt="Richa Enterprises logo">
-      </div>
-      <nav class="footer-nav"><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="#refund" class="modal-link">Refund</a></nav>
+  <div class="footer-wrap">
+    <div class="footer-brand">
+      <p>idotbig is a digital initiative by Richa Enterprises</p>
+      <img src="../assets/logo-richa.png" alt="Richa Enterprises logo">
     </div>
-  </footer>
+    <nav class="footer-nav">
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Terms</a>
+      <a href="#refund" class="modal-link">Refund</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="refund" class="modal" role="dialog" aria-hidden="true">
+  <div class="modal-box">
+    <h3 style="margin:0 0 12px">Refund &amp; Digital Delivery Policy</h3>
+    <p style="margin:0; line-height:1.6">Digital kits are delivered instantly upon purchase. All sales are final; no refunds after delivery. Physical kits shipped within 5 business days.</p>
+    <button type="button" class="btn btn-secondary modal-close-btn">Close</button>
+  </div>
+  <span class="modal-bg"></span>
+</div>
 
 <script src="../assets/app.js"></script>
 <script>
-const links = document.querySelectorAll('.modal-link');
-for (let i = 0; i < links.length; i++) { links[i].addEventListener('click', function(e){ e.preventDefault(); const id = links[i].getAttribute('href').substring(1); $idotbig.openModal(id) })}
-const FALLBACK_DOHE = [
-  {
-    id: "prem-kavita-padh-ke",
-    title: "Prem Kavita Padh Ke",
-    subtitle: "Doha with bhavarth and video summary",
-    badge: "FREE",
-    badgeType: "free",
-    access: "free",
-    actionText: "Get Doha",
-    url: "#prem-kavita-padh-ke"
-  },
-  {
-    id: "bhav-bhav-karte",
-    title: "Bhav Bhav Karte",
-    subtitle: "Doha with bhavarth and video summary",
-    badge: "FREE",
-    badgeType: "free",
-    access: "free",
-    actionText: "Get Doha",
-    url: "#bhav-bhav-karte"
+(function() {
+  document.querySelectorAll('.modal-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const id = (link.getAttribute('href') || '').replace(/^#/, '');
+      if (id) $idotbig.openModal(id);
+    });
+  });
+
+  const FALLBACK_DOHE = [
+    {
+      id: "prem-kavita-padh-ke",
+      tab: "All Dohe",
+      title: "Prem Kavita Padh Ke",
+      subtitle: "Doha with bhavarth and video summary",
+      doha: "",
+      meaning: "Doha with bhavarth and video summary",
+      badge: "FREE",
+      badgeType: "free",
+      access: "free",
+      actionText: "Get Doha",
+      url: "#prem-kavita-padh-ke"
+    },
+    {
+      id: "bhav-bhav-karte",
+      tab: "All Dohe",
+      title: "Bhav Bhav Karte",
+      subtitle: "Doha with bhavarth and video summary",
+      doha: "",
+      meaning: "Doha with bhavarth and video summary",
+      badge: "FREE",
+      badgeType: "free",
+      access: "free",
+      actionText: "Get Doha",
+      url: "#bhav-bhav-karte"
+    }
+  ];
+
+  let currentItems = [];
+  let searchController = null;
+
+  function normalizeDohe(raw) {
+    const list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.items) ? raw.items : []);
+    const source = list.length ? list : FALLBACK_DOHE;
+    return source.map((d, idx) => {
+      const id = d.id || `dohe-${idx}`;
+      return {
+        id,
+        tab: d.tab || 'All Dohe',
+        title: d.title || d.name || 'Untitled Doha',
+        subtitle: d.subtitle || d.summary || d.bhavarth || d.meaning || '',
+        doha: d.doha || '',
+        meaning: d.meaning || d.bhavarth || d.subtitle || '',
+        badge: d.badge || 'FREE',
+        badgeType: d.badgeType || 'free',
+        access: d.access || 'free',
+        size: d.size || 'sm',
+        actionText: d.actionText || 'Get Doha',
+        url: d.url || d.href || `#${id}`,
+        youtubeUrl: d.youtubeUrl,
+        instagramUrl: d.instagramUrl,
+        facebookUrl: d.facebookUrl
+      };
+    });
   }
-];
-    // Render fallback immediately so tiles never disappear
-    function renderDohe(data) {
-      if (!data || !data.length) data = FALLBACK_DOHE
-      data = data.map(function(d) {
-        return {
-          id: d.id,
-          tab: d.tab,
-          title: d.title || d.name || '',
-          subtitle: d.subtitle || d.summary || d.bhavarth || '',
-          doha: d.doha,
-          meaning: d.meaning,
-          badge: d.badge,
-          badgeType: d.badgeType,
-          access: d.access,
-          size: d.size || 'sm',
-          actionText: d.actionText || 'Get Doha',
-          url: d.url || d.href || ('#' + d.id),
-          youtubeUrl: d.youtubeUrl,
-          instagramUrl: d.instagramUrl,
-          facebookUrl: d.facebookUrl
-        }
-      })
-      $idotbig.renderTiles(data, 'raakas-dohe-tiles')
-      const tiles = document.querySelectorAll('#raakas-dohe-tiles .tile')
-      data.forEach((item, i) => {
-        const tile = tiles[i]
-        if (!tile) return
-        const card = tile.querySelector('.card')
-        if (!card) return
-        const actionDiv = card.querySelector('.action')
-        if (!actionDiv) return
-        actionDiv.innerHTML = '<span class="btn btn-ghost" data-url="#">' + (item.actionText || 'Get Doha') + '</span>'
-        const actionBtn = actionDiv.querySelector('.btn')
-        if (actionBtn) {
-          actionBtn.addEventListener('click', function(e) {
-            e.preventDefault()
-            const sharePayload = {
-              title: item.title,
-              text: item.doha + '\n\n' + item.meaning,
-              url: window.location.origin + window.location.pathname + '#' + item.id
-            }
-            $idotbig.shareItem(sharePayload)
-          })
-        }
-      })
+
+  function focusDohe(item) {
+    if (!item) return;
+    const targetId = `dohe-${item.id}`;
+    let el = document.getElementById(targetId);
+    if (!el && item.url && item.url.startsWith('#')) {
+      el = document.getElementById(item.url.slice(1));
     }
-    // Try fetching JSON; log errors and fall back immediately
-    $idotbig.fetchJSON('../data/raakas-dohe.json')
-      .then(function(data) {
-        console.log('[raakas-dohe] fetch resolved:', typeof data, Array.isArray(data) ? data.length : (data && data.items ? data.items.length : 'object'))
-        if (!data || (!Array.isArray(data) && (!data.items || !data.items.length))) {
-          console.warn('[raakas-dohe] JSON empty, using FALLBACK_DOHE')
-          renderDohe(FALLBACK_DOHE)
-        } else {
-          renderDohe(Array.isArray(data) ? data : (data && data.items) || [])
-        }
-      })
-      .catch(function(err) {
-        console.warn('[raakas-dohe] Fetch failed:', err, '- using FALLBACK_DOHE')
-        renderDohe(FALLBACK_DOHE)
-      })
-    // Immediate render on load if JSON hasn't resolved (safety net)
-    setTimeout(function() {
-      const grid = document.getElementById('raakas-dohe-tiles')
-      if (grid && !grid.children.length) renderDohe(FALLBACK_DOHE)
-    }, 800)
-    // Unused legacy guard to keep reference alive
-    if (false) {
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('is-highlighted');
+      setTimeout(() => el.classList.remove('is-highlighted'), 2000);
     }
-    $idotbig.applyTabFilter('raakas-dohe-tiles', '#tabPills')
-$idotbig.fetchJSON('../data/raakas-dohe.json').catch(() => FALLBACK_DOHE).then(data => {
-  $idotbig.initSearch({
-    inputId: 'raakas-dohe-search-input',
-    resultsId: 'raakas-dohe-search-results',
-    data: data,
-    emptyMessage: 'No matches in Raakas Dohe.',
-    onResultClick: function(item){ if (item.url && item.url !== '#') window.location.href = item.url;}
-  })
-})
-(function(){ const niche = localStorage.getItem('idotbig_active_niche'); const pills = document.querySelectorAll('.pill'); for(let i=0;i<pills.length;i++){ if(niche) pills[i].classList.toggle('active', pills[i].dataset.tab === niche); else pills[i].addEventListener('click',function(){localStorage.setItem('idotbig_active_niche', pills[i].dataset.tab);})}}());
+    $idotbig.shareItem({
+      title: item.title,
+      subtitle: item.doha || item.meaning || item.subtitle,
+      overview: item.meaning || item.subtitle,
+      url: `${window.location.origin}${window.location.pathname}#${item.id}`,
+      youtubeUrl: item.youtubeUrl
+    });
+  }
+
+  function renderDohe(raw) {
+    currentItems = normalizeDohe(raw);
+    $idotbig.renderTiles(currentItems, 'raakas-dohe-tiles');
+
+    const tiles = document.querySelectorAll('#raakas-dohe-tiles .tile');
+    currentItems.forEach((item, i) => {
+      const tile = tiles[i];
+      if (!tile) return;
+      tile.id = `dohe-${item.id}`;
+      const actionDiv = tile.querySelector('.card .action');
+      if (!actionDiv) return;
+      actionDiv.innerHTML = `<button type="button" class="btn btn-ghost">${item.actionText || 'Get Doha'}</button>`;
+      const actionBtn = actionDiv.querySelector('button');
+      if (actionBtn) {
+        actionBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          focusDohe(item);
+        });
+      }
+    });
+
+    $idotbig.applyTabFilter('raakas-dohe-tiles', '#tabPills');
+
+    if (!searchController) {
+      searchController = $idotbig.initSearch({
+        inputId: 'raakas-dohe-search-input',
+        resultsId: 'raakas-dohe-search-results',
+        data: currentItems,
+        emptyMessage: 'No matches in Raakas Dohe.',
+        onResultClick: function(item) {
+          focusDohe(item);
+        }
+      });
+    }
+  }
+
+  $idotbig.fetchJSON('../data/raakas-dohe.json')
+    .then(renderDohe)
+    .catch(() => renderDohe(FALLBACK_DOHE));
+
+  setTimeout(() => {
+    const grid = document.getElementById('raakas-dohe-tiles');
+    if (grid && !grid.children.length) renderDohe(FALLBACK_DOHE);
+  }, 800);
+})();
 </script>
 </body>
 </html>
