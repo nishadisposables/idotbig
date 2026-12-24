@@ -487,6 +487,7 @@ window.$idotbig.initSearch = function(options) {
   };
 
   const commitSelection = function(idx) {
+    const hrefBefore = window.location.href;
     const item = currentMatches[idx];
     clearTimeout(debounceTimer);
     clearTimeout(releaseTimer);
@@ -495,8 +496,15 @@ window.$idotbig.initSearch = function(options) {
       hideResults();
       return;
     }
-    onResultClick(item);
-    hideResults();
+    try {
+      onResultClick(item);
+    } catch (e) {
+      // ignore callback errors; still attempt UI cleanup below
+    }
+    // Only hide results if no navigation was triggered by onResultClick
+    if (window.location.href === hrefBefore) {
+      hideResults();
+    }
   };
 
   const markSelecting = function(e) {
@@ -507,14 +515,11 @@ window.$idotbig.initSearch = function(options) {
       pendingSelectIndex = idx;
     }
     clearTimeout(releaseTimer);
-    e.preventDefault();
   };
 
   const handleResultClick = function(e) {
     const el = e.target && e.target.closest ? e.target.closest('.search-result') : null;
     if (!el) return;
-    e.preventDefault();
-    e.stopPropagation();
     const idx = parseInt(el.dataset.index, 10);
     commitSelection(Number.isNaN(idx) ? pendingSelectIndex : idx);
   };
@@ -575,14 +580,9 @@ window.$idotbig.initSearch = function(options) {
       ? (wrapper.contains(e.target) || path.includes(wrapper))
       : (input.contains(e.target) || results.contains(e.target) || path.includes(input) || path.includes(results));
 
-    if (inside) {
-      if (pendingSelectIndex !== null) {
-        const idx = pendingSelectIndex;
-        commitSelection(idx);
-      }
-      return;
+    if (!inside) {
+      hideResults();
     }
-    hideResults();
   };
 
   results.addEventListener('pointerdown', markSelecting, true);

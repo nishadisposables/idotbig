@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Raakas Dohe — idotbig</title>
+  <link rel="stylesheet" href="../assets/tokens.css" />
   <link rel="stylesheet" href="../assets/style.css" />
   <style>
     .is-highlighted {
@@ -11,6 +12,11 @@
       outline-offset: 3px;
       border-radius: var(--radius, 8px);
       transition: outline-color 0.3s ease;
+    }
+    .dohe-verse {
+      font-style: italic;
+      color: var(--ink, #111827);
+      margin: 0.25rem 0 0.5rem;
     }
   </style>
 </head>
@@ -171,15 +177,22 @@
         });
       }
 
-      window.$idotbig.fetchJSON('../data/raakas-dohe.json')
-        .then(raw => {
-          const normalized = normalizeDoheList(raw);
-          const items = normalized.length ? normalized : FALLBACK_DOHE;
+      function loadJsonSafe(url) {
+        const fn = window.$idotbig && typeof window.$idotbig.fetchJSON === 'function'
+          ? window.$idotbig.fetchJSON(url)
+          : fetch(url).then(r => (r && r.ok ? r.json() : []));
+        return Promise.resolve(fn).catch(() => []);
+      }
 
-          renderDohe(items);
-          bindTabPersistence();
-          window.$idotbig.applyTabFilter('raakas-dohe-tiles', '#tabPills');
+      loadJsonSafe('../data/raakas-dohe.json').then(raw => {
+        const normalized = normalizeDoheList(raw);
+        const items = normalized.length ? normalized : FALLBACK_DOHE;
 
+        renderDohe(items);
+        bindTabPersistence();
+        window.$idotbig.applyTabFilter('raakas-dohe-tiles', '#tabPills');
+
+        if (window.$idotbig && typeof window.$idotbig.initSearch === 'function') {
           window.$idotbig.initSearch({
             inputId: 'raakas-dohe-search-input',
             resultsId: 'raakas-dohe-search-results',
@@ -187,7 +200,8 @@
             emptyMessage: 'No matches in Raakas Dohe.',
             onResultClick: jumpToDohe
           });
-        });
+        }
+      });
     })();
   </script>
 </body>
