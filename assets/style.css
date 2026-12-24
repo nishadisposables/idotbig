@@ -367,7 +367,7 @@ header {
   border: 1px solid var(--line);
   border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   box-shadow: var(--shadow);
-  padding: var(--space-4) var(--space-3);
+  padding: 3.5rem var(--space-3) var(--space-4);
   z-index: 2100;
   display: flex;
   flex-direction: column;
@@ -389,25 +389,25 @@ header {
 }
 .backdrop.show { opacity: 1; pointer-events: auto; }
 
-.drawer {
-  position: fixed;
-  left: 0;
-  top: 50%;
-  width: 260px;
-  max-width: calc(100vw - 56px);
-  height: calc(100vh - var(--header-h));
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-  box-shadow: var(--shadow);
-  padding: 4.5rem var(--space-3) var(--space-4);
-  z-index: 2100;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  overflow-y: auto;
-  transform: translateX(-100%) translateY(-50%);
-  transition: transform 150ms ease-out;
+.drawer a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+.drawer a:last-child { border-bottom: none; }
+.drawer a:hover { color: var(--accent); }
+.drawer a.tilt { transform: rotate(180deg); }
+.drawer a.untilt { transform: rotate(0deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer, .backdrop, .tab-btn { transition: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* --- Footer --- */
