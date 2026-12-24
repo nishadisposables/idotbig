@@ -7,54 +7,6 @@
   <link rel="stylesheet" href="../assets/tokens.css" />
   <link rel="stylesheet" href="../assets/style.css" />
   <style>
-    /* Page-level fallbacks so header, logo, and ad slot never collapse */
-    header .main-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      padding: 10px 16px;
-    }
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .brand-logo-mark {
-      display: inline-grid;
-      place-items: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background: var(--accent, #6d1d3a);
-      color: #fff;
-      font-size: 0.9rem;
-    }
-    .main-nav {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: nowrap;
-      white-space: nowrap;
-    }
-    .ad-slot {
-      margin: 12px 0 18px;
-      padding: 12px 16px;
-      border: 1px dashed var(--line, #d6cfc7);
-      border-radius: var(--radius, 8px);
-      background: var(--surface-alt, #f6f3ef);
-      text-align: center;
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
     .is-highlighted {
       outline: 2px solid var(--accent, #2563eb);
       outline-offset: 3px;
@@ -70,19 +22,17 @@
 </head>
 <body>
   <header>
-    <div class="main-header">
-      <a class="brand-logo" href="../index.html" aria-label="idotbig home">
-        <span class="brand-logo-mark" aria-hidden="true">i</span>
-        <span class="brand-logo-text">idotbig</span>
-      </a>
-      <nav class="main-nav" aria-label="Primary">
-        <a href="../index.html">Home</a>
+    <div class="main-header"><a class="logo" href="../index.html"><img src="../assets/logo-idotbig.png" alt="idotbig logo" width="48" height="48"></a><nav class="main-nav">
         <a href="../news-views/index.html">News &amp; Views</a>
-        <a href="index.html">Raakas Dohe</a>
-        <a href="../about/">About</a>
-        <a href="../contact/">Contact</a>
-      </nav>
-    </div>
+        <a href="../index.html">Home</a>
+        <a href="../students/index.html">Students</a>
+        <a href="../ladies/index.html">Ladies</a>
+        <a href="../bhakti/index.html">Bhakti</a>
+        <a href="../trading/index.html">Trading</a>
+        <a href="../stats/index.html">Stats</a>
+        <a href="../general/index.html">General</a>
+        <a href="../raakas-dohe/index.html">Raakas Dohe</a>
+      </nav></div>
   </header>
 
   <main class="container">
@@ -91,11 +41,10 @@
       <p>Search and browse couplets, meanings, and reflections.</p>
     </section>
 
-    <aside class="ad-slot" aria-label="Advertisement">
-      <div id="dohe-ad-container" data-ad-slot="raakas-dohe-top">
-        <!-- Insert AdSense / sponsor markup here -->
-      </div>
-    </aside>
+    <div class="ad-banner" role="region" aria-label="Advertisement">
+      <span class="ad-label">Ad</span>
+      <span class="ad-cta">Ad space — Google AdSense slot ready</span>
+    </div>
 
     <section class="search-section">
       <div class="search-wrapper">
