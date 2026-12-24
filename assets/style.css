@@ -429,13 +429,13 @@ footer {
   padding: 0 var(--space-3);
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
   flex-wrap: wrap;
 }
 .footer-brand {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.65rem;
   min-width: 0;
   max-width: 100%;
