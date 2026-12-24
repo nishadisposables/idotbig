@@ -1,11 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Raakas Dohe — idotbig</title>
-  <link rel="stylesheet" href="../assets/tokens.css" />
-  <link rel="stylesheet" href="../assets/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raakas Dohe | idotbig</title>
+  <link rel="icon" type="image/png" href="../assets/logo-idotbig.png">
+  <link rel="apple-touch-icon" href="../assets/logo-idotbig.png">
+  <meta property="og:title" content="Raakas Dohe | idotbig">
+  <meta property="og:description" content="Raakas Dohe interactive tiles - couplets, meanings, and reflections">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://idotbig.example/assets/logo-idotbig.png">
+  <meta property="og:url" content="https://idotbig.example/raakas-dohe/index.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Raakas Dohe | idotbig">
+  <meta name="twitter:description" content="Raakas Dohe interactive tiles - couplets, meanings, and reflections">
+  <meta name="twitter:image" content="https://idotbig.example/assets/logo-idotbig.png">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/style.css">
   <style>
     .is-highlighted {
       outline: 2px solid var(--accent, #2563eb);
@@ -21,8 +32,17 @@
   </style>
 </head>
 <body>
+  <div class="coming-soon-floater" role="status" aria-live="polite">
+    <strong>Coming Soon</strong>
+    <span>Updates in progress</span>
+  </div>
+
   <header>
-    <div class="main-header"><a class="logo" href="../index.html"><img src="../assets/logo-idotbig.png" alt="idotbig logo" width="48" height="48"></a><nav class="main-nav">
+    <div class="main-header">
+      <a class="logo" href="../index.html">
+        <img src="../assets/logo-idotbig.png" alt="idotbig logo" width="48" height="48">
+      </a>
+      <nav class="main-nav">
         <a href="../news-views/index.html">News &amp; Views</a>
         <a href="../index.html">Home</a>
         <a href="../students/index.html">Students</a>
@@ -32,59 +52,64 @@
         <a href="../stats/index.html">Stats</a>
         <a href="../general/index.html">General</a>
         <a href="../raakas-dohe/index.html">Raakas Dohe</a>
-      </nav></div>
+      </nav>
+    </div>
   </header>
 
-  <main class="container">
-    <section class="page-head">
-      <h1>Raakas Dohe</h1>
-      <p>Search and browse couplets, meanings, and reflections.</p>
-    </section>
+  <div class="ad-banner" role="region" aria-label="Advertisement">
+    <span class="ad-label">Ad</span>
+    <span class="ad-cta">Ad space — Google AdSense slot ready</span>
+  </div>
 
-    <div class="ad-banner" role="region" aria-label="Advertisement">
-      <span class="ad-label">Ad</span>
-      <span class="ad-cta">Ad space — Google AdSense slot ready</span>
+  <div class="search-wrapper">
+    <input type="search" id="raakasDoheSearchInput" class="search-input" placeholder="Search Raakas Dohe..." aria-label="Search">
+    <button type="button" id="raakasDoheSearchClear" class="search-clear" aria-label="Clear search">x</button>
+    <div id="raakasDoheSearchResults" class="search-results" style="display:none"></div>
+  </div>
+
+  <main style="max-width:var(--container); margin:0 auto; padding:0 var(--space-3) var(--space-5)">
+    <h1 style="font-size:1.25rem; margin:var(--space-4) 0 var(--space-2)">Raakas Dohe</h1>
+    <div class="pill-row" id="tabPills">
+      <span class="pill active" data-tab="All">All</span>
+      <span class="pill" data-tab="Life">Life</span>
+      <span class="pill" data-tab="Wisdom">Wisdom</span>
+      <span class="pill" data-tab="Devotion">Devotion</span>
     </div>
-
-    <section class="search-section">
-      <div class="search-wrapper">
-        <input
-          id="raakas-dohe-search-input"
-          class="search-input"
-          type="search"
-          placeholder="Search Raakas Dohe..."
-          autocomplete="off"
-          aria-label="Search Raakas Dohe"
-        />
-        <button
-          id="raakas-dohe-search-clear"
-          class="search-clear"
-          type="button"
-          aria-label="Clear search"
-          style="display:none"
-        >&times;</button>
-        <div
-          id="raakas-dohe-search-results"
-          class="search-results"
-          role="listbox"
-          style="display:none"
-        ></div>
-      </div>
-    </section>
-
-    <div id="tabPills" class="pills" role="tablist">
-      <button type="button" class="pill active" data-tab="All">All</button>
-      <button type="button" class="pill" data-tab="Life">Life</button>
-      <button type="button" class="pill" data-tab="Wisdom">Wisdom</button>
-      <button type="button" class="pill" data-tab="Devotion">Devotion</button>
-    </div>
-
-    <section id="raakas-dohe-tiles" class="tiles"></section>
+    <section class="bento" id="raakasDoheTiles" style="margin-top:var(--space-3)"></section>
   </main>
+
+  <footer style="margin-top:var(--space-7)">
+    <div class="footer-wrap">
+      <div class="footer-brand">
+        <p>idotbig is a digital initiative by Richa Enterprises</p>
+        <img src="../assets/logo-richa.png" alt="Richa Enterprises logo">
+      </div>
+      <nav class="footer-nav">
+        <a href="../about/">About</a>
+        <a href="../contact/">Contact</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="#refund" class="modal-link">Refund</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div id="privacy" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Privacy Policy</h3><p style="margin:0; line-height:1.6">Your privacy matters to us.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Understand</button></div><span class="modal-bg"></span></div>
+  <div id="terms" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3)">Terms of Use</h3><p style="margin:0; line-height:1.6">Content for educational and informational purposes only.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">I Agree</button></div><span class="modal-bg"></span></div>
+  <div id="refund" class="modal" role="dialog"><div class="modal-box"><h3 style="margin:0 0 var(--space-3);">Refund &amp; Digital Delivery Policy</h3><p style="margin:0; line-height:1.6;">Digital kits are delivered instantly upon purchase. All sales are final; no refunds after delivery.</p><button class="btn btn-secondary" style="width:100%; margin-top:var(--space-3);">Close</button></div><span class="modal-bg"></span></div>
 
   <script src="../assets/app.js"></script>
   <script>
     (function() {
+      const links = document.querySelectorAll('.modal-link');
+      for (let i = 0; i < links.length; i += 1) {
+        links[i].addEventListener('click', function(e) {
+          e.preventDefault();
+          const id = links[i].getAttribute('href').substring(1);
+          $idotbig.openModal(id);
+        });
+      }
+
       const FALLBACK_DOHE = [
         {
           id: '1',
@@ -121,10 +146,9 @@
       }
 
       function renderDohe(items) {
-        const container = document.getElementById('raakas-dohe-tiles');
+        const container = document.getElementById('raakasDoheTiles');
         if (!container) return;
-
-        window.$idotbig.renderTiles(items, 'raakas-dohe-tiles');
+        $idotbig.renderTiles(items, 'raakasDoheTiles');
 
         const tiles = container.querySelectorAll('.tile:not(.coming-soon-placeholder)');
         tiles.forEach((tile, idx) => {
@@ -158,7 +182,7 @@
             if (nextPill) {
               pills.forEach(p => p.classList.remove('active'));
               nextPill.classList.add('active');
-              window.$idotbig.applyTabFilter('raakas-dohe-tiles', '#tabPills');
+              $idotbig.applyTabFilter('raakasDoheTiles', '#tabPills');
             }
           }
           el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -169,48 +193,32 @@
         }
       }
 
-      function bindTabPersistence() {
-        const pills = document.querySelectorAll('#tabPills .pill');
-        const niche = localStorage.getItem('idotbig_active_niche');
-        if (niche) {
-          const matched = Array.from(pills).find(p => p.dataset.tab === niche);
-          if (matched) {
-            pills.forEach(p => p.classList.remove('active'));
-            matched.classList.add('active');
-          }
-        }
-        pills.forEach(pill => {
-          pill.addEventListener('click', function() {
-            localStorage.setItem('idotbig_active_niche', pill.dataset.tab);
-          });
-        });
-      }
-
-      function loadJsonSafe(url) {
-        const fn = window.$idotbig && typeof window.$idotbig.fetchJSON === 'function'
-          ? window.$idotbig.fetchJSON(url)
-          : fetch(url).then(r => (r && r.ok ? r.json() : []));
-        return Promise.resolve(fn).catch(() => []);
-      }
-
-      loadJsonSafe('../data/raakas-dohe.json').then(raw => {
+      $idotbig.fetchJSON('../data/raakas-dohe.json').then(raw => {
         const normalized = normalizeDoheList(raw);
         const items = normalized.length ? normalized : FALLBACK_DOHE;
 
         renderDohe(items);
-        bindTabPersistence();
-        window.$idotbig.applyTabFilter('raakas-dohe-tiles', '#tabPills');
-
-        if (window.$idotbig && typeof window.$idotbig.initSearch === 'function') {
-          window.$idotbig.initSearch({
-            inputId: 'raakas-dohe-search-input',
-            resultsId: 'raakas-dohe-search-results',
-            data: items,
-            emptyMessage: 'No matches in Raakas Dohe.',
-            onResultClick: jumpToDohe
-          });
-        }
+        $idotbig.applyTabFilter('raakasDoheTiles', '#tabPills');
+        $idotbig.initSearch({
+          inputId: 'raakasDoheSearchInput',
+          resultsId: 'raakasDoheSearchResults',
+          data: items,
+          emptyMessage: 'No matches in Raakas Dohe.',
+          onResultClick: jumpToDohe
+        });
       });
+
+      const niche = localStorage.getItem('idotbig_active_niche');
+      const pills = document.querySelectorAll('#tabPills .pill');
+      for (let i = 0; i < pills.length; i += 1) {
+        if (niche) {
+          const hasMatch = Array.from(pills).some(p => p.dataset.tab === niche);
+          if (hasMatch) pills[i].classList.toggle('active', pills[i].dataset.tab === niche);
+        }
+        pills[i].addEventListener('click', function() {
+          localStorage.setItem('idotbig_active_niche', pills[i].dataset.tab);
+        });
+      }
     })();
   </script>
 </body>
